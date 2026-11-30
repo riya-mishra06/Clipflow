@@ -30,6 +30,7 @@ export interface IClippingSession extends Document {
   projectId: mongoose.Types.ObjectId;
   title: string;
   sourceAssetId: mongoose.Types.ObjectId;
+  supportingAssetIds?: mongoose.Types.ObjectId[];
   sourceMetadata?: {
     durationSec?: number;
     width?: number;
@@ -96,6 +97,7 @@ const ClippingSessionSchema = new Schema<IClippingSession>(
     projectId: { type: Schema.Types.ObjectId, ref: 'Project', required: true },
     title: { type: String, required: true, trim: true },
     sourceAssetId: { type: Schema.Types.ObjectId, ref: 'Asset', required: true },
+    supportingAssetIds: { type: [Schema.Types.ObjectId], ref: 'Asset', default: [] },
     sourceMetadata: { type: Schema.Types.Mixed, default: null },
     transcript: { type: Schema.Types.Mixed, default: null },
     clips: { type: [ClippingItemSchema], default: [] },

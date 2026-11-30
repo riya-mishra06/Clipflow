@@ -138,6 +138,37 @@ async function resolveMultimodalContext(req: OrchestratorRequest): Promise<{
       }));
       ctx.analysisCoverage = 'transcript_only';
     }
+    // Include supporting reference assets attached to the clipping session
+    if (Array.isArray(sess.supportingAssetIds) && sess.supportingAssetIds.length > 0) {
+      const refAssets = await Asset.find({
+        _id: { $in: sess.supportingAssetIds },
+        ownerId: req.userId,
+        deletedAt: null,
+      });
+      for (const ref of refAssets) {
+        if (!ref.objectKey) continue;
+        const refPath = resolveAssetAbsolutePath(ref.objectKey);
+        if (!fs.existsSync(refPath)) continue;
+        if (ref.category === 'image') {
+          const buf = await fsp.readFile(refPath);
+          if (buf.length <= 5 * 1024 * 1024) {
+            ctx.imageParts.push({
+              label: ref.name,
+              mimeType: ref.mimeType || 'image/jpeg',
+              base64: buf.toString('base64'),
+            });
+          }
+        } else if (ref.category === 'document' || ref.category === 'transcript') {
+          const buf = await fsp.readFile(refPath);
+          const isPdf = ref.mimeType === 'application/pdf' || ref.name.toLowerCase().endsWith('.pdf');
+          ctx.documentExcerpts.push({
+            name: ref.name,
+            kind: ref.category,
+            excerpt: isPdf ? extractReadablePdfText(buf) : buf.toString('utf8').slice(0, 6000),
+          });
+        }
+      }
+    }
   }
 
   for (const item of req.inputs || []) {

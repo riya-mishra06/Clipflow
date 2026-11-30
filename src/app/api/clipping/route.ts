@@ -14,6 +14,7 @@ export const dynamic = 'force-dynamic';
 const CreateClippingSchema = z.object({
   title: z.string().trim().min(2).max(120),
   sourceAssetId: z.string().min(1),
+  supportingAssetIds: z.array(z.string()).max(15).optional().default([]),
   campaignId: z.string().optional(),
 });
 
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const { title, sourceAssetId, campaignId } = validation.data;
+    const { title, sourceAssetId, supportingAssetIds, campaignId } = validation.data;
     if (!mongoose.Types.ObjectId.isValid(sourceAssetId)) {
       return NextResponse.json({ error: 'Invalid source video asset ID' }, { status: 400 });
     }
@@ -69,6 +70,15 @@ export async function POST(req: Request) {
         { status: 404 }
       );
     }
+
+    const validSupportingIds = supportingAssetIds.filter((id) => mongoose.Types.ObjectId.isValid(id));
+    const ownedSupportingAssets = validSupportingIds.length
+      ? await Asset.find({
+          _id: { $in: validSupportingIds },
+          ownerId: user.userId,
+          deletedAt: null,
+        }).select('_id')
+      : [];
 
     // Extract real FFprobe metadata synchronously (fast ~50ms) so studio opens with duration/fps/resolution
     let sourceMetadata: Record<string, unknown> | null = null;
@@ -98,6 +108,7 @@ export async function POST(req: Request) {
       projectId: project._id,
       title,
       sourceAssetId: sourceAsset._id,
+      supportingAssetIds: ownedSupportingAssets.map((a) => a._id),
       sourceMetadata,
       clips: [],
     });

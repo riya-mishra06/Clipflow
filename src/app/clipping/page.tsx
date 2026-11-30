@@ -72,12 +72,15 @@ export default function ClippingStudioHubPage() {
     load();
   }, []);
 
-  /** Find the first ready video input item that has been uploaded (assetId present) */
+  /** Find the first ready video input item (local upload, vault asset, or direct authorized video URL) */
   const primaryVideoItem = inputItems.find(
     (it) =>
-      it.kind === 'video' &&
-      it.assetId &&
-      (it.status === 'ready' || it.status === 'reference_only')
+      (it.kind === 'video' || it.kind === 'url_video') &&
+      Boolean(it.assetId) &&
+      it.status === 'ready'
+  );
+  const hasReferenceOnlySocialUrl = inputItems.some(
+    (it) => it.status === 'reference_only' && ['url_video', 'url_social'].includes(it.kind)
   );
 
   const handleCreate = async (e: React.FormEvent) => {
@@ -195,7 +198,11 @@ export default function ClippingStudioHubPage() {
             {inputItems.length > 0 && !primaryVideoItem && (
               <div className="flex items-center gap-2 text-xs text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-xl px-3 py-2">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                <span>Upload is in progress or no video detected yet. Please add a video file.</span>
+                <span>
+                  {hasReferenceOnlySocialUrl
+                    ? 'External social links are stored as references only. Upload a local video, pick a Vault video, or paste an authorized direct MP4/MOV/WebM URL to clip.'
+                    : 'Upload is in progress or no downloadable source video detected yet. Please add a video file or direct video URL.'}
+                </span>
               </div>
             )}
 

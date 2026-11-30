@@ -22,7 +22,9 @@ import {
   X,
   LogOut,
   LogIn,
-  Scissors
+  Scissors,
+  Clapperboard,
+  Wand2
 } from 'lucide-react';
 
 import { useAuth } from '@/context/AuthContext';
@@ -57,6 +59,8 @@ export default function AppShell({ children }: AppShellProps) {
   const workstationLinks = [
     { label: 'Dashboard', href: '/', icon: Film },
     { label: 'Clipping Studio', href: '/clipping', icon: Scissors },
+    { label: 'Storyboards', href: '/storyboards', icon: Clapperboard },
+    { label: 'UGC Studio', href: '/ugc', icon: Wand2 },
     { label: 'Campaigns', href: '/campaigns', icon: Compass },
     { label: 'Projects', href: '/projects', icon: Folder },
     { label: 'Assets', href: '/assets', icon: Layers },

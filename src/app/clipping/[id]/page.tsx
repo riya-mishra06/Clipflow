@@ -517,7 +517,7 @@ export default function ClippingStudioWorkspacePage() {
                   Manual AI Prompt
                 </button>
                 <Link
-                  href="/ai-assistant"
+                  href={`/ai-assistant?clippingSessionId=${sessionId}`}
                   className="px-2.5 py-1.5 rounded-lg bg-[#6366f1]/10 hover:bg-[#6366f1]/20 text-[#818cf8] text-xs font-semibold flex items-center gap-1 ml-auto"
                 >
                   <ExternalLink className="w-3 h-3" />
@@ -605,7 +605,35 @@ export default function ClippingStudioWorkspacePage() {
                         ? '📋 Manual AI Import'
                         : '🔍 Rule-Based (Local)'}
                     </span>
-                    {/* Raw JSON toggle */}
+                    {/* Raw JSON toggle + Add All */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const maxDur = session?.sourceMetadata?.durationSec || 60;
+                        const added: ClipItem[] = aiSuggestions.map((s, i) => {
+                          const safeStart = Math.max(0, Number(s.startSec.toFixed(1)));
+                          const safeEnd = Math.min(maxDur, Math.max(safeStart + 2, Number(s.endSec.toFixed(1))));
+                          return {
+                            id: `clip-${crypto.randomUUID().slice(0, 8)}-${clips.length + i + 1}`,
+                            title: s.title.slice(0, 40),
+                            startSec: safeStart,
+                            endSec: safeEnd,
+                            durationSec: Number((safeEnd - safeStart).toFixed(1)),
+                            cropMode: 'center',
+                            cropOffsetRatio: 0.5,
+                            subtitleStyle: { enabled: true, fontSize: 18, primaryColor: '#FFFFFF', position: 'bottom' },
+                            brandText: '',
+                            logoAssetId: '',
+                            status: 'draft',
+                          };
+                        });
+                        setClips((prev) => [...prev, ...added]);
+                        setMessage(`Added ${added.length} recommended clip(s) to Clips Queue.`);
+                      }}
+                      className="px-2 py-0.5 rounded bg-[#10b981] hover:bg-[#059669] text-black text-[10px] font-bold"
+                    >
+                      + Add All ({aiSuggestions.length})
+                    </button>
                     <button
                       type="button"
                       onClick={() => setShowRawJson((p) => !p)}
@@ -701,10 +729,12 @@ export default function ClippingStudioWorkspacePage() {
               </div>
             )}
 
-            {/* ── No suggestions yet nudge ── */}
+            {/* ── No suggestions yet / empty-after-analysis nudge ── */}
             {aiSuggestions.length === 0 && session.transcript?.segments && session.transcript.segments.length > 0 && (
-              <div className="text-[11px] text-[#52525b] border border-dashed border-white/[0.08] rounded-xl px-3 py-2 text-center">
-                Click <strong className="text-[#10b981]">AI Suggest Moments</strong> to auto-detect clip-worthy segments from your transcript.
+              <div className="text-[11px] text-[#71717a] border border-dashed border-white/[0.08] rounded-xl px-3 py-2 text-center">
+                {aiMeta?.status === 'completed'
+                  ? 'No distinct clip moments met the duration threshold (short video or brief speech). Use "+ Add Clip" below or click any transcript segment directly.'
+                  : <>Click <strong className="text-[#10b981]">AI Suggest Moments</strong> to auto-detect clip-worthy segments from your transcript.</>}
               </div>
             )}
 

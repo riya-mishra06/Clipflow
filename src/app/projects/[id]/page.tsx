@@ -331,6 +331,13 @@ export default function ProjectDetailsPage() {
             <div className="text-xs font-semibold text-white">Next Workflow Stages:</div>
             <div className="space-y-1.5 text-xs">
               <Link
+                href={`/storyboards?projectId=${project._id}`}
+                className="flex items-center justify-between p-2 rounded-lg bg-[#6366f1]/10 hover:bg-[#6366f1]/20 text-[#818cf8] font-semibold transition-colors"
+              >
+                <span>Open Storyboard Engine</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
                 href={`/projects/${project._id}/plan`}
                 className="flex items-center justify-between p-2 rounded-lg bg-[#09090b] hover:bg-white/[0.04] text-[#818cf8] transition-colors"
               >

@@ -52,6 +52,42 @@ export function buildManualPromptPack(taskType: AITaskType, ctx: ResolvedMultimo
   return parts.join('\n\n');
 }
 
+// ── Keyword extraction helpers ──────────────────────────────────────────────
+
+const STOP_WORDS = new Set([
+  'that', 'this', 'with', 'from', 'they', 'have', 'been', 'were', 'will', 'what',
+  'when', 'where', 'just', 'your', 'about', 'some', 'more', 'also', 'like', 'into',
+  'than', 'then', 'over', 'after', 'their', 'there', 'would', 'could', 'should',
+  'every', 'even', 'very', 'much', 'only', 'make', 'made', 'going', 'know', 'think',
+  'really', 'actually', 'thing', 'things', 'right', 'because', 'people', 'doing',
+]);
+
+function extractKeywords(text: string, limit = 4): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 3 && !STOP_WORDS.has(w))
+    .reduce<string[]>((acc, w) => (acc.includes(w) ? acc : [...acc, w]), [])
+    .slice(0, limit);
+}
+
+/** Pick the most complete-looking sentence from a text block */
+function bestSentence(text: string, maxChars = 90): string {
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const longest = sentences
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 20)
+    .sort((a, b) => b.length - a.length)[0];
+  const result = longest || text.trim();
+  return result.length > maxChars ? result.slice(0, maxChars - 1) + '…' : result;
+}
+
+const HIGH_SIGNAL_RE =
+  /\?|!|\b(how|why|best|top|secret|mistake|fast|step|tip|trick|never|always|most|first|three|every|proven|simple|works|actually|exactly|biggest|stop|start|must|need|learn|build|grow|create|launch|save|earn)\b|\d+/i;
+
+// ───────────────────────────────────────────────────────────────────────────
+
 export function runLocalHeuristic(
   taskType: AITaskType,
   ctx: ResolvedMultimodalContext,
@@ -123,6 +159,7 @@ export function runLocalHeuristic(
 
   if (taskType === 'clip_moment_analysis') {
     const segs = ctx.transcriptSegments;
+    const totalDuration = segs.length > 0 ? segs[segs.length - 1].end : 0;
     const suggestions: Array<{
       title: string;
       startSec: number;
@@ -134,44 +171,75 @@ export function runLocalHeuristic(
       reason: string;
     }> = [];
 
-    if (segs.length > 0) {
-      let i = 0;
-      while (i < segs.length && suggestions.length < 3) {
-        const start = segs[i].start;
-        let end = segs[i].end;
-        let combined = segs[i].text;
-        let j = i + 1;
-        while (j < segs.length && end - start < 18) {
-          end = segs[j].end;
-          combined += ' ' + segs[j].text;
-          j++;
-        }
-        const safeEnd = Math.max(start + 2, Number(end.toFixed(1)));
-        const hasSignal = /\?|!|\b(how|why|best|top|secret|mistake|fast|step|tip|clip|test|three|first|never)\b|\d+/i.test(
-          combined
-        );
-        const cleanSnippet = combined.replace(/\s+/g, ' ').trim();
-        const words = cleanSnippet
-          .toLowerCase()
-          .replace(/[^a-z0-9\s]/g, '')
-          .split(/\s+/)
-          .filter((w) => w.length > 4)
-          .slice(0, 4);
+    // Graceful empty-transcript handling
+    if (segs.length === 0) {
+      return {
+        provider: 'local-heuristic',
+        aiModel: 'clipflow-transcript-analyzer-v1',
+        output: {
+          recommendationSource: 'rule_based',
+          summary:
+            totalDuration < 15
+              ? 'Video is very short (< 15 s). Whisper returned no speech segments. Add timestamps manually in the Clips Queue below.'
+              : 'No speech segments found. The video may contain music, ambient sound, or non-speech audio. Add clip timestamps manually.',
+          suggestions: [],
+        },
+        inputTokens: 0,
+        outputTokens: 0,
+        estimatedCostUsd: 0,
+        promptPreview,
+        status: 'completed',
+      };
+    }
 
-        suggestions.push({
-          title: `Moment ${suggestions.length + 1}: ${cleanSnippet.slice(0, 38)}`,
-          startSec: Number(start.toFixed(1)),
-          endSec: safeEnd,
-          hook: cleanSnippet.split(/[.!?]/)[0]?.trim().slice(0, 90) || cleanSnippet.slice(0, 90),
-          caption: `${cleanSnippet.slice(0, 110)} — clipped with Clipflow Studio.`,
-          hashtags: ['#clipflow', '#shorts', '#reels', ...words.slice(0, 2).map((w) => `#${w}`)],
-          seoKeywords: words.length > 0 ? words : ['shortform', 'creator', 'clip'],
-          reason: hasSignal
-            ? 'Rule-based match: question, number, or high-signal keyword in Whisper transcript.'
-            : 'Rule-based match: coherent multi-second speech segment in Whisper transcript.',
-        });
-        i = j;
+    // Build segments in ~15–25 second windows
+    let i = 0;
+    while (i < segs.length && suggestions.length < 5) {
+      const start = segs[i].start;
+      let end = segs[i].end;
+      let combined = segs[i].text;
+      let j = i + 1;
+
+      // Extend window to at least 12 seconds (so 2-minute videos yield 3-5 clips)
+      while (j < segs.length && end - start < 12) {
+        end = segs[j].end;
+        combined += ' ' + segs[j].text;
+        j++;
       }
+
+      // Clamp to max 30 seconds — back off one segment if needed
+      if (end - start > 30 && j > i + 1) {
+        j--;
+        end = segs[j - 1]?.end ?? end;
+        combined = segs
+          .slice(i, j)
+          .map((s) => s.text)
+          .join(' ');
+      }
+
+      const safeEnd = Math.max(start + 2, Number(end.toFixed(1)));
+      const cleanSnippet = combined.replace(/\s+/g, ' ').trim();
+      const hasSignal = HIGH_SIGNAL_RE.test(cleanSnippet);
+      const keywords = extractKeywords(cleanSnippet);
+      const sentenceHook = bestSentence(cleanSnippet, 90);
+
+      // Build a natural-sounding title from the first real words
+      const titleWords = cleanSnippet.split(/\s+/).filter((w) => w.length > 1).slice(0, 6).join(' ');
+
+      suggestions.push({
+        title: `Moment ${suggestions.length + 1}: ${titleWords || cleanSnippet.slice(0, 38)}`,
+        startSec: Number(start.toFixed(1)),
+        endSec: safeEnd,
+        hook: sentenceHook,
+        caption: `${cleanSnippet.slice(0, 120)}${cleanSnippet.length > 120 ? '…' : ''} — clipped with Clipflow.`,
+        hashtags: ['#clipflow', '#shorts', '#reels', ...keywords.slice(0, 2).map((w) => `#${w}`)],
+        seoKeywords: keywords.length > 0 ? keywords : ['shortform', 'creator', 'clip'],
+        reason: hasSignal
+          ? `Rule-based: contains a question, number, or high-signal keyword in Whisper transcript segment [${start.toFixed(1)}s–${safeEnd.toFixed(1)}s].`
+          : `Rule-based: coherent ${(safeEnd - start).toFixed(0)}-second speech segment from Whisper transcript [${start.toFixed(1)}s–${safeEnd.toFixed(1)}s].`,
+      });
+
+      i = j;
     }
 
     return {
@@ -181,8 +249,8 @@ export function runLocalHeuristic(
         recommendationSource: 'rule_based',
         summary:
           suggestions.length > 0
-            ? `Rule-based analysis of ${segs.length} Whisper transcript segments (${ctx.analysisCoverage}).`
-            : 'No speech transcript segments found yet. Run Whisper transcription or add manual timestamps.',
+            ? `Rule-based analysis of ${segs.length} Whisper transcript segments across ${totalDuration.toFixed(0)}s of speech (${ctx.analysisCoverage}). These are NOT LLM-generated — use Manual AI Prompt for genuine AI recommendations.`
+            : 'Transcript is too short or contains only very brief segments. Add clip timestamps manually.',
         suggestions,
       },
       inputTokens: 0,
