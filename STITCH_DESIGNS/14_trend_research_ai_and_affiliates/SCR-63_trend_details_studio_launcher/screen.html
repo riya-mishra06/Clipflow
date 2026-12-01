@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#33353a", "surface-container-high": "#282a2f", "inverse-primary": "#6d3bd7", "secondary-container": "#4f319c", "primary-container": "#a078ff", "primary": "#d0bcff", "on-primary-fixed": "#23005c", "surface-container-highest": "#33353a", "on-tertiary": "#003824", "on-tertiary-fixed": "#002113", "secondary": "#cebdff", "error": "#ffb4ab", "on-background": "#e2e2e9", "outline": "#958ea0", "tertiary-container": "#00a572", "secondary-fixed-dim": "#cebdff", "outline-variant": "#494454", "on-tertiary-container": "#00311f", "surface-container": "#1e1f25", "surface-bright": "#37393f", "surface-tint": "#d0bcff", "error-container": "#93000a", "tertiary-fixed-dim": "#4edea3", "background": "#111318", "on-secondary-container": "#bea8ff", "on-primary-container": "#340080", "on-surface-variant": "#cbc3d7", "surface": "#111318", "on-tertiary-fixed-variant": "#005236", "on-secondary-fixed-variant": "#4f319c", "primary-fixed-dim": "#d0bcff", "on-primary": "#3c0091", "surface-dim": "#111318", "on-error": "#690005", "primary-fixed": "#e9ddff", "on-surface": "#e2e2e9", "surface-container-low": "#1a1b21", "on-error-container": "#ffdad6", "tertiary-fixed": "#6ffbbe", "on-secondary-fixed": "#21005e", "inverse-on-surface": "#2e3036", "secondary-fixed": "#e8ddff", "tertiary": "#4edea3", "on-secondary": "#381385", "on-primary-fixed-variant": "#5516be", "surface-container-lowest": "#0c0e13", "inverse-surface": "#e2e2e9" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "2rem", "space-sm": "0.75rem", "gutter-mobile": "1rem", "space-xs": "0.5rem", "gutter": "1.5rem", "margin-mobile": "1rem", "space-xl": "2rem", "space-2xl": "3rem", "space-2xs": "0.25rem", "space-lg": "1.5rem", "space-md": "1rem" }, "fontFamily": { "code-timecode": [ "Inter" ], "title-md": [ "Inter" ], "headline-md": [ "Plus Jakarta Sans" ], "headline-xl": [ "Plus Jakarta Sans" ], "body-lg": [ "Inter" ], "headline-xl-mobile": [ "Plus Jakarta Sans" ], "display-lg-mobile": [ "Plus Jakarta Sans" ], "title-lg": [ "Inter" ], "display-lg": [ "Plus Jakarta Sans" ], "label-sm": [ "Inter" ], "headline-lg": [ "Plus Jakarta Sans" ], "body-sm": [ "Inter" ], "body-md": [ "Inter" ], "label-md": [ "Inter" ] }, "fontSize": { "code-timecode": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" } ], "title-md": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" } ], "headline-md": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-xl": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-xl-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "display-lg-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "title-lg": [ "18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low border-r border-outline-variant/30 z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center gap-space-xs border-b border-outline-variant/30"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">movie_edit</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md text-primary tracking-tight leading-none">Clipflow</span><span class="font-label-sm text-label-sm text-outline tracking-wider uppercase leading-none mt-1">Creator Studio</span></div></div><nav class="p-space-xs space-y-space-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Core</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="font-body-sm text-body-sm">Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">domain</span><span class="font-body-sm text-body-sm">Workspaces</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">folder</span><span class="font-body-sm text-body-sm">Projects</span></a></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Production &amp; Studios</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="clipping-studio" href="#"><span class="material-symbols-outlined text-[18px]">content_cut</span><span class="font-body-sm text-body-sm">Clipping Studio</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="native-video-editor" href="#"><span class="material-symbols-outlined text-[18px]">video_settings</span><span class="font-body-sm text-body-sm">Native Video Editor</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-body-sm text-body-sm">Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="storage-and-backups" href="#"><span class="material-symbols-outlined text-[18px]">cloud</span><span class="font-body-sm text-body-sm">Storage &amp; Backups</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">mic</span><span class="font-body-sm text-body-sm">Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">animation</span><span class="font-body-sm text-body-sm">Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">file_export</span><span class="font-body-sm text-body-sm">Templates &amp; Exports</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reference-studio" href="#"><span class="material-symbols-outlined text-[18px]">auto_stories</span><span class="font-body-sm text-body-sm">Reference Studio</span></a></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">AI &amp; Growth</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ai-production-assistant" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome</span><span class="font-body-sm text-body-sm">AI Production Assistant</span></a><a aria-current="page" class="flex items-center gap-space-xs px-space-xs py-1.5 rounded transition-colors bg-primary-container text-on-primary-container font-semibold" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span class="font-body-sm text-body-sm">Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-sm text-body-sm">Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">handshake</span><span class="font-body-sm text-body-sm">Affiliates</span></a></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Distribution &amp; Business</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span class="font-body-sm text-body-sm">Calendar &amp; Publish</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span class="font-body-sm text-body-sm">Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span class="font-body-sm text-body-sm">Analytics</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span class="font-body-sm text-body-sm">Finance &amp; Budgets</span></a></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">System &amp; Learning</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">hourglass_top</span><span class="font-body-sm text-body-sm">Background Jobs</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-sm text-body-sm">Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-sm text-body-sm">Settings</span></a></div></nav></div><div class="p-space-xs border-t border-outline-variant/30 bg-surface-container-low"><div class="flex items-center gap-space-xs p-1.5 rounded-lg bg-surface-container"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline truncate">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline text-[18px]">more_vert</span></div></div></aside><div class="pl-60 min-h-screen flex flex-col bg-surface-container-lowest"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 z-40 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-outline"><a class="hover:text-on-surface transition-colors" data-path="dashboard" href="#">Dashboard</a><span>/</span><a class="hover:text-on-surface transition-colors" data-path="trend-discovery" href="#">Trend Discovery</a><span>/</span><span class="text-on-surface font-semibold">Trend Details</span></div><div class="h-4 w-px bg-outline-variant/40"></div><div class="flex items-center gap-space-2xs px-space-xs py-1 bg-surface-container rounded-lg border border-outline-variant/30 text-on-surface"><span class="material-symbols-outlined text-primary text-[16px]">view_quilt</span><span class="font-label-md text-label-md">Creator Studio</span><span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span></div></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs px-space-sm py-1.5 bg-surface-container rounded-lg border border-outline-variant/30 text-outline"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-body-sm text-body-sm">Search studio...</span><kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-[10px] text-outline font-code-timecode">⌘K</kbd></div><a class="flex items-center gap-space-2xs px-space-xs py-1 rounded bg-tertiary/10 border border-tertiary-container/40 text-tertiary hover:bg-tertiary/20 transition-colors" data-path="background-jobs" href="#"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm font-semibold tabular-nums">2 Active Jobs</span></a><div class="relative flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors cursor-pointer"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface-container-lowest"></span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 flex-1 bg-surface-container-lowest"><div class="flex flex-col w-full">
+<div class="max-w-[1600px] w-full mx-auto p-space-lg flex flex-col gap-space-lg">
+<!-- Subpage Breadcrumbs & Micro Navigation -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm text-body-sm font-body-sm text-outline">
+<div class="flex items-center gap-space-xs">
+<a class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors" data-path="trend-discovery" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to Trend Discovery</span>
+</a>
+<span class="text-outline-variant">/</span>
+<span class="text-outline">Gaming &amp; Virality</span>
+<span class="text-outline-variant">/</span>
+<span class="font-code-timecode text-code-timecode text-primary bg-surface-container px-space-xs py-0.5 rounded">TRD-8821</span>
+</div>
+<div class="flex items-center gap-space-xs text-label-sm font-label-sm text-outline">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>Telemetry Stream Active</span>
+<span class="text-outline-variant">•</span>
+<span class="font-code-timecode tabular-nums">Sync Latency: 142ms</span>
+</div>
+</div>
+<!-- Trend Main Header Card -->
+<header class="bg-surface-container-low p-space-lg rounded-xl border border-outline-variant/40 flex flex-col xl:flex-row justify-between items-start xl:items-center gap-space-lg shadow-sm relative overflow-visible">
+<!-- Glow Accent Overlay -->
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Left Title & Metric Stack -->
+<div class="flex flex-col gap-space-sm max-w-4xl z-10">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-code-timecode text-code-timecode tabular-nums bg-surface-container-high text-primary px-space-xs py-0.5 rounded font-medium">
+            TRD-8821
+          </span>
+<span class="bg-surface-container px-space-xs py-0.5 rounded text-on-surface-variant font-label-sm text-label-sm">
+            Gaming &amp; Simulation
+          </span>
+<span class="bg-tertiary-container/30 text-tertiary font-label-md text-label-md px-space-xs py-0.5 rounded inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+            Surging Exponential
+          </span>
+<span class="bg-surface-container text-outline font-label-sm text-label-sm px-space-xs py-0.5 rounded">
+            9:16 Short-Form Native
+          </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight leading-tight">
+          GTA 5 Ragdoll Physics &amp; Vehicle Yeet Glitches
+        </h1>
+<!-- Cross-Platform Analytics Strip -->
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-space-xs pt-1">
+<!-- YouTube Shorts -->
+<div class="inline-flex items-center gap-1.5 bg-surface-container/60 px-2.5 py-1 rounded text-body-sm font-body-sm text-on-surface-variant">
+<svg class="w-3.5 h-3.5 text-error fill-current" viewbox="0 0 24 24">
+<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+</svg>
+<span class="font-medium text-on-surface">YT Shorts:</span>
+<span class="font-code-timecode text-tertiary tabular-nums font-semibold">+142% 7d</span>
+</div>
+<!-- Instagram Reels -->
+<div class="inline-flex items-center gap-1.5 bg-surface-container/60 px-2.5 py-1 rounded text-body-sm font-body-sm text-on-surface-variant">
+<svg class="w-3.5 h-3.5 text-secondary fill-current" viewbox="0 0 24 24">
+<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+</svg>
+<span class="font-medium text-on-surface">Reels:</span>
+<span class="font-code-timecode tabular-nums text-on-surface">8.4M Impressions</span>
+</div>
+<!-- TikTok -->
+<div class="inline-flex items-center gap-1.5 bg-surface-container/60 px-2.5 py-1 rounded text-body-sm font-body-sm text-on-surface-variant">
+<svg class="w-3.5 h-3.5 text-on-surface fill-current" viewbox="0 0 24 24">
+<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path>
+</svg>
+<span class="font-medium text-on-surface">TikTok:</span>
+<span class="font-code-timecode tabular-nums text-on-surface">4.2M Posts</span>
+</div>
+<!-- Google Search Index -->
+<div class="inline-flex items-center gap-1.5 bg-surface-container/60 px-2.5 py-1 rounded text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[15px]">query_stats</span>
+<span class="font-medium text-on-surface">Search Index:</span>
+<span class="font-code-timecode tabular-nums text-on-surface">92/100</span>
+</div>
+<!-- Velocity Metric Indicator -->
+<div class="inline-flex items-center gap-2 pl-space-xs">
+<div class="flex items-center gap-1 text-tertiary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span class="tabular-nums font-semibold">Velocity: 94.6</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">
+              (Est. 12-day window before saturation)
+            </span>
+</div>
+</div>
+</div>
+<!-- Right Action Cluster & Studio Dispatcher Menu Trigger -->
+<div class="flex flex-wrap items-center gap-space-xs z-20 self-stretch xl:self-center">
+<!-- Watchlist Toggle -->
+<button class="h-10 px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-body-sm font-body-sm font-medium transition-colors flex items-center gap-1.5 active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">bookmark_add</span>
+<span>Add to Watchlist</span>
+</button>
+<!-- Export Dossier -->
+<button class="h-10 w-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center active:translate-y-px" title="Export Trend Dossier (.json)" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<!-- Primary Launch Button with Dropdown Drawer Trigger -->
+<div class="relative group/launcher">
+<button class="h-10 px-space-lg rounded-lg bg-primary text-on-primary font-title-md text-title-md font-semibold shadow-md hover:bg-primary-container hover:text-on-primary-container transition-all flex items-center gap-space-xs active:translate-y-px" id="studioLauncherBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<span>Launch Studio Project</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover/launcher:rotate-180">expand_more</span>
+</button>
+<!-- Dropdown Menu / Pipeline Selector -->
+<div class="absolute right-0 top-full mt-2 w-80 bg-surface-container-high rounded-xl p-2 shadow-2xl opacity-0 translate-y-2 pointer-events-none group-hover/launcher:opacity-100 group-hover/launcher:translate-y-0 group-hover/launcher:pointer-events-auto transition-all duration-200 z-50">
+<div class="px-space-xs py-1 text-label-sm font-label-sm uppercase tracking-wider text-outline">
+              Target Studio Pipeline
+            </div>
+<a class="flex items-start gap-space-xs p-2 rounded-lg hover:bg-surface-container transition-colors group/item" data-path="clipping-studio" href="#">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-primary group-hover/item:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">content_cut</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface flex items-center justify-between">
+                  Clipping Studio <span class="font-code-timecode text-[10px] text-tertiary">SCR-46</span>
+</span>
+<span class="text-label-sm font-label-sm text-outline truncate">Auto-tag &amp; clip GTA vods with high yeet speed</span>
+</div>
+</a>
+<a class="flex items-start gap-space-xs p-2 rounded-lg hover:bg-surface-container transition-colors group/item" data-path="reference-studio" href="#">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-primary group-hover/item:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface flex items-center justify-between">
+                  Reference Studio <span class="font-code-timecode text-[10px] text-tertiary">SCR-66</span>
+</span>
+<span class="text-label-sm font-label-sm text-outline truncate">Dissect pacing DNA, hook duration &amp; audio cutpoints</span>
+</div>
+</a>
+<a class="flex items-start gap-space-xs p-2 rounded-lg hover:bg-surface-container transition-colors group/item" data-path="ai-production-assistant" href="#">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-primary group-hover/item:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface flex items-center justify-between">
+                  AI Video Studio <span class="font-code-timecode text-[10px] text-tertiary">SCR-52</span>
+</span>
+<span class="text-label-sm font-label-sm text-outline truncate">Pre-load SDXL LoRA &amp; physics anomaly generator</span>
+</div>
+</a>
+<a class="flex items-start gap-space-xs p-2 rounded-lg hover:bg-surface-container transition-colors group/item" data-path="native-video-editor" href="#">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-primary group-hover/item:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">video_settings</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface flex items-center justify-between">
+                  UGC / Native Editor <span class="font-code-timecode text-[10px] text-tertiary">SCR-58</span>
+</span>
+<span class="text-label-sm font-label-sm text-outline truncate">Assemble multi-cam split-screen reaction layout</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Subpage Navigation Tabs & Engine Meta Readout -->
+<div class="flex flex-wrap items-center justify-between gap-space-md border-b border-outline-variant/30">
+<div class="flex items-center gap-space-lg">
+<button class="pb-space-sm font-title-md text-title-md font-semibold text-primary border-b-2 border-primary flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+<span>Historical Analysis &amp; Velocity</span>
+</button>
+<button class="pb-space-sm font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+<span>Content Recommendations &amp; Scripts</span>
+<span class="bg-primary/20 text-primary px-1.5 py-0.5 rounded text-[11px] font-code-timecode">3 Hooks</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs text-label-sm font-label-sm text-outline pb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+<span>Data Synced: <span class="text-on-surface-variant font-code-timecode">4m ago</span> (Gemini 1.5 Flash + YouTube Data API v3)</span>
+</div>
+</div>
+<!-- 2-Column Workstation Layout -->
+<div class="grid grid-cols-12 items-start gap-space-lg">
+<!-- ================= LEFT COLUMN (Col 12 -> 7) ================= -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Card 1: Historical Trend Trajectory & Velocity Analysis -->
+<section class="bg-surface-container-low rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-md shadow-sm">
+<!-- Card Header & Time Switcher -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-on-surface">
+                Velocity Trajectory &amp; Engagement Forecast
+              </h2>
+<span class="font-body-sm text-body-sm text-outline">
+                Observed volume trajectory overlaid with neural decay projection
+              </span>
+</div>
+<!-- Time Filter Switcher -->
+<div class="flex items-center p-0.5 bg-surface-container rounded-lg self-start sm:self-auto">
+<button class="px-space-xs py-1 rounded text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">7D</button>
+<button class="px-space-xs py-1 rounded text-label-sm font-label-sm font-semibold bg-surface-container-high text-primary shadow-xs" type="button">14D</button>
+<button class="px-space-xs py-1 rounded text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">30D</button>
+<button class="px-space-xs py-1 rounded text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">All</button>
+</div>
+</div>
+<!-- Micro Metric Stat Badges -->
+<div class="grid grid-cols-3 gap-space-xs bg-surface-container/50 p-space-xs rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Peak Velocity</span>
+<span class="font-code-timecode text-code-timecode font-semibold text-tertiary tabular-nums">3.8x baseline</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Saturation Status</span>
+<span class="font-code-timecode text-code-timecode font-semibold text-on-surface tabular-nums">Stage 2/5 (Growth)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Avg 3s Retention</span>
+<span class="font-code-timecode text-code-timecode font-semibold text-primary tabular-nums">88.4% Hold</span>
+</div>
+</div>
+<!-- Inline SVG Chart Visualization (14-Day Trajectory with Forecast) -->
+<div class="relative w-full bg-surface-container-lowest rounded-lg p-space-sm pt-space-md overflow-hidden">
+<!-- Forecast Area Watermark -->
+<div class="absolute right-3 top-3 text-[10px] font-code-timecode uppercase tracking-wider text-outline/60 flex items-center gap-1.5">
+<span class="w-2 h-0.5 bg-primary border-t border-dashed border-primary"></span>
+<span>Predicted Horizon (Gemini Model)</span>
+</div>
+<!-- SVG Graph Canvas -->
+<svg class="w-full h-56 overflow-visible" preserveaspectratio="none" viewbox="0 0 700 240">
+<defs>
+<lineargradient id="primaryAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#a078ff" stop-opacity="0.38"></stop>
+<stop offset="70%" stop-color="#8b5cf6" stop-opacity="0.08"></stop>
+<stop offset="100%" stop-color="#111318" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="forecastAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4edea3" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#111318" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Subtle Background Grid Lines -->
+<line stroke="#494454" stroke-dasharray="3,3" stroke-opacity="0.2" x1="40" x2="680" y1="30" y2="30"></line>
+<line stroke="#494454" stroke-dasharray="3,3" stroke-opacity="0.2" x1="40" x2="680" y1="80" y2="80"></line>
+<line stroke="#494454" stroke-dasharray="3,3" stroke-opacity="0.2" x1="40" x2="680" y1="130" y2="130"></line>
+<line stroke="#494454" stroke-dasharray="3,3" stroke-opacity="0.2" x1="40" x2="680" y1="180" y2="180"></line>
+<!-- Y-Axis Labels -->
+<text fill="#958ea0" font-family="Inter" font-size="10" text-anchor="end" x="32" y="34">4.0M</text>
+<text fill="#958ea0" font-family="Inter" font-size="10" text-anchor="end" x="32" y="84">2.5M</text>
+<text fill="#958ea0" font-family="Inter" font-size="10" text-anchor="end" x="32" y="134">1.0M</text>
+<text fill="#958ea0" font-family="Inter" font-size="10" text-anchor="end" x="32" y="184">0.1M</text>
+<!-- Vertical Forecast Split Line (at Day 10, x = 480) -->
+<line stroke="#958ea0" stroke-dasharray="4,4" stroke-opacity="0.4" x1="480" x2="480" y1="20" y2="195"></line>
+<text fill="#4edea3" font-family="Inter" font-size="9" font-weight="600" x="485" y="28">TODAY (DAY 10)</text>
+<!-- Historical Fill Gradient Area (Days 1 to 10: x 50 -> 480) -->
+<path d="M 50 185 
+                       C 110 180, 160 172, 210 155 
+                       C 260 138, 300 120, 360 85 
+                       C 410 56, 440 45, 480 38 
+                       L 480 195 L 50 195 Z" fill="url(#primaryAreaGrad)"></path>
+<!-- Forecast Fill Gradient Area (Days 10 to 14: x 480 -> 660) -->
+<path d="M 480 38 
+                       C 530 32, 590 28, 660 40 
+                       L 660 195 L 480 195 Z" fill="url(#forecastAreaGrad)"></path>
+<!-- Observed Main Curve Line -->
+<path d="M 50 185 
+                       C 110 180, 160 172, 210 155 
+                       C 260 138, 300 120, 360 85 
+                       C 410 56, 440 45, 480 38" fill="none" stroke="#d0bcff" stroke-linecap="round" stroke-width="3"></path>
+<!-- Forecast Trajectory (Dashed Curve) -->
+<path d="M 480 38 
+                       C 530 32, 590 28, 660 40" fill="none" stroke="#4edea3" stroke-dasharray="6,4" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Key Milestone Event Markers -->
+<!-- Event 1: Reddit Seed Spark -->
+<circle cx="210" cy="155" fill="#1e1f25" r="4.5" stroke="#a078ff" stroke-width="2.5"></circle>
+<!-- Event 2: TikTok Audio Influx -->
+<circle cx="360" cy="85" fill="#1e1f25" r="4.5" stroke="#a078ff" stroke-width="2.5"></circle>
+<!-- Event 3: Today Apex Ingestion Point -->
+<circle cx="480" cy="38" fill="#4edea3" r="5" stroke="#0c0e13" stroke-width="2"></circle>
+<!-- X-Axis Labels (Nov 12 to Nov 25) -->
+<text fill="#958ea0" font-family="Inter" font-size="10" x="50" y="215">Nov 12</text>
+<text fill="#958ea0" font-family="Inter" font-size="10" x="190" y="215">Nov 15</text>
+<text fill="#958ea0" font-family="Inter" font-size="10" x="330" y="215">Nov 18</text>
+<text fill="#d0bcff" font-family="Inter" font-size="10" font-weight="600" x="470" y="215">Nov 21</text>
+<text fill="#958ea0" font-family="Inter" font-size="10" x="610" y="215">Nov 25</text>
+</svg>
+<!-- Event Annotation Badges -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-2 pt-2 border-t border-outline-variant/30 text-label-sm font-label-sm">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+<span>Day 4: Reddit r/gaming Clip Viral</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+<span>Day 7: Phonk Sound Spark</span>
+</div>
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+<span>Day 10: Whop Bounty Campaign Ingested</span>
+</div>
+</div>
+</div>
+<!-- Trajectory Breakdown Data Ribbons -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-1">
+<!-- Platform Share Ratio -->
+<div class="flex flex-col gap-1 p-2.5 rounded-lg bg-surface-container">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline">
+<span>Platform Distribution</span>
+<span class="font-code-timecode text-on-surface">100%</span>
+</div>
+<!-- Multi-color Segmented Bar -->
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden flex">
+<div class="h-full bg-error" style="width: 48%" title="YouTube Shorts (48%)"></div>
+<div class="h-full bg-on-surface" style="width: 36%" title="TikTok (36%)"></div>
+<div class="h-full bg-secondary" style="width: 16%" title="Instagram Reels (16%)"></div>
+</div>
+<div class="flex justify-between text-[11px] font-code-timecode text-on-surface-variant">
+<span>YT 48%</span>
+<span>TT 36%</span>
+<span>IG 16%</span>
+</div>
+</div>
+<!-- Sound Alignment -->
+<div class="flex flex-col gap-1 p-2.5 rounded-lg bg-surface-container">
+<span class="text-label-sm font-label-sm text-outline">Dominant Sound Engine</span>
+<div class="flex items-center gap-1.5 text-on-surface font-body-sm font-medium truncate">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0">graphic_eq</span>
+<span class="truncate">Phonk Drift Anthem (140 BPM)</span>
+</div>
+<span class="text-[11px] font-code-timecode text-tertiary">1.2M UGC Creates</span>
+</div>
+<!-- Average Clip Length -->
+<div class="flex flex-col gap-1 p-2.5 rounded-lg bg-surface-container">
+<span class="text-label-sm font-label-sm text-outline">Median Duration</span>
+<div class="flex items-center gap-1.5 text-on-surface font-body-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">timelapse</span>
+<span class="font-code-timecode tabular-nums">22.4 seconds</span>
+</div>
+<span class="text-[11px] font-code-timecode text-outline">Optimal Window: 18s - 24s</span>
+</div>
+</div>
+</section>
+<!-- Card 2: Competitor Reference Videos Grid (9:16 Aspect Formats) -->
+<section class="bg-surface-container-low rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-md shadow-sm">
+<!-- Section Header & Filter Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface">
+                Competitor Benchmark Cuts
+              </h2>
+<span class="bg-surface-container-high text-primary font-code-timecode text-code-timecode px-2 py-0.5 rounded font-semibold tabular-nums">
+                4 Verified
+              </span>
+</div>
+<div class="flex items-center gap-1 text-label-sm font-label-sm text-outline">
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface font-medium hover:bg-surface-container-high transition-colors" type="button">Highest Retention</button>
+<button class="px-2 py-1 rounded hover:bg-surface-container hover:text-on-surface transition-colors" type="button">Most Views</button>
+</div>
+</div>
+<!-- 2x2 Grid of 9:16 Competitor Vertical Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Benchmark Cut 1 -->
+<div class="bg-surface-container rounded-lg p-space-xs flex flex-col gap-space-xs group hover:bg-surface-container-high/60 transition-colors">
+<div class="relative w-full aspect-[9/16] rounded bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High quality dynamic screenshot of GTA 5 stunt motorcycle launching off Maze Bank tower with motion blur, neon Los Santos sunset skyline in background, dramatic low camera angle, hyper realistic video game physics render with electric purple lighting accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrgyNuOjqxf_X7QoCmRab6Qv2obqOwhAx5GEICV82CTK38EeI7Rj04XB0L_jzj4EnHyjIn5qzz7Ip-YDlFuSucyHQT20j15JG4UoIien1IcxcGJQ9yjnGr_nc43DwVDK7uTsUjkl8KwysHEtkemfCZ5Ee-MJxU5Ln0xFUCYhxsCcIjqQ98KsAEkRTNm-NUckVOTuLy1nYspolplrEfdxeWo8WX5cwGxFIHu49OIkTr1Hy3cbVDJgPbbV6kyMBagw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<!-- Duration Badge -->
+<span class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-code-timecode text-[11px] px-1.5 py-0.5 rounded tabular-nums">
+                  00:24
+                </span>
+<!-- 3s Retention Metric Badge -->
+<div class="absolute top-2 left-2 bg-tertiary-container/80 backdrop-blur-md text-on-tertiary font-label-sm text-label-sm px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bolt</span>
+<span class="font-semibold tabular-nums">88.4% 3s Hold</span>
+</div>
+<!-- Lower Overlay Metadata -->
+<div class="absolute bottom-2 left-2 right-2 flex flex-col gap-0.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@stuntgod_gtav</span>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant font-code-timecode">
+<span class="tabular-nums">4.2M Views</span>
+<span class="tabular-nums text-primary">642K Likes</span>
+</div>
+</div>
+</div>
+<!-- Action & Hook Summary -->
+<div class="flex items-center justify-between pt-1 px-1">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-outline">Hook Architecture</span>
+<span class="text-body-sm font-body-sm font-medium text-on-surface truncate">Curiosity Cliffhanger</span>
+</div>
+<button class="h-8 px-2.5 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-label-sm font-label-sm font-medium text-on-surface flex items-center gap-1" type="button">
+<span>Inspect</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Benchmark Cut 2 -->
+<div class="bg-surface-container rounded-lg p-space-xs flex flex-col gap-space-xs group hover:bg-surface-container-high/60 transition-colors">
+<div class="relative w-full aspect-[9/16] rounded bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Screenshot of GTA 5 armored dump truck flipping horizontally mid-air through electrical powerlines with explosion particles, intense cinematic motion blur, deep obsidian shadows and violet spark highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD22e24sr-rrpEoV1DAjYl0VV3l-jjWpPKDOdw2KvvrVUkhIx1p9NnRu-uFjxzf-HVCGrt-4S-5Q_y0lzflzFkOCCRcToz4LqzgRvOEyzYDRp1C9zToIVHd-CxdQHlAE6a7bG-U_wJCGvDMSCaagIPkUFrrKNP5TCBXqaIH-2hNmYbeuld34fXu_X75OcUVcj7f0HbrY9fEOWszT7mteTyV14M-UqTxdUCv0dbE2QDitc9Z79OdShaCewlZoIlxhA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<span class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-code-timecode text-[11px] px-1.5 py-0.5 rounded tabular-nums">
+                  00:19
+                </span>
+<div class="absolute top-2 left-2 bg-tertiary-container/80 backdrop-blur-md text-on-tertiary font-label-sm text-label-sm px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bolt</span>
+<span class="font-semibold tabular-nums">92.1% 3s Hold</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 flex flex-col gap-0.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@apex_velocity</span>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant font-code-timecode">
+<span class="tabular-nums">2.8M Views</span>
+<span class="tabular-nums text-primary">410K Likes</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 px-1">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-outline">Hook Architecture</span>
+<span class="text-body-sm font-body-sm font-medium text-on-surface truncate">Audio Punch &amp; Yeet</span>
+</div>
+<button class="h-8 px-2.5 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-label-sm font-label-sm font-medium text-on-surface flex items-center gap-1" type="button">
+<span>Inspect</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Benchmark Cut 3 -->
+<div class="bg-surface-container rounded-lg p-space-xs flex flex-col gap-space-xs group hover:bg-surface-container-high/60 transition-colors">
+<div class="relative w-full aspect-[9/16] rounded bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="First person camera perspective of a stunt plane skimming upside down under the Del Perro Pier boardwalk in GTA 5, turbulent water splashes, dynamic wide lens perspective, cinematic dusk lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIBmnSri7DDwIJaR1AEW6Bju8Ifajil7cO6Sjw2jH88T1gdplTimxs5ZaRWvOS2zONdqwRhr7TwZyHYPh9yXu_8Vv5mNnDRmh_Fy0J8xprqMsJpWpgaGvIT4ot6zMRJMHaGcA_zUSQcZpxSYJT6xZitrWUIctO1kn6qU2pglWxqSgsNvQKbIO2Ipg4in4rOI3JiAiSM4Bo_gzJtkgICjPWFiWEL6-zhWybW2-imDSHv_ulOps_XE7ST7VGhiGsrQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<span class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-code-timecode text-[11px] px-1.5 py-0.5 rounded tabular-nums">
+                  00:31
+                </span>
+<div class="absolute top-2 left-2 bg-tertiary-container/80 backdrop-blur-md text-on-tertiary font-label-sm text-label-sm px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bolt</span>
+<span class="font-semibold tabular-nums">79.6% 3s Hold</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 flex flex-col gap-0.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@los_santos_fails</span>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant font-code-timecode">
+<span class="tabular-nums">1.9M Views</span>
+<span class="tabular-nums text-primary">288K Likes</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 px-1">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-outline">Hook Architecture</span>
+<span class="text-body-sm font-body-sm font-medium text-on-surface truncate">Reverse Expectation</span>
+</div>
+<button class="h-8 px-2.5 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-label-sm font-label-sm font-medium text-on-surface flex items-center gap-1" type="button">
+<span>Inspect</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Benchmark Cut 4 -->
+<div class="bg-surface-container rounded-lg p-space-xs flex flex-col gap-space-xs group hover:bg-surface-container-high/60 transition-colors">
+<div class="relative w-full aspect-[9/16] rounded bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Vertical capture of player avatar ragdolling in mid-air above Mount Chiliad with spinning helicopter blades in background, crisp high-contrast gaming graphic with hyper dynamic lighting and violet color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtf7tJvaaJkG0OBtXcJfOnEximOWmWxrO6pQccC0lOOctE7LLAAEAePNlv6hjA-yGBoqzmT82-eUqVDl0cork2NNDmcHT1sjZVlPc3wBs0jazu6uaRNct5-hRPJTcx_1sL7xIYK-JWPI6TfVEOkzNDK5lfw9kmiK7hiluHSKhHZ0dMUG2ncswR8bg-KWhOgwEyLXjMkyGiv-8lfa1Qj6CVDb8d5cZjoVpOQMefW-3y609GU2Dg3xbRhak_meUuQw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<span class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-code-timecode text-[11px] px-1.5 py-0.5 rounded tabular-nums">
+                  00:16
+                </span>
+<div class="absolute top-2 left-2 bg-tertiary-container/80 backdrop-blur-md text-on-tertiary font-label-sm text-label-sm px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bolt</span>
+<span class="font-semibold tabular-nums">84.0% 3s Hold</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 flex flex-col gap-0.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@clipmaster_nexus</span>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant font-code-timecode">
+<span class="tabular-nums">1.4M Views</span>
+<span class="tabular-nums text-primary">194K Likes</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 px-1">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-outline">Hook Architecture</span>
+<span class="text-body-sm font-body-sm font-medium text-on-surface truncate">Speed Ramp Inversion</span>
+</div>
+<button class="h-8 px-2.5 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-label-sm font-label-sm font-medium text-on-surface flex items-center gap-1" type="button">
+<span>Inspect</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Direct Reference Link Action -->
+<a class="w-full py-2.5 px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-body-sm font-body-sm font-semibold transition-colors flex items-center justify-center gap-2 border border-outline-variant/30" data-path="reference-studio" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary">auto_stories</span>
+<span>Open All References in Reference Studio (SCR-27)</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</section>
+</div>
+<!-- ================= RIGHT COLUMN (Col 12 -> 5) ================= -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Card 3: AI Content Recommendations & Viral Hook Angles -->
+<section class="bg-surface-container-low rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-md shadow-sm">
+<!-- Engine Header Status -->
+<div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/30">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">psychology</span>
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight">
+                  Viral Hook Synthesizer
+                </h2>
+<span class="font-label-sm text-label-sm text-outline">
+                  Powered by Gemini 1.5 Pro Hook Engine
+                </span>
+</div>
+</div>
+<span class="bg-tertiary-container/30 text-tertiary font-code-timecode text-[11px] px-2 py-0.5 rounded font-semibold tabular-nums">
+              Confidence: 96.2%
+            </span>
+</div>
+<!-- Micro Tabs -->
+<div class="flex items-center gap-1 text-label-sm font-label-sm text-outline">
+<button class="px-2 py-1 rounded bg-surface-container text-primary font-medium" type="button">Top 3 Retention Hooks</button>
+<button class="px-2 py-1 rounded hover:bg-surface-container transition-colors" type="button">Soundtrack Pairings</button>
+<button class="px-2 py-1 rounded hover:bg-surface-container transition-colors" type="button">Format Directives</button>
+</div>
+<!-- Hook Cards Stack -->
+<div class="flex flex-col gap-space-sm">
+<!-- Angle 01 -->
+<div class="p-space-md rounded-lg bg-surface-container flex flex-col gap-space-xs hover:bg-surface-container-high/70 transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-primary/20 text-primary font-code-timecode text-xs flex items-center justify-center font-bold">1</span>
+<span class="font-title-md text-title-md font-semibold text-on-surface">The Impossible Stunt Inversion</span>
+</div>
+<span class="font-code-timecode text-tertiary text-label-sm font-semibold tabular-nums">89.2% Pred. Hold</span>
+</div>
+<!-- Hook Script Text -->
+<div class="p-space-xs rounded bg-surface-container-lowest font-body-sm text-body-sm text-on-surface italic">
+                “He thought he could clear the airborne chopper with a Sanchez dirtbike...”
+              </div>
+<!-- Cues Breakdown -->
+<div class="flex flex-col gap-1 text-label-sm font-label-sm text-outline pt-1">
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary shrink-0 mt-0.5">graphic_eq</span>
+<span><strong class="text-on-surface-variant">Audio:</strong> -12dB sub-bass drop at 00:01.2s + vinyl scratch cut</span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-tertiary shrink-0 mt-0.5">videocam</span>
+<span><strong class="text-on-surface-variant">Visual:</strong> 1.2x crash zoom on motorcycle rear tire, cyan kinetic kinetic typography pop</span>
+</div>
+</div>
+<!-- Hook Trigger Actions -->
+<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-outline-variant/30">
+<a class="h-8 px-2.5 rounded bg-primary/20 hover:bg-primary text-primary hover:text-on-primary transition-colors text-label-sm font-label-sm font-semibold flex items-center gap-1" data-path="clipping-studio" href="#">
+<span class="material-symbols-outlined text-[14px]">content_cut</span>
+<span>Use in Clipping</span>
+</a>
+<button class="h-8 px-2 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface text-label-sm font-label-sm transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">description</span>
+<span>Draft Script</span>
+</button>
+<button class="h-8 px-2 rounded hover:bg-surface-container-high text-outline hover:text-on-surface text-label-sm font-label-sm transition-colors ml-auto" title="Copy Prompt Payload" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Angle 02 -->
+<div class="p-space-md rounded-lg bg-surface-container flex flex-col gap-space-xs hover:bg-surface-container-high/70 transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-primary/20 text-primary font-code-timecode text-xs flex items-center justify-center font-bold">2</span>
+<span class="font-title-md text-title-md font-semibold text-on-surface">The Reverse Competence Trap</span>
+</div>
+<span class="font-code-timecode text-tertiary text-label-sm font-semibold tabular-nums">84.5% Pred. Hold</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest font-body-sm text-body-sm text-on-surface italic">
+                “99% of GTA players fail this billboard gap jump. Watch the landing.”
+              </div>
+<div class="flex flex-col gap-1 text-label-sm font-label-sm text-outline pt-1">
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary shrink-0 mt-0.5">graphic_eq</span>
+<span><strong class="text-on-surface-variant">Audio:</strong> Phonk bass boost + silent vacuum pause at apex</span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-tertiary shrink-0 mt-0.5">videocam</span>
+<span><strong class="text-on-surface-variant">Visual:</strong> Text card 'NEVER LIFT OFF' with yellow warning highlight, slow-motion ragdoll physics</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-outline-variant/30">
+<a class="h-8 px-2.5 rounded bg-primary/20 hover:bg-primary text-primary hover:text-on-primary transition-colors text-label-sm font-label-sm font-semibold flex items-center gap-1" data-path="ai-production-assistant" href="#">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+<span>Use in AI Video Studio</span>
+</a>
+<button class="h-8 px-2 rounded hover:bg-surface-container-high text-outline hover:text-on-surface text-label-sm font-label-sm transition-colors ml-auto" title="Copy Prompt Payload" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Angle 03 -->
+<div class="p-space-md rounded-lg bg-surface-container flex flex-col gap-space-xs hover:bg-surface-container-high/70 transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-primary/20 text-primary font-code-timecode text-xs flex items-center justify-center font-bold">3</span>
+<span class="font-title-md text-title-md font-semibold text-on-surface">Physics Absurdity &amp; Anti-Climax</span>
+</div>
+<span class="font-code-timecode text-tertiary text-label-sm font-semibold tabular-nums">78.0% Pred. Hold</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest font-body-sm text-body-sm text-on-surface italic">
+                “Physics just completely gave up in Los Santos today.”
+              </div>
+<div class="flex flex-col gap-1 text-label-sm font-label-sm text-outline pt-1">
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary shrink-0 mt-0.5">graphic_eq</span>
+<span><strong class="text-on-surface-variant">Audio:</strong> Lo-fi vinyl crackle + sudden comedic horn SFX at impact</span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-tertiary shrink-0 mt-0.5">videocam</span>
+<span><strong class="text-on-surface-variant">Visual:</strong> Vehicle spinning infinitely in mid-air over skyscraper rooftop</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-outline-variant/30">
+<a class="h-8 px-2.5 rounded bg-primary/20 hover:bg-primary text-primary hover:text-on-primary transition-colors text-label-sm font-label-sm font-semibold flex items-center gap-1" data-path="native-video-editor" href="#">
+<span class="material-symbols-outlined text-[14px]">video_settings</span>
+<span>Use in UGC Studio</span>
+</a>
+<button class="h-8 px-2 rounded hover:bg-surface-container-high text-outline hover:text-on-surface text-label-sm font-label-sm transition-colors ml-auto" title="Copy Prompt Payload" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Card 4: Fast Studio Dispatcher Launcher Widget -->
+<section class="bg-surface-container-low rounded-xl p-space-lg border border-outline-variant/40 flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">
+              Direct Studio Pipelines
+            </h2>
+<span class="text-label-sm font-label-sm text-outline font-code-timecode uppercase">1-Click Hand-off</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Pipeline 1: Clipping Studio -->
+<a class="flex items-center justify-between p-3 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-primary/40 transition-all group" data-path="clipping-studio" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">content_cut</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Clipping Studio</span>
+<span class="font-code-timecode text-[11px] text-tertiary">SCR-46</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">
+                    Auto-ingests GTA streams matching ragdoll velocity filters
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors shrink-0 ml-2">arrow_forward</span>
+</a>
+<!-- Pipeline 2: AI Video Studio -->
+<a class="flex items-center justify-between p-3 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-primary/40 transition-all group" data-path="ai-production-assistant" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-on-surface">AI Video Studio</span>
+<span class="font-code-timecode text-[11px] text-tertiary">SCR-52</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">
+                    Pre-loads SDXL Cyberpunk Stunt LoRA &amp; physics anomaly generator
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors shrink-0 ml-2">arrow_forward</span>
+</a>
+<!-- Pipeline 3: UGC Native Studio -->
+<a class="flex items-center justify-between p-3 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-primary/40 transition-all group" data-path="native-video-editor" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">video_settings</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-on-surface">UGC Studio</span>
+<span class="font-code-timecode text-[11px] text-tertiary">SCR-58</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">
+                    Generates script beats for sponsored creator test
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors shrink-0 ml-2">arrow_forward</span>
+</a>
+<!-- Pipeline 4: Reference Studio -->
+<a class="flex items-center justify-between p-3 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-primary/40 transition-all group" data-path="reference-studio" href="#">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-tertiary flex items-center justify-center shrink-0 group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined text-[20px]">auto_stories</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Reference Studio</span>
+<span class="font-code-timecode text-[11px] text-tertiary">SCR-66</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">
+                    Breaks down pacing DNA &amp; velocity curves
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors shrink-0 ml-2">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

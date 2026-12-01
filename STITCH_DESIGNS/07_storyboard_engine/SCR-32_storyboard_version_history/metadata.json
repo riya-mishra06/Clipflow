@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-32",
+  "stitchScreenId": "da99ec57c6094e49a1d7ba158cee6617",
+  "module": "07_storyboard_engine",
+  "title": "Clipflow - Creator Studio Storyboard Version History (Studio Obsidian)",
+  "specTitle": "Storyboard Version History",
+  "route": "/projects/[id]/storyboard/versions",
+  "parentScreen": "SCR-29 (`/projects/[id]/storyboard`)",
+  "width": "2560",
+  "height": "4796",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/1464c581a40b433d97fc424cc1ce3d8b",
+  "screenshotResource": "projects/7193177268084455593/files/90860865736244aebefb794781052f5f",
+  "localDir": "07_storyboard_engine/SCR-32_storyboard_version_history"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-10",
+  "stitchScreenId": "b858de12944540aab233bee9fe991520",
+  "module": "03_projects_and_workspaces",
+  "title": "Clipflow - Creator Studio Project Overview (Studio Obsidian)",
+  "specTitle": "Clipflow - Creator Studio Project Overview",
+  "route": "/projects/[id]",
+  "parentScreen": "SCR-08 (`/projects`)",
+  "width": "2560",
+  "height": "5680",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/e215ddcf4d4a4b41af6ba97c2360c270",
+  "screenshotResource": "projects/7193177268084455593/files/49ecdd8588564072b37830b444ea6063",
+  "localDir": "03_projects_and_workspaces/SCR-10_project_overview"
+}

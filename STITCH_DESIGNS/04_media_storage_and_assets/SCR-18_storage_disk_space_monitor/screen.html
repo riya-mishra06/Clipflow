@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-container":"#4f319c","primary":"#d0bcff","surface-bright":"#37393f","tertiary-fixed":"#6ffbbe","on-tertiary-fixed":"#002113","surface":"#111318","primary-fixed":"#e9ddff","error-container":"#93000a","on-secondary-fixed":"#21005e","on-surface-variant":"#cbc3d7","on-tertiary-container":"#00311f","surface-container":"#1e1f25","on-error":"#690005","outline-variant":"#494454","outline":"#958ea0","surface-container-lowest":"#0c0e13","tertiary-fixed-dim":"#4edea3","surface-tint":"#d0bcff","secondary-fixed-dim":"#cebdff","tertiary-container":"#00a572","on-primary-fixed":"#23005c","primary-fixed-dim":"#d0bcff","tertiary":"#4edea3","on-error-container":"#ffdad6","on-secondary-fixed-variant":"#4f319c","error":"#ffb4ab","on-surface":"#e2e2e9","on-secondary-container":"#bea8ff","surface-dim":"#111318","on-primary":"#3c0091","surface-container-high":"#282a2f","background":"#111318","inverse-primary":"#6d3bd7","on-primary-container":"#340080","on-primary-fixed-variant":"#5516be","on-tertiary-fixed-variant":"#005236","primary-container":"#a078ff","on-secondary":"#381385","surface-container-low":"#1a1b21","surface-variant":"#33353a","surface-container-highest":"#33353a","on-tertiary":"#003824","inverse-on-surface":"#2e3036","inverse-surface":"#e2e2e9","secondary":"#cebdff","secondary-fixed":"#e8ddff","on-background":"#e2e2e9"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-2xl":"3rem","space-2xs":"0.25rem","gutter":"1.5rem","margin-mobile":"1rem","space-xs":"0.5rem","space-xl":"2rem","space-sm":"0.75rem","space-md":"1rem","space-lg":"1.5rem","gutter-mobile":"1rem","margin":"2rem"},"fontFamily":{"display-lg-mobile":["Plus Jakarta Sans"],"code-timecode":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"display-lg":["Plus Jakarta Sans"],"title-lg":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"title-md":["Inter"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Inter"]},"fontSize":{"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"code-timecode":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"500"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"700"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"500"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low border-r border-outline-variant/40 z-50 flex flex-col justify-between overflow-y-auto select-none"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between border-b border-outline-variant/40"><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[20px]">movie_edit</span></div><div class="flex flex-col"><span class="font-headline-md text-title-md leading-none text-on-surface font-semibold">Clipflow</span><span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-medium">Studio OS</span></div></div><div class="w-2 h-2 rounded-full bg-tertiary"></div></div><div class="px-space-md py-space-sm border-b border-outline-variant/40 bg-surface-container/60"><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-label-md font-semibold text-label-md">MV</div><div class="flex flex-col min-w-0 flex-1"><span class="font-title-md text-body-sm font-medium text-on-surface truncate">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline truncate">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline text-[16px]">verified</span></div></div><nav class="p-space-xs space-y-space-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Core</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="font-body-md text-body-sm">Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">workspaces</span><span class="font-body-md text-body-sm">Workspaces</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">video_library</span><span class="font-body-md text-body-sm">Projects</span></a></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Production &amp; Studios</div><a aria-current="page" class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg transition-colors bg-primary-container text-on-primary-container font-semibold" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-body-md text-body-sm">Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="font-body-md text-body-sm">Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span><span class="font-body-md text-body-sm">Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">layers</span><span class="font-body-md text-body-sm">Templates &amp; Exports</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">bookmarks</span><span class="font-body-md text-body-sm">Reference Library</span></a></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">AI &amp; Growth</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">psychology</span><span class="font-body-md text-body-sm">AI Assistant</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span class="font-body-md text-body-sm">Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-md text-body-sm">Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">handshake</span><span class="font-body-md text-body-sm">Affiliates</span></a></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Distribution &amp; Business</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span class="font-body-md text-body-sm">Calendar &amp; Publish</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span class="font-body-md text-body-sm">Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">insights</span><span class="font-body-md text-body-sm">Analytics</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span class="font-body-md text-body-sm">Finance &amp; Budgets</span></a></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">System &amp; Learning</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">sync</span><span class="font-body-md text-body-sm">Background Jobs</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-md text-body-sm">Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-sm">Settings</span></a></div></nav></div><div class="p-space-xs border-t border-outline-variant/40"><div class="px-space-xs py-2 rounded-lg bg-surface-container flex items-center justify-between text-outline"><span class="font-label-sm text-label-sm font-code-timecode">Engine v2.4.0</span><span class="w-2 h-2 rounded-full bg-tertiary-container"></span></div></div></aside><div class="pl-60 min-h-screen flex flex-col bg-surface-container-lowest"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/40 z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-2xs bg-surface-container-high border border-outline-variant/40 px-2.5 py-1 rounded-lg text-on-surface"><span class="material-symbols-outlined text-primary text-[16px]">corporate_fare</span><span class="font-label-md text-label-md font-semibold">Creator Studio</span><span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span></div><span class="text-outline-variant">/</span><div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md"><span class="text-on-surface font-semibold">Production</span><span class="text-outline">/</span><span>Workspace</span></div></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/40 text-outline hover:text-on-surface cursor-pointer w-48 justify-between"><div class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-body-sm text-body-sm">Search...</span></div><kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-[11px] border border-outline-variant/40">⌘K</kbd></div><a class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high border border-tertiary/40 text-tertiary font-label-sm text-label-sm font-medium" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[14px] animate-spin">progress_activity</span><span class="font-code-timecode tabular-nums font-semibold">2 Active Jobs</span></a><button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex-1 pt-16 bg-surface-container-lowest w-full px-space-lg py-space-lg"><div class="flex flex-col w-full max-w-[1600px] mx-auto space-y-space-lg">
+<!-- Sub-Header & Navigation Lockup -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-xs">
+<div class="space-y-space-xs">
+<a class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md group" data-path="asset-library" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span>Back to Asset Library</span>
+</a>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-semibold tracking-tight">Storage &amp; Disk Space Monitor</h1>
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-high text-amber-300 font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+<span>NVMe Volume at 87.4% Capacity</span>
+</div>
+<div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-code-timecode text-code-timecode tabular-nums">
+<span class="material-symbols-outlined text-[14px] text-tertiary">speed</span>
+<span>Scratch I/O: 4.8 GB/s Read • 3.2 GB/s Write</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        Real-time host volume analysis, NVMe scratch allocations, and automated artifact hygiene.
+      </p>
+</div>
+<!-- Action Toolbar -->
+<div class="flex items-center flex-wrap gap-2.5 shrink-0">
+<a class="h-10 px-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5 font-label-md text-label-md" data-path="asset-library" href="#">
+<span>View Cloud Backups</span>
+<span class="material-symbols-outlined text-[15px]">north_east</span>
+</a>
+<button class="h-10 px-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high active:translate-y-px text-on-surface font-label-md text-label-md transition-all flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">link_off</span>
+<span>Prune Dead Symlinks</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold shadow-sm hover:shadow-primary/20 active:translate-y-px transition-all flex items-center gap-2" id="trigger-clean-temp" type="button">
+<span class="material-symbols-outlined text-[18px]">cleaning_services</span>
+<span>Clean Temporary Files</span>
+</button>
+</div>
+</div>
+<!-- Storage Allocation Breakdown Banner -->
+<section class="bg-surface-container-low rounded-xl p-space-md sm:p-space-lg space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">Volume Allocation</span>
+<span class="font-code-timecode text-code-timecode text-outline tabular-nums">/Volumes/Clipflow-Scratch-01</span>
+</div>
+<div class="flex items-center gap-3 font-code-timecode text-code-timecode tabular-nums">
+<span class="text-on-surface font-medium">1.75 TB Used</span>
+<span class="text-outline">/</span>
+<span class="text-outline">2.0 TB Total</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-amber-300 font-label-sm text-label-sm font-semibold">250 GB Free</span>
+</div>
+</div>
+<!-- Multi-Segment Visual Progress Bar -->
+<div class="w-full h-3.5 bg-surface-container-highest rounded-full overflow-hidden flex" title="Disk Allocation: 87.4% full">
+<!-- Raw Sources: 42.0% -->
+<div class="h-full bg-primary-container transition-all hover:opacity-90" style="width: 42.0%" title="Raw Sources: 840 GB (42.0%)"></div>
+<!-- Proxies: 20.5% -->
+<div class="h-full bg-sky-400 transition-all hover:opacity-90" style="width: 20.5%" title="Render Proxies: 410 GB (20.5%)"></div>
+<!-- Masters: 16.0% -->
+<div class="h-full bg-tertiary transition-all hover:opacity-90" style="width: 16.0%" title="Final Masters: 320 GB (16.0%)"></div>
+<!-- Temp & Scratch: 9.0% -->
+<div class="h-full bg-amber-400 transition-all hover:opacity-90" style="width: 9.0%" title="Temp Scratch: 180 GB (9.0%)"></div>
+<!-- Free: 12.5% (remains base highest bg) -->
+<div class="h-full bg-surface-container-highest transition-all" style="width: 12.5%" title="Available Free: 250 GB (12.5%)"></div>
+</div>
+<!-- 5-Column Allocation Metadata Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-xs pt-1">
+<!-- 1. Raw Footage -->
+<div class="p-3.5 rounded-lg bg-surface-container/70 flex flex-col justify-between space-y-2 hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium truncate">Raw Footage</span>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline tabular-nums">42.0%</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-semibold tabular-nums font-code-timecode">840.0 GB</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">142 source masters</div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant/80 truncate">Immutable capture files</div>
+</div>
+<!-- 2. Render Proxies -->
+<div class="p-3.5 rounded-lg bg-surface-container/70 flex flex-col justify-between space-y-2 hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium truncate">Render Proxies</span>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline tabular-nums">20.5%</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-semibold tabular-nums font-code-timecode">410.2 GB</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">86 ProRes / H.264 files</div>
+</div>
+<div class="font-label-sm text-label-sm text-sky-300/80 truncate">Regenerable on-demand</div>
+</div>
+<!-- 3. Final Deliverables -->
+<div class="p-3.5 rounded-lg bg-surface-container/70 flex flex-col justify-between space-y-2 hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium truncate">Masters &amp; Exports</span>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline tabular-nums">16.0%</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-semibold tabular-nums font-code-timecode">320.5 GB</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">64 rendered cuts</div>
+</div>
+<div class="font-label-sm text-label-sm text-tertiary/80 truncate">Cloud synced to S3</div>
+</div>
+<!-- 4. Temp Scratch & Cache -->
+<div class="p-3.5 rounded-lg bg-surface-container/70 flex flex-col justify-between space-y-2 hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium truncate">Temp Scratch</span>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline tabular-nums">9.0%</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-amber-300 font-semibold tabular-nums font-code-timecode">179.8 GB</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">1,420 cached chunks</div>
+</div>
+<div class="font-label-sm text-label-sm text-amber-400/90 truncate font-medium">Safe to prune: 64.2 GB</div>
+</div>
+<!-- 5. Available Disk -->
+<div class="p-3.5 rounded-lg bg-surface-container/70 flex flex-col justify-between space-y-2 hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-surface-container-highest"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium truncate">Available Disk</span>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline tabular-nums">12.5%</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface font-semibold tabular-nums font-code-timecode">249.5 GB</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">APFS Free Headroom</div>
+</div>
+<div class="font-label-sm text-label-sm text-amber-400 font-medium truncate">Low headroom warning</div>
+</div>
+</div>
+</section>
+<!-- Volume Overview & Policy Diagnostics Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Left: Volume Mounts & Cache Tiers (2 cols) -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl p-space-md sm:p-space-lg flex flex-col justify-between space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="space-y-0.5">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Active Mounts &amp; Cache Architecture</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tiered hardware endpoints and local tensor engine cache footprints.</p>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-container font-code-timecode text-label-sm text-tertiary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          All Mounts Healthy
+        </span>
+</div>
+<!-- Mount Tiers List -->
+<div class="space-y-space-xs">
+<!-- Mount 1 -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container-high transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">hard_drive</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-body-sm font-semibold text-on-surface truncate">Clipflow-Scratch-01</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Primary System</span>
+</div>
+<div class="font-code-timecode text-label-sm text-outline truncate mt-0.5">/Volumes/Clipflow-Scratch-01 • Apple PCIe 4.0 APFS</div>
+</div>
+</div>
+<div class="flex items-center sm:text-right gap-4 justify-between shrink-0">
+<div>
+<div class="font-code-timecode text-body-sm font-semibold text-on-surface tabular-nums">1.75 TB / 2.0 TB</div>
+<div class="font-label-sm text-label-sm text-amber-300">87.4% full (Alert threshold 85%)</div>
+</div>
+<div class="w-12 h-1.5 rounded-full bg-surface-container-highest overflow-hidden hidden sm:block">
+<div class="h-full bg-amber-400 w-[87.4%]"></div>
+</div>
+</div>
+</div>
+<!-- Mount 2 -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container-high transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-sky-400/10 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-body-sm font-semibold text-on-surface truncate">Cloud Cold Vault</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">AWS S3 Glacier</span>
+</div>
+<div class="font-code-timecode text-label-sm text-outline truncate mt-0.5">s3://clipflow-archive-us-east-1 • 99.999999999% Durability</div>
+</div>
+</div>
+<div class="flex items-center sm:text-right gap-4 justify-between shrink-0">
+<div>
+<div class="font-code-timecode text-body-sm font-semibold text-on-surface tabular-nums">14.8 TB Total Vault</div>
+<div class="font-label-sm text-label-sm text-tertiary">Direct Offload Ready</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px] hidden sm:block">lock</span>
+</div>
+</div>
+<!-- Mount 3 -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container-high transition-colors">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-tertiary/10 text-tertiary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-body-sm font-semibold text-on-surface truncate">Whisper &amp; AI Tensor Cache</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Local Weights</span>
+</div>
+<div class="font-code-timecode text-label-sm text-outline truncate mt-0.5">~/.cache/clipflow/models • 6 Large-v3 &amp; DiT weights pinned</div>
+</div>
+</div>
+<div class="flex items-center sm:text-right gap-4 justify-between shrink-0">
+<div>
+<div class="font-code-timecode text-body-sm font-semibold text-on-surface tabular-nums">18.4 GB Pinned</div>
+<div class="font-label-sm text-label-sm text-outline">Resident in Host RAM</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[18px] hidden sm:block">verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Automated Retention Rules (1 col) -->
+<div class="bg-surface-container-low rounded-xl p-space-md sm:p-space-lg flex flex-col justify-between space-y-space-md">
+<div class="space-y-0.5">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Automated Retention</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Background daemon policies for artifact purging.</p>
+</div>
+<!-- Policy Toggles -->
+<div class="space-y-3">
+<!-- Rule 1 -->
+<label class="flex items-start justify-between gap-3 p-3 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+<div class="space-y-0.5 min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Auto-clean stale proxies</span>
+<span class="font-body-sm text-body-sm text-outline block">Prune inactive render proxies older than 14 days.</span>
+</div>
+<input checked="" class="mt-1 w-4 h-4 rounded bg-surface-container-highest text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer accent-primary" type="checkbox"/>
+</label>
+<!-- Rule 2 -->
+<div class="flex items-start justify-between gap-3 p-3 rounded-lg bg-surface-container opacity-90">
+<div class="space-y-0.5 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-on-surface font-medium">Retain raw source cutdowns</span>
+<span class="material-symbols-outlined text-outline text-[14px]">lock</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline block">Locked while parent project is marked active.</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-code-timecode uppercase font-semibold mt-1">LOCKED</span>
+</div>
+<!-- Rule 3 -->
+<label class="flex items-start justify-between gap-3 p-3 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+<div class="space-y-0.5 min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Offload unreferenced VODs</span>
+<span class="font-body-sm text-body-sm text-outline block">Stream directly to Glacier cold tier past 60 days.</span>
+</div>
+<input checked="" class="mt-1 w-4 h-4 rounded bg-surface-container-highest text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer accent-primary" type="checkbox"/>
+</label>
+</div>
+<!-- Schedule Footer -->
+<div class="pt-2 border-t border-outline-variant/30 flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-tertiary">schedule</span>
+<span>Cron: Daily at 03:00 EST</span>
+</span>
+<span class="font-code-timecode text-on-surface font-medium">Next run: 4h 18m</span>
+</div>
+</div>
+</div>
+<!-- Cleanup Candidates Table Section -->
+<section class="bg-surface-container-low rounded-xl p-space-md sm:p-space-lg space-y-space-md">
+<!-- Header with Title, Summary, and Toolbar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2.5">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Cleanup Candidates &amp; Stale Artifacts</h2>
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary font-label-sm text-label-sm font-semibold tabular-nums" id="selected-badge">4 items selected • 48.6 GB reclaimable</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Artifacts flagged for eviction based on LRU access time, invalid caches, and redundant proxies.</p>
+</div>
+<!-- Search & Quick Filters -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">search</span>
+<input class="w-full h-9 pl-8 pr-3 rounded-lg bg-surface-container text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-high transition-colors" id="candidate-search" placeholder="Filter files or paths..." type="text"/>
+</div>
+<div class="flex items-center rounded-lg bg-surface-container p-0.5 text-outline font-label-sm text-label-sm">
+<button class="px-2.5 py-1.5 rounded-md bg-surface-container-high text-on-surface font-medium" type="button">All Stale</button>
+<button class="px-2.5 py-1.5 rounded-md hover:text-on-surface transition-colors" type="button">Temp Cache</button>
+<button class="px-2.5 py-1.5 rounded-md hover:text-on-surface transition-colors" type="button">Proxies</button>
+<button class="px-2.5 py-1.5 rounded-md hover:text-on-surface transition-colors" type="button">Audio Stems</button>
+</div>
+</div>
+</div>
+<!-- Batch Action Floating / Context Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm p-3 rounded-lg bg-surface-container-high" id="batch-action-bar">
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Batch Action Mode: <strong class="text-on-surface font-semibold" id="batch-count">4 items selected</strong> (<span class="font-code-timecode tabular-nums" id="batch-size">48.6 GB</span>)</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-8 px-3 rounded bg-surface-container hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1.5" id="whitelist-selected" type="button">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+<span>Whitelist Path</span>
+</button>
+<button class="h-8 px-3 rounded bg-surface-container hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" id="select-all-safe" type="button">
+          Select All Safe to Delete
+        </button>
+<button class="h-8 px-3.5 rounded bg-error hover:bg-error-container text-on-error font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1.5 shadow-sm active:translate-y-px" id="delete-selected-btn" type="button">
+<span class="material-symbols-outlined text-[15px]">delete_forever</span>
+<span>Clean Selected (48.6 GB)</span>
+</button>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="overflow-x-auto rounded-lg bg-surface-container">
+<table class="w-full text-left font-body-sm text-body-sm text-on-surface">
+<thead class="bg-surface-container-high text-outline font-label-sm text-label-sm uppercase tracking-wider select-none">
+<tr>
+<th class="py-3 px-3.5 w-10 text-center">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-highest text-primary accent-primary cursor-pointer" id="master-checkbox" type="checkbox"/>
+</th>
+<th class="py-3 px-4 font-semibold">File Path &amp; Artifact Name</th>
+<th class="py-3 px-4 font-semibold">Category</th>
+<th class="py-3 px-4 font-semibold">Size</th>
+<th class="py-3 px-4 font-semibold">Last Accessed</th>
+<th class="py-3 px-4 font-semibold">Hygiene Safety</th>
+<th class="py-3 px-4 text-right font-semibold">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-body-sm" id="candidate-rows">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3.5 px-3.5 text-center">
+<input checked="" class="row-selector w-4 h-4 rounded bg-surface-container-highest text-primary accent-primary cursor-pointer" data-size="24.8" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 min-w-[280px]">
+<div class="flex items-center gap-2">
+<span class="font-code-timecode text-code-timecode text-on-surface font-medium truncate max-w-sm">/scratch/proxies/gta_ep01_prores422_proxy.mov</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">MOV</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Project: <span class="text-on-surface-variant font-medium">GTA Funny Moments Ep 01</span></div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-sky-400/10 text-sky-300 font-label-sm text-label-sm font-medium">Render Proxy</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode font-semibold tabular-nums text-on-surface">24.8 GB</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode text-outline tabular-nums">34 days ago</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Safe to Delete
+              </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-right">
+<div class="inline-flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<button class="w-7 h-7 rounded hover:bg-surface-container-highest flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Inspect Path" type="button">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+</button>
+<button class="w-7 h-7 rounded hover:bg-error-container/40 flex items-center justify-center text-outline hover:text-error transition-colors delete-single-btn" title="Delete Artifact" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3.5 px-3.5 text-center">
+<input checked="" class="row-selector w-4 h-4 rounded bg-surface-container-highest text-primary accent-primary cursor-pointer" data-size="14.2" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 min-w-[280px]">
+<div class="flex items-center gap-2">
+<span class="font-code-timecode text-code-timecode text-on-surface font-medium truncate max-w-sm">/tmp/remotion_build_cache/bundle_hash_9a8f21/</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">DIR</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Project: <span class="text-on-surface-variant font-medium">Global Scratch</span></div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-amber-400/10 text-amber-300 font-label-sm text-label-sm font-medium">Frame Cache</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode font-semibold tabular-nums text-on-surface">14.2 GB</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode text-outline tabular-nums">21 days ago</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Safe to Delete
+              </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-right">
+<div class="inline-flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<button class="w-7 h-7 rounded hover:bg-surface-container-highest flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Inspect Path" type="button">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+</button>
+<button class="w-7 h-7 rounded hover:bg-error-container/40 flex items-center justify-center text-outline hover:text-error transition-colors delete-single-btn" title="Delete Artifact" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3.5 px-3.5 text-center">
+<input checked="" class="row-selector w-4 h-4 rounded bg-surface-container-highest text-primary accent-primary cursor-pointer" data-size="5.6" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 min-w-[280px]">
+<div class="flex items-center gap-2">
+<span class="font-code-timecode text-code-timecode text-on-surface font-medium truncate max-w-sm">/scratch/whisper_temp/audio_transcode_chunk_8842.wav</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">WAV</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Project: <span class="text-on-surface-variant font-medium">NovaEnergy UGC</span></div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-amber-400/10 text-amber-300 font-label-sm text-label-sm font-medium">Audio Temp</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode font-semibold tabular-nums text-on-surface">5.6 GB</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode text-outline tabular-nums">18 days ago</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Safe to Delete
+              </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-right">
+<div class="inline-flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<button class="w-7 h-7 rounded hover:bg-surface-container-highest flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Inspect Path" type="button">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+</button>
+<button class="w-7 h-7 rounded hover:bg-error-container/40 flex items-center justify-center text-outline hover:text-error transition-colors delete-single-btn" title="Delete Artifact" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3.5 px-3.5 text-center">
+<input checked="" class="row-selector w-4 h-4 rounded bg-surface-container-highest text-primary accent-primary cursor-pointer" data-size="4.0" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 min-w-[280px]">
+<div class="flex items-center gap-2">
+<span class="font-code-timecode text-code-timecode text-on-surface font-medium truncate max-w-sm">/scratch/lut_conversions/neon_vhs_bake_33x33.cube.cache</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">CUBE</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Project: <span class="text-on-surface-variant font-medium">Patch 3.2 Cutdown</span></div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-amber-400/10 text-amber-300 font-label-sm text-label-sm font-medium">Shader Cache</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode font-semibold tabular-nums text-on-surface">4.0 GB</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode text-outline tabular-nums">45 days ago</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Safe to Delete
+              </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-right">
+<div class="inline-flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<button class="w-7 h-7 rounded hover:bg-surface-container-highest flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Inspect Path" type="button">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+</button>
+<button class="w-7 h-7 rounded hover:bg-error-container/40 flex items-center justify-center text-outline hover:text-error transition-colors delete-single-btn" title="Delete Artifact" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3.5 px-3.5 text-center">
+<input class="row-selector w-4 h-4 rounded bg-surface-container-highest text-primary accent-primary cursor-pointer" data-size="68.4" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 min-w-[280px]">
+<div class="flex items-center gap-2">
+<span class="font-code-timecode text-code-timecode text-on-surface font-medium truncate max-w-sm">/sources/archived_raw/apex_legends_s22_stream_full.mp4</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">MP4</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Project: <span class="text-on-surface-variant font-medium">Apex Legends S22</span></div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-secondary-container/30 text-secondary font-label-sm text-label-sm font-medium">Raw VOD</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode font-semibold tabular-nums text-on-surface">68.4 GB</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode text-outline tabular-nums">58 days ago</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                Review Required
+              </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-right">
+<div class="inline-flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<button class="w-7 h-7 rounded hover:bg-surface-container-highest flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Inspect Path" type="button">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+</button>
+<button class="w-7 h-7 rounded hover:bg-surface-container-highest flex items-center justify-center text-outline hover:text-amber-300 transition-colors" title="Review References" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3.5 px-3.5 text-center">
+<input class="row-selector w-4 h-4 rounded bg-surface-container-highest text-primary accent-primary cursor-pointer" data-size="3.1" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 min-w-[280px]">
+<div class="flex items-center gap-2">
+<span class="font-code-timecode text-code-timecode text-on-surface font-medium truncate max-w-sm">/scratch/audio_stems/whisper_isolation_track_02.flac</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">FLAC</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Project: <span class="text-on-surface-variant font-medium">Whop Bounties</span></div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-sky-400/10 text-sky-300 font-label-sm text-label-sm font-medium">Audio Stem</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode font-semibold tabular-nums text-on-surface">3.1 GB</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-code-timecode text-outline tabular-nums">12 days ago</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-sky-400/20 text-sky-300 font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                Regenerable
+              </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-right">
+<div class="inline-flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<button class="w-7 h-7 rounded hover:bg-surface-container-highest flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Inspect Path" type="button">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+</button>
+<button class="w-7 h-7 rounded hover:bg-error-container/40 flex items-center justify-center text-outline hover:text-error transition-colors delete-single-btn" title="Delete Artifact" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination Metadata -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-xs pt-1 text-outline font-label-sm text-label-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-tertiary">check</span>
+<span>Candidate table refreshed via inotify filesystem indexer (48s ago)</span>
+</div>
+<div class="flex items-center gap-3">
+<span>Showing 6 of 1,420 candidate entries</span>
+<div class="inline-flex items-center gap-1">
+<button class="w-7 h-7 rounded bg-surface-container text-outline opacity-40 cursor-not-allowed flex items-center justify-center" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="w-7 h-7 rounded bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Client Behavior -->
+<script>
+    (function initStorageMonitor() {
+      const masterCheckbox = document.getElementById('master-checkbox');
+      const rowCheckboxes = document.querySelectorAll('.row-selector');
+      const batchCount = document.getElementById('batch-count');
+      const batchSize = document.getElementById('batch-size');
+      const selectedBadge = document.getElementById('selected-badge');
+      const selectAllSafeBtn = document.getElementById('select-all-safe');
+      const deleteSelectedBtn = document.getElementById('delete-selected-btn');
+      const triggerCleanTemp = document.getElementById('trigger-clean-temp');
+      const searchInput = document.getElementById('candidate-search');
+
+      function updateBatchTotals() {
+        let count = 0;
+        let totalSize = 0;
+        rowCheckboxes.forEach(cb => {
+          if (cb.checked) {
+            count++;
+            totalSize += parseFloat(cb.getAttribute('data-size') || 0);
+          }
+        });
+
+        const formattedSize = totalSize.toFixed(1) + ' GB';
+        if (batchCount) batchCount.textContent = `${count} item${count === 1 ? '' : 's'} selected`;
+        if (batchSize) batchSize.textContent = formattedSize;
+        if (selectedBadge) selectedBadge.textContent = `${count} items selected • ${formattedSize} reclaimable`;
+        if (deleteSelectedBtn) {
+          deleteSelectedBtn.innerHTML = `<span class="material-symbols-outlined text-[15px]">delete_forever</span><span>Clean Selected (${formattedSize})</span>`;
+          deleteSelectedBtn.disabled = count === 0;
+          deleteSelectedBtn.classList.toggle('opacity-50', count === 0);
+          deleteSelectedBtn.classList.toggle('cursor-not-allowed', count === 0);
+        }
+      }
+
+      if (masterCheckbox) {
+        masterCheckbox.addEventListener('change', (e) => {
+          rowCheckboxes.forEach(cb => {
+            cb.checked = e.target.checked;
+          });
+          updateBatchTotals();
+        });
+      }
+
+      rowCheckboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          const allChecked = Array.from(rowCheckboxes).every(c => c.checked);
+          if (masterCheckbox) masterCheckbox.checked = allChecked;
+          updateBatchTotals();
+        });
+      });
+
+      if (selectAllSafeBtn) {
+        selectAllSafeBtn.addEventListener('click', () => {
+          rowCheckboxes.forEach(cb => {
+            const tr = cb.closest('tr');
+            const isSafe = tr && tr.innerText.includes('Safe to Delete');
+            cb.checked = Boolean(isSafe);
+          });
+          if (masterCheckbox) masterCheckbox.checked = false;
+          updateBatchTotals();
+        });
+      }
+
+      document.querySelectorAll('.delete-single-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const row = e.target.closest('tr');
+          if (row) {
+            row.style.opacity = '0.3';
+            setTimeout(() => {
+              const cb = row.querySelector('.row-selector');
+              if (cb) cb.checked = false;
+              row.remove();
+              updateBatchTotals();
+            }, 180);
+          }
+        });
+      });
+
+      if (deleteSelectedBtn) {
+        deleteSelectedBtn.addEventListener('click', () => {
+          rowCheckboxes.forEach(cb => {
+            if (cb.checked) {
+              const row = cb.closest('tr');
+              if (row) row.remove();
+            }
+          });
+          if (masterCheckbox) masterCheckbox.checked = false;
+          updateBatchTotals();
+        });
+      }
+
+      if (triggerCleanTemp) {
+        triggerCleanTemp.addEventListener('click', () => {
+          triggerCleanTemp.disabled = true;
+          const originalText = triggerCleanTemp.innerHTML;
+          triggerCleanTemp.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Purging Temp...</span>`;
+          setTimeout(() => {
+            triggerCleanTemp.innerHTML = `<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span><span>Purged 64.2 GB</span>`;
+            setTimeout(() => {
+              triggerCleanTemp.innerHTML = originalText;
+              triggerCleanTemp.disabled = false;
+            }, 2500);
+          }, 1200);
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const query = e.target.value.toLowerCase();
+          document.querySelectorAll('#candidate-rows tr').forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(query) ? '' : 'none';
+          });
+        });
+      }
+
+      updateBatchTotals();
+    })();
+  </script>
+</div></main></div></body></html>

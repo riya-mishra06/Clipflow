@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-33",
+  "stitchScreenId": "b940ef2ced984adab96f01d1bb4804f8",
+  "module": "08_ugc_studio",
+  "title": "Clipflow - Creator Studio UGC Studio: Product Brief & Image Upload (Studio Obsidian)",
+  "specTitle": "UGC Studio \u2014 Product Brief & Image Upload",
+  "route": "/studio/ugc/[projectId]",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "2560",
+  "height": "2048",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/97161adac7bb450493d8e8919774fec7",
+  "screenshotResource": "projects/7193177268084455593/files/eddc18ff8dea4206b314ac3954ec8884",
+  "localDir": "08_ugc_studio/SCR-33_ugc_studio_product_brief_image_upload"
+}

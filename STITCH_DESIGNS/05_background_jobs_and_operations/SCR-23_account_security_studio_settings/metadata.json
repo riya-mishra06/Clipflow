@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-23",
+  "stitchScreenId": "50bb68139553408b8dd6e86a796115d1",
+  "module": "05_background_jobs_and_operations",
+  "title": "Clipflow - Creator Studio Settings & Studio Diagnostics (Studio Obsidian)",
+  "specTitle": "Clipflow - Creator Studio Notifications & Account Settings",
+  "route": "/settings",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "4746",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/f7a5553fd25c4250b4a91b42fb485190",
+  "screenshotResource": "projects/7193177268084455593/files/b1853cb8fac843e490e347e0a0a22b4c",
+  "localDir": "05_background_jobs_and_operations/SCR-23_account_security_studio_settings"
+}

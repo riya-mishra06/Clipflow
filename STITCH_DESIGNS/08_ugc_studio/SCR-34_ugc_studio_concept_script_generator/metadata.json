@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-34",
+  "stitchScreenId": "eb914bb96872442383ce05f240ab8216",
+  "module": "08_ugc_studio",
+  "title": "Clipflow - Creator Studio UGC Studio: Concept & Script Generator (Studio Obsidian)",
+  "specTitle": "UGC Studio \u2014 Concept & Script Generator",
+  "route": "/studio/ugc/[projectId]/script",
+  "parentScreen": "SCR-33 (`/studio/ugc/[projectId]`)",
+  "width": "2560",
+  "height": "3086",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/b63cb659eb764f5aa4681625209a4952",
+  "screenshotResource": "projects/7193177268084455593/files/6863cb527c4744c4b819a61bb3555c33",
+  "localDir": "08_ugc_studio/SCR-34_ugc_studio_concept_script_generator"
+}

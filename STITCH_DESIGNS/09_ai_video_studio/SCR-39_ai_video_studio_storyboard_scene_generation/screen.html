@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#340080", "surface-container-lowest": "#0c0e13", "on-tertiary-fixed-variant": "#005236", "tertiary-fixed-dim": "#4edea3", "on-secondary-fixed-variant": "#4f319c", "outline": "#958ea0", "inverse-on-surface": "#2e3036", "on-tertiary-fixed": "#002113", "surface-container-highest": "#33353a", "on-tertiary": "#003824", "on-primary-fixed": "#23005c", "surface-container-low": "#1a1b21", "surface-dim": "#111318", "background": "#111318", "secondary": "#cebdff", "secondary-fixed": "#e8ddff", "surface-tint": "#d0bcff", "inverse-surface": "#e2e2e9", "on-primary-fixed-variant": "#5516be", "tertiary-fixed": "#6ffbbe", "secondary-container": "#4f319c", "outline-variant": "#494454", "on-surface": "#e2e2e9", "on-background": "#e2e2e9", "on-primary": "#3c0091", "tertiary-container": "#00a572", "on-error-container": "#ffdad6", "surface-container": "#1e1f25", "primary-container": "#a078ff", "error-container": "#93000a", "surface": "#111318", "primary-fixed-dim": "#d0bcff", "secondary-fixed-dim": "#cebdff", "on-error": "#690005", "on-secondary-container": "#bea8ff", "on-secondary": "#381385", "on-secondary-fixed": "#21005e", "inverse-primary": "#6d3bd7", "primary-fixed": "#e9ddff", "on-surface-variant": "#cbc3d7", "surface-bright": "#37393f", "error": "#ffb4ab", "tertiary": "#4edea3", "on-tertiary-container": "#00311f", "surface-container-high": "#282a2f", "primary": "#d0bcff", "surface-variant": "#33353a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.5rem", "space-md": "1rem", "space-xs": "0.5rem", "space-sm": "0.75rem", "space-2xs": "0.25rem", "gutter-mobile": "1rem", "margin": "2rem", "space-xl": "2rem", "margin-mobile": "1rem", "space-2xl": "3rem", "space-lg": "1.5rem" }, "fontFamily": { "display-lg": ["Plus Jakarta Sans"], "title-lg": ["Inter"], "code-timecode": ["Inter"], "label-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "title-md": ["Inter"], "label-sm": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "body-sm": ["Inter"], "body-lg": ["Inter"] }, "fontSize": { "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "code-timecode": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }], "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }] } } } }</script></head><body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><aside class="fixed top-0 left-0 bottom-0 w-60 z-50 bg-surface flex flex-col justify-between border-r border-outline-variant/20 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 px-space-md flex items-center gap-space-xs border-b border-outline-variant/20 flex-shrink-0"><div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">movie_filter</span></div><div class="flex flex-col"><span class="font-headline-md text-title-md font-semibold tracking-tight text-on-surface leading-tight">Clipflow</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline leading-none">Studio OS</span></div></div><div class="flex-1 overflow-y-auto px-space-xs py-space-sm space-y-space-md"><div class="space-y-space-2xs"><p class="px-space-xs font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline">Core</p><nav class="space-y-0.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">layers</span><span>Workspaces</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">folder_open</span><span>Projects</span></a></nav></div><div class="space-y-space-2xs"><p class="px-space-xs font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline">Production & Studios</p><nav class="space-y-0.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="ugc-studio" href="#"><span class="material-symbols-outlined text-[18px]">smart_display</span><span>UGC Studio</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="clipping-studio" href="#"><span class="material-symbols-outlined text-[18px]">content_cut</span><span>Clipping Studio</span></a><a aria-current="page" class="flex items-center gap-space-xs px-space-xs py-1.5 transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="ai-video-studio" href="#"><span class="material-symbols-outlined text-[18px]">auto_videocam</span><span>AI Video Studio</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="native-video-editor" href="#"><span class="material-symbols-outlined text-[18px]">timeline</span><span>Native Video Editor</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">video_library</span><span>Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="storage-and-backups" href="#"><span class="material-symbols-outlined text-[18px]">cloud_sync</span><span>Storage & Backups</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">mic</span><span>Audio & Voiceover</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">gesture</span><span>Motion & Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">file_download</span><span>Templates & Exports</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">bookmarks</span><span>Reference Library</span></a></nav></div><div class="space-y-space-2xs"><p class="px-space-xs font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline">AI & Growth</p><nav class="space-y-0.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">neurology</span><span>AI Assistant</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span>Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span>Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">link</span><span>Affiliates</span></a></nav></div><div class="space-y-space-2xs"><p class="px-space-xs font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline">Distribution & Business</p><nav class="space-y-0.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span>Calendar & Publish</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">hub</span><span>Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span>Analytics</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span>Finance & Budgets</span></a></nav></div><div class="space-y-space-2xs"><p class="px-space-xs font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline">System & Learning</p><nav class="space-y-0.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center justify-between px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="background-jobs" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">hourglass_empty</span><span>Background Jobs</span></div><span class="px-1.5 py-0.5 rounded-full bg-surface-container-highest text-primary font-code-timecode text-label-sm tabular-nums">2</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span>Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a></nav></div></div></div><div class="p-space-xs border-t border-outline-variant/20 flex-shrink-0 bg-surface-container-lowest"><div class="flex items-center gap-space-xs p-1.5 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md font-semibold text-on-surface truncate">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline truncate">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline-variant text-[16px]">unfold_more</span></div></div></aside><div class="pl-60 min-h-screen flex flex-col bg-background"><header class="fixed top-0 left-60 right-0 h-16 z-40 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/20 flex items-center justify-between px-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface border border-outline-variant/30 text-body-sm font-medium"><span class="material-symbols-outlined text-[16px] text-primary">token</span><span>Creator Studio</span><span class="material-symbols-outlined text-[16px] text-outline">keyboard_arrow_down</span></div><div class="hidden lg:flex items-center gap-1.5 text-body-sm font-label-sm text-outline truncate"><span class="hover:text-on-surface cursor-pointer">Dashboard</span><span>/</span><span class="hover:text-on-surface cursor-pointer">Projects</span><span>/</span><span class="hover:text-on-surface cursor-pointer">AI Video Studio</span><span>/</span><span class="text-on-surface font-medium truncate">Scene Production</span></div></div><div class="flex items-center gap-space-sm"><div class="relative hidden md:flex items-center"><span class="material-symbols-outlined absolute left-2.5 text-outline text-[18px] pointer-events-none">search</span><input class="w-64 h-9 pl-8 pr-12 rounded-lg bg-surface-container-low border border-outline-variant/30 text-on-surface placeholder:text-outline text-body-sm focus:outline-none focus:border-primary transition-colors" placeholder="Search studio, assets, tools..." type="text"/><kbd class="absolute right-2 px-1.5 py-0.5 rounded bg-surface-container-highest border border-outline-variant/40 text-label-sm font-code-timecode text-outline">⌘K</kbd></div><a class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-tertiary border border-tertiary-container/40 text-label-sm font-label-md transition-colors" data-path="background-jobs" href="#"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="text-on-surface font-code-timecode tabular-nums font-semibold">2 Active Jobs</span></a><button class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors relative border border-outline-variant/30" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 w-full flex-1"><div class="w-full max-w-[1600px] mx-auto p-space-md lg:p-space-lg"><div class="flex flex-col w-full">
+<!-- Top Meta Ribbon -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-outline-variant/30">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-primary font-code-timecode text-label-sm font-semibold tracking-wide">PRJ-2024-AIV08</span>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Cyberpunk Stunt Reel - Teaser Promo</h1>
+<div class="hidden sm:flex items-center gap-2 text-outline text-body-sm font-code-timecode">
+<span>•</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Autosaved 14s ago</span>
+<span>•</span>
+<span class="text-on-surface-variant">Local NVMe Cache Synced</span>
+<span>•</span>
+<span class="text-primary font-semibold">Est. Cost: 1.45 Credits ($0.15)</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-9 px-3 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface text-body-sm font-medium transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[17px] text-outline">file_download</span>
+<span>Export EDL / JSON</span>
+</button>
+<button class="h-9 px-3 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface text-body-sm font-medium transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[17px] text-outline">refresh</span>
+<span>Batch Re-run</span>
+</button>
+<div class="h-9 px-3 rounded-lg bg-surface-container text-tertiary text-body-sm font-code-timecode flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-medium">Node NVMM-02 Active</span>
+</div>
+</div>
+</div>
+<!-- Studio Stepper Pipeline -->
+<div class="py-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<!-- Step 01 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex items-start gap-3 opacity-90 transition-opacity">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/30 text-tertiary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-semibold">Step 01</p>
+<p class="font-title-md text-title-md font-semibold text-on-surface truncate">Mode & Style</p>
+<p class="font-body-sm text-body-sm text-outline truncate">SDXL + LTX v2.4 Multi-LoRA</p>
+</div>
+</div>
+<!-- Step 02 (Active) -->
+<div class="p-3.5 rounded-xl bg-surface-container flex items-start gap-3 shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0 font-code-timecode font-bold text-label-md">
+          02
+        </div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Step 02 • Active</p>
+<p class="font-title-md text-title-md font-semibold text-on-surface truncate">Storyboard & Scenes</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Prompt Keyframes & Cuts</p>
+</div>
+</div>
+<!-- Step 03 -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/60 flex items-start gap-3 opacity-50">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-outline flex items-center justify-center flex-shrink-0 font-code-timecode text-label-md">
+          03
+        </div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Step 03</p>
+<p class="font-title-md text-title-md font-medium text-on-surface truncate">Transitions & Assembly</p>
+<p class="font-body-sm text-body-sm text-outline truncate">Motion FX & Camera Cuts</p>
+</div>
+</div>
+<!-- Step 04 -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/60 flex items-start gap-3 opacity-50">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-outline flex items-center justify-center flex-shrink-0 font-code-timecode text-label-md">
+          04
+        </div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Step 04</p>
+<p class="font-title-md text-title-md font-medium text-on-surface truncate">Preview & Export</p>
+<p class="font-body-sm text-body-sm text-outline truncate">Final Master & Render</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Subpage Navigation & Timeline Summary Strip -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-1 p-1 bg-surface-container-lowest rounded-lg max-w-fit">
+<button class="px-4 py-1.5 rounded-md text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+        Storyboard
+      </button>
+<button class="px-4 py-1.5 rounded-md text-body-sm font-semibold bg-surface-container text-primary shadow-sm" type="button">
+        Scene Production
+      </button>
+</div>
+<div class="flex items-center gap-4 text-body-sm">
+<div class="flex items-center gap-2">
+<button class="text-outline hover:text-on-surface text-label-md font-medium flex items-center gap-1 transition-colors" type="button">
+<span>Load Preset</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<span class="text-outline-variant">•</span>
+<button class="text-outline hover:text-on-surface text-label-md font-medium transition-colors" type="button">
+          Restore Defaults
+        </button>
+</div>
+<div class="h-4 w-px bg-outline-variant/40 hidden md:block"></div>
+<div class="hidden md:flex items-center gap-2 font-code-timecode text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">timer</span>
+<span>Duration: <strong class="text-on-surface tabular-nums">30.0s</strong> (900f @ 30fps)</span>
+</div>
+</div>
+</div>
+<!-- Compute & Budget Cost Gate Card -->
+<div class="mt-6 bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<!-- Left Stats Section -->
+<div class="lg:col-span-7 space-y-4">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Compute & Neural Synthesis Cost Gate</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-code-timecode text-label-sm font-semibold">
+            Engine: SDXL + LTX v2.4 + ComfyUI
+          </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<span class="block text-outline font-label-sm text-label-sm uppercase tracking-wider">Est. Generation Cost</span>
+<span class="font-code-timecode text-title-lg font-bold text-on-surface tabular-nums">0.90 Cr</span>
+<span class="text-outline text-body-sm font-code-timecode ml-1">(~$0.09)</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<span class="block text-outline font-label-sm text-label-sm uppercase tracking-wider">Workspace Balance</span>
+<span class="font-code-timecode text-title-lg font-bold text-tertiary tabular-nums">$184.50</span>
+<span class="text-outline text-body-sm font-code-timecode ml-1">/ $250</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<span class="block text-outline font-label-sm text-label-sm uppercase tracking-wider">Allocated GPU Node</span>
+<span class="font-code-timecode text-title-md font-semibold text-on-surface truncate block">NVMM-02 RT-4090</span>
+<span class="text-tertiary text-label-sm font-code-timecode">4.2 GB VRAM Free</span>
+</div>
+</div>
+<!-- Budget Bar -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-label-sm font-code-timecode text-outline">
+<span>Workspace Allocation Used</span>
+<span class="text-on-surface-variant tabular-nums">73.8% Available Remaining</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 26.2%"></div>
+<div class="h-full bg-tertiary/60" style="width: 73.8%"></div>
+</div>
+</div>
+</div>
+<!-- Right Alternative Import Section -->
+<div class="lg:col-span-5 bg-surface-container p-4 rounded-xl flex flex-col justify-between h-full space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md font-semibold text-on-surface">Manual Provider Import (Google Flow)</h2>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">
+              Skip API compute charges by copying optimized structured prompts directly into Google Flow or Firefly, then drop MP4 cuts back into designated timeline slots.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<button class="h-9 px-3.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-semibold flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy All Prompts</span>
+</button>
+<button class="h-9 px-3.5 rounded-lg bg-surface-container-highest/60 hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-body-sm font-medium flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Batch Dropzone</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Scene Generation Grid (5 Scenes in 9:16 vertical focus) -->
+<div class="mt-8">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-lg text-headline-lg font-semibold text-on-surface">Timeline Scenes (5 Clips)</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-timecode text-label-sm">9:16 Vertical Master</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-body-sm text-primary hover:text-primary-fixed flex items-center gap-1 font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Append Scene Cut</span>
+</button>
+</div>
+</div>
+<!-- Responsive Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+<!-- SCENE 01: Approved -->
+<div class="bg-surface-container-low rounded-xl flex flex-col justify-between overflow-hidden group hover:bg-surface-container transition-colors shadow-sm">
+<div>
+<!-- Card Header -->
+<div class="p-3.5 pb-2.5 flex items-center justify-between border-b border-outline-variant/20">
+<div class="min-w-0">
+<span class="font-code-timecode text-label-sm font-semibold text-outline tracking-wider block">00:00 - 00:03.0</span>
+<p class="font-title-md text-title-md font-bold text-on-surface truncate">01 • HOOK</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-code-timecode text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Approved
+            </span>
+</div>
+<!-- 9:16 Visual Canvas -->
+<div class="p-3">
+<div class="relative w-full aspect-[9/16] rounded-lg overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Cinematic cyberpunk movie stunt shot, sleek electric sport motorcycle airborne leaping off rain-slick Tokyo rooftop ramp, dramatic neon purple and cyan lighting, deep dark night city background, low angle anamorphic lens bokeh, high octane film still" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO4c_ZoHY8KiqOIt_qt6JVNVeU2O4N2ry_TQCFvwoJSfCcMert5RRV5tQUrxwQoDPwMzppI6QlrUxsDK2HdGBuSbM0QdQdtcGMlAkt653pYGN8FzTqIvBcsIsJgF6IbR92Oif4h9RXrzHyXPWubhZ6b2XCJym7mAuUSgXV8EBkdXIJyj_QUrRQx2wXTrcYqX_lplvKjhWnSvtEfyQfOOoiSDIjm0WAsj6EDf5sqFJbZrg5SbT84u0chdeLPSYLzw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent"></div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-code-timecode text-label-sm font-semibold">
+                03.0s
+              </div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center justify-between text-on-surface font-code-timecode text-label-sm">
+<span>1080×1920</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high/80">60fps</span>
+</div>
+<button class="absolute inset-0 m-auto w-10 h-10 rounded-full bg-surface-container-lowest/60 hover:bg-primary backdrop-blur-md text-on-surface flex items-center justify-center transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-[24px]">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Prompt Details -->
+<div class="px-3 pb-3 space-y-2">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-1">Prompt Keyframe</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                Extreme low-angle dynamic shot of high-powered stunt motorcycle launching off ramp towards hovering police drone, Tokyo neon rain, cinematic anamorphic bokeh --ar 9:16
+              </p>
+</div>
+<div class="space-y-1 font-code-timecode text-label-sm text-outline">
+<div class="flex justify-between">
+<span>Seed:</span>
+<span class="text-on-surface-variant font-medium">#94821</span>
+</div>
+<div class="flex justify-between truncate">
+<span>Style:</span>
+<span class="text-on-surface-variant font-medium">Cyberpunk Neon</span>
+</div>
+<div class="flex justify-between">
+<span>Model:</span>
+<span class="text-primary font-medium">SDXL + LTX</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bottom -->
+<div class="p-3 pt-0 flex gap-2">
+<button class="w-full h-8 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-medium transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">autorenew</span>
+<span>Re-run Frame</span>
+</button>
+</div>
+</div>
+<!-- SCENE 02: Imported Google Flow -->
+<div class="bg-surface-container-low rounded-xl flex flex-col justify-between overflow-hidden group hover:bg-surface-container transition-colors shadow-sm">
+<div>
+<!-- Card Header -->
+<div class="p-3.5 pb-2.5 flex items-center justify-between border-b border-outline-variant/20">
+<div class="min-w-0">
+<span class="font-code-timecode text-label-sm font-semibold text-outline tracking-wider block">00:03.0 - 00:09.0</span>
+<p class="font-title-md text-title-md font-bold text-on-surface truncate">02 • PURSUIT</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-code-timecode text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Imported
+            </span>
+</div>
+<!-- 9:16 Visual Canvas -->
+<div class="p-3">
+<div class="relative w-full aspect-[9/16] rounded-lg overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="High-speed camera pursuit angle through subterranean dark highway tunnel, bright electric sparks flying off motorcycle side panels, dramatic motion blur trail, cyberpunk metropolis road race, vertical film orientation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtOAj2Lr-H1nPwEiRcGUEG0eOMYcqeFOoPC7uQU_emxCQUCOjdnWHYbCcn-NxrP4u8CGzx_9wcN033LVxWW2Ld6PyD2nE-HX9HWCQ2TsZhM7pPNOBXVFJPsio1toTX8xWzccrOV17sROXFhbEJKjzClLytueMY4IC0DY1fGl7J7GKuZh2F0aPwFtpjBA9XdFwXfxyDXrHKUTak4PxNzrK9ZqiVw0FN5c4Dz61SVMU0HMXhK9SjiCXULwh_pexSsA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent"></div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-code-timecode text-label-sm font-semibold">
+                06.0s
+              </div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-surface-container-highest/80 backdrop-blur-md text-secondary font-code-timecode text-label-sm">
+                Google Flow
+              </div>
+<button class="absolute inset-0 m-auto w-10 h-10 rounded-full bg-surface-container-lowest/60 hover:bg-primary backdrop-blur-md text-on-surface flex items-center justify-center transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-[24px]">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Prompt Details -->
+<div class="px-3 pb-3 space-y-2">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-1">Prompt Keyframe</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                High-speed chase camera following sleek sports bike down subterranean tunnel, sparks flying from rear footpegs, dynamic motion blur, hyper-detailed asphalt reflections --ar 9:16
+              </p>
+</div>
+<div class="space-y-1 font-code-timecode text-label-sm text-outline">
+<div class="flex justify-between">
+<span>Seed:</span>
+<span class="text-on-surface-variant font-medium">#44102</span>
+</div>
+<div class="flex justify-between truncate">
+<span>Provider:</span>
+<span class="text-secondary font-medium">Google Flow (Manual)</span>
+</div>
+<div class="flex justify-between">
+<span>Format:</span>
+<span class="text-on-surface-variant font-medium">MP4 Passthrough</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bottom -->
+<div class="p-3 pt-0 flex gap-2">
+<button class="w-full h-8 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-medium transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">file_upload</span>
+<span>Replace Import</span>
+</button>
+</div>
+</div>
+<!-- SCENE 03: Generating (In Progress) -->
+<div class="bg-surface-container-low rounded-xl flex flex-col justify-between overflow-hidden group shadow-md relative">
+<div class="absolute inset-0 pointer-events-none rounded-xl border border-primary/40"></div>
+<div>
+<!-- Card Header -->
+<div class="p-3.5 pb-2.5 flex items-center justify-between border-b border-outline-variant/20">
+<div class="min-w-0">
+<span class="font-code-timecode text-label-sm font-semibold text-primary tracking-wider block">00:09.0 - 00:18.0</span>
+<p class="font-title-md text-title-md font-bold text-on-surface truncate">03 • CLIMAX</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary font-code-timecode text-label-sm font-semibold flex items-center gap-1 animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Gen 68%
+            </span>
+</div>
+<!-- 9:16 Visual Canvas (Active Generation Loader) -->
+<div class="p-3">
+<div class="relative w-full aspect-[9/16] rounded-lg overflow-hidden bg-surface-container-lowest flex flex-col items-center justify-center p-4 text-center">
+<div class="relative w-16 h-16 mb-4 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="68, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-code-timecode text-label-sm font-bold text-on-surface">68%</span>
+</div>
+<p class="font-title-md text-body-sm font-semibold text-on-surface">Synthesizing Latents...</p>
+<p class="font-code-timecode text-label-sm text-outline mt-1">Step 28 / 40 • ETA 12s</p>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-primary transition-all duration-300" style="width: 68%"></div>
+</div>
+</div>
+</div>
+<!-- Prompt Details -->
+<div class="px-3 pb-3 space-y-2">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-1">Prompt Keyframe</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                Mid-air 360-degree orbital matrix bullet-time pan around rider skimming inches above skyscraper antenna spire, explosion reflection on helmet visor, speed ramp to 0.5x --ar 9:16
+              </p>
+</div>
+<div class="space-y-1 font-code-timecode text-label-sm text-outline">
+<div class="flex justify-between">
+<span>Seed:</span>
+<span class="text-on-surface-variant font-medium">#78310</span>
+</div>
+<div class="flex justify-between truncate">
+<span>Weights:</span>
+<span class="text-on-surface-variant font-medium">LoRA 0.85 (ActionV2)</span>
+</div>
+<div class="flex justify-between">
+<span>Sampling:</span>
+<span class="text-primary font-medium">Euler a (40s)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bottom -->
+<div class="p-3 pt-0 flex gap-2">
+<button class="w-full h-8 rounded-lg bg-surface-container-high hover:bg-error/20 text-on-surface-variant hover:text-error text-body-sm font-medium transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">cancel</span>
+<span>Cancel Job</span>
+</button>
+</div>
+</div>
+<!-- SCENE 04: Queued -->
+<div class="bg-surface-container-low rounded-xl flex flex-col justify-between overflow-hidden group hover:bg-surface-container transition-colors shadow-sm">
+<div>
+<!-- Card Header -->
+<div class="p-3.5 pb-2.5 flex items-center justify-between border-b border-outline-variant/20">
+<div class="min-w-0">
+<span class="font-code-timecode text-label-sm font-semibold text-outline tracking-wider block">00:18.0 - 00:26.0</span>
+<p class="font-title-md text-title-md font-bold text-on-surface truncate">04 • RECOVERY</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-outline font-code-timecode text-label-sm font-semibold">
+              Queued
+            </span>
+</div>
+<!-- 9:16 Visual Canvas (Awaiting Execution) -->
+<div class="p-3">
+<div class="relative w-full aspect-[9/16] rounded-lg overflow-hidden bg-surface-container-lowest border border-dashed border-outline-variant/40 flex flex-col items-center justify-center p-4 text-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-2">
+<span class="material-symbols-outlined text-[20px]">hourglass_top</span>
+</div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface-variant">Awaiting Worker</p>
+<p class="font-code-timecode text-label-sm text-outline mt-0.5">Est. 0.30 Credits</p>
+</div>
+</div>
+<!-- Prompt Details -->
+<div class="px-3 pb-3 space-y-2">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-1">Prompt Keyframe</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                Smooth tire touchdown onto wet rain-slicked boulevard, rear tire smoke drift transition, reflections of neon billboard advertisements, camera pulls back --ar 9:16
+              </p>
+</div>
+<div class="space-y-1 font-code-timecode text-label-sm text-outline">
+<div class="flex justify-between">
+<span>Seed:</span>
+<span class="text-on-surface-variant font-medium">#61984</span>
+</div>
+<div class="flex justify-between truncate">
+<span>Style:</span>
+<span class="text-on-surface-variant font-medium">Cyberpunk Neon</span>
+</div>
+<div class="flex justify-between">
+<span>Duration:</span>
+<span class="text-on-surface-variant font-medium">08.0s (240f)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bottom -->
+<div class="p-3 pt-0 flex flex-col gap-2">
+<button class="w-full h-8 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-semibold text-body-sm transition-colors flex items-center justify-center gap-1 active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[15px]">bolt</span>
+<span>Generate (0.30 Cr)</span>
+</button>
+<button class="w-full h-8 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-medium transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">upload</span>
+<span>Import Media</span>
+</button>
+</div>
+</div>
+<!-- SCENE 05: Queued Loop CTA -->
+<div class="bg-surface-container-low rounded-xl flex flex-col justify-between overflow-hidden group hover:bg-surface-container transition-colors shadow-sm">
+<div>
+<!-- Card Header -->
+<div class="p-3.5 pb-2.5 flex items-center justify-between border-b border-outline-variant/20">
+<div class="min-w-0">
+<span class="font-code-timecode text-label-sm font-semibold text-outline tracking-wider block">00:26.0 - 00:30.0</span>
+<p class="font-title-md text-title-md font-bold text-on-surface truncate">05 • LOOP CTA</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-outline font-code-timecode text-label-sm font-semibold">
+              Queued
+            </span>
+</div>
+<!-- 9:16 Visual Canvas (Awaiting Execution) -->
+<div class="p-3">
+<div class="relative w-full aspect-[9/16] rounded-lg overflow-hidden bg-surface-container-lowest border border-dashed border-outline-variant/40 flex flex-col items-center justify-center p-4 text-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-2">
+<span class="material-symbols-outlined text-[20px]">repeat</span>
+</div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface-variant">Ready for Dispatch</p>
+<p class="font-code-timecode text-label-sm text-outline mt-0.5">Est. 0.25 Credits</p>
+</div>
+</div>
+<!-- Prompt Details -->
+<div class="px-3 pb-3 space-y-2">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-1">Prompt Keyframe</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                POV entering infinite glowing portal archway with Clipflow neon sign, continuous acceleration into black hole horizon for seamless TikTok loop --ar 9:16
+              </p>
+</div>
+<div class="space-y-1 font-code-timecode text-label-sm text-outline">
+<div class="flex justify-between">
+<span>Seed:</span>
+<span class="text-on-surface-variant font-medium">#20119</span>
+</div>
+<div class="flex justify-between truncate">
+<span>Loop Mode:</span>
+<span class="text-tertiary font-medium">Enabled (Ping-Pong)</span>
+</div>
+<div class="flex justify-between">
+<span>Duration:</span>
+<span class="text-on-surface-variant font-medium">04.0s (120f)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bottom -->
+<div class="p-3 pt-0 flex flex-col gap-2">
+<button class="w-full h-8 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-semibold text-body-sm transition-colors flex items-center justify-center gap-1 active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[15px]">bolt</span>
+<span>Generate (0.25 Cr)</span>
+</button>
+<button class="w-full h-8 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-medium transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">upload</span>
+<span>Import Media</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Docked Bottom Master Action Bar -->
+<div class="mt-8 sticky bottom-0 z-30 -mx-space-md lg:-mx-space-lg px-space-md lg:px-space-lg py-3.5 bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">5 Scenes Configured</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-2 text-outline font-code-timecode text-label-sm">
+<span class="text-tertiary">2 Ready</span>
+<span>/</span>
+<span class="text-primary">1 Generating</span>
+<span>/</span>
+<span class="text-outline">2 Queued</span>
+</div>
+<span class="hidden xl:inline text-outline-variant">•</span>
+<span class="hidden xl:inline font-code-timecode text-label-sm text-outline">Auto-saved to Local Scratch</span>
+</div>
+<div class="hidden lg:flex items-center gap-2 text-on-surface-variant font-code-timecode text-body-sm">
+<span>Duration: <strong class="text-on-surface tabular-nums">00:30.000</strong> (900 Frames)</span>
+<span>•</span>
+<span class="text-outline">1080×1920 (9:16 Vertical)</span>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<button class="h-10 px-4 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-medium transition-colors active:translate-y-px" type="button">
+        Cancel & Return
+      </button>
+<button class="h-10 px-6 rounded-lg bg-primary hover:bg-primary-fixed-dim text-on-primary font-semibold text-body-sm shadow-lg shadow-primary/20 transition-all flex items-center gap-2 active:translate-y-px" type="button">
+<span>Review & Assemble</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div></div></main></div></body></html>

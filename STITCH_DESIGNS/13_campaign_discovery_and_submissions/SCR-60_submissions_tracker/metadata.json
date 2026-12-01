@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-60",
+  "stitchScreenId": "3964744f420b4d5db3c70ed9dbc2c043",
+  "module": "13_campaign_discovery_and_submissions",
+  "title": "Clipflow - Creator Studio Submissions Tracker",
+  "specTitle": "Clipflow - Creator Studio Submissions Tracker",
+  "route": "/submissions",
+  "parentScreen": "SCR-55 (`/campaigns`)",
+  "width": "3712",
+  "height": "2628",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/3964744f420b4d5db3c70ed9dbc2c043/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/3964744f420b4d5db3c70ed9dbc2c043/fileEntries/screenshot",
+  "localDir": "13_campaign_discovery_and_submissions/SCR-60_submissions_tracker"
+}

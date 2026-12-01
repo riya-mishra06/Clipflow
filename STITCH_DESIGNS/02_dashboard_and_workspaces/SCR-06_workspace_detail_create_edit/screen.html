@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-container": "#bea8ff", "tertiary": "#4edea3", "on-secondary-fixed": "#21005e", "on-tertiary-fixed": "#002113", "on-background": "#e2e2e9", "tertiary-fixed-dim": "#4edea3", "secondary-container": "#4f319c", "on-surface-variant": "#cbc3d7", "surface-variant": "#33353a", "surface-bright": "#37393f", "surface-dim": "#111318", "error-container": "#93000a", "on-error": "#690005", "primary-container": "#a078ff", "surface-container-high": "#282a2f", "surface-tint": "#d0bcff", "background": "#111318", "error": "#ffb4ab", "on-secondary": "#381385", "on-primary-fixed-variant": "#5516be", "surface-container-highest": "#33353a", "tertiary-container": "#00a572", "on-primary": "#3c0091", "inverse-on-surface": "#2e3036", "inverse-surface": "#e2e2e9", "primary-fixed": "#e9ddff", "on-error-container": "#ffdad6", "outline-variant": "#494454", "on-tertiary": "#003824", "surface": "#111318", "outline": "#958ea0", "on-primary-fixed": "#23005c", "secondary-fixed": "#e8ddff", "surface-container-lowest": "#0c0e13", "tertiary-fixed": "#6ffbbe", "secondary": "#cebdff", "on-secondary-fixed-variant": "#4f319c", "on-primary-container": "#340080", "primary": "#d0bcff", "surface-container": "#1e1f25", "on-tertiary-fixed-variant": "#005236", "on-surface": "#e2e2e9", "inverse-primary": "#6d3bd7", "secondary-fixed-dim": "#cebdff", "on-tertiary-container": "#00311f", "primary-fixed-dim": "#d0bcff", "surface-container-low": "#1a1b21" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xl": "3rem", "gutter-mobile": "1rem", "space-md": "1rem", "space-lg": "1.5rem", "space-2xs": "0.25rem", "space-sm": "0.75rem", "space-xl": "2rem", "margin": "2rem", "space-xs": "0.5rem", "gutter": "1.5rem", "margin-mobile": "1rem" }, "fontFamily": { "display-lg-mobile": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "code-timecode": ["Inter"], "display-lg": ["Plus Jakarta Sans"], "title-lg": ["Inter"], "title-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-md": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Inter"] }, "fontSize": { "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "code-timecode": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" }], "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }] } } } }</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col h-full overflow-hidden"><div class="h-16 px-space-md flex items-center gap-space-xs bg-surface shrink-0"><div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined text-[18px]">movie_edit</span></div><div class="flex flex-col"><span class="font-headline-md text-title-md text-on-surface font-semibold tracking-tight">Clipflow</span><span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Studio</span></div></div><div class="flex-1 overflow-y-auto px-space-xs py-space-xs space-y-space-md"><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Core</span><nav class="space-y-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Dashboard</span></a><a aria-current="page" class="flex items-center gap-space-xs px-space-xs py-1.5 transition-colors bg-secondary-container text-on-secondary-container font-semibold rounded-lg" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">workspaces</span><span>Workspaces</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">folder</span><span>Projects</span></a></nav></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Production & Studios</span><nav class="space-y-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">video_library</span><span>Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">mic</span><span>Audio & Voiceover</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">animation</span><span>Motion & Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">ios_share</span><span>Templates & Exports</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">auto_stories</span><span>Reference Library</span></a></nav></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">AI & Growth</span><nav class="space-y-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">neurology</span><span>AI Assistant</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span>Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span>Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">hub</span><span>Affiliates</span></a></nav></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Distribution & Business</span><nav class="space-y-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span>Calendar & Publish</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span>Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Analytics</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span>Finance & Budgets</span></a></nav></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">System & Learning</span><nav class="space-y-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">sync</span><span>Background Jobs</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span>Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a></nav></div></div><div class="p-space-xs bg-surface-container-low"><div class="flex items-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate font-semibold">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline truncate">Executive Producer</span></div><span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span></div></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer transition-colors">Dashboard</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="hover:text-on-surface cursor-pointer transition-colors">Workspaces</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="text-on-surface font-semibold">Gaming Workspace</span></div><div class="h-4 w-px bg-surface-container-high"></div><button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container font-label-md text-label-md text-on-surface transition-colors" type="button"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-medium">Nexus Gaming Studio</span><span class="material-symbols-outlined text-[16px] text-outline">unfold_more</span></button></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-body-sm text-body-sm pr-space-md">Search</span><kbd class="font-code-timecode text-[11px] bg-surface-container-high text-outline px-1.5 py-0.5 rounded font-mono">⌘K</kbd></div><a class="flex items-center gap-space-xs px-space-xs py-1 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-container-high transition-colors" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span class="font-label-sm text-label-sm font-semibold tabular-nums pr-1">2 Active Jobs</span></a><button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 px-space-lg bg-surface-container-lowest min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<div class="max-w-[1600px] w-full mx-auto p-space-lg space-y-space-lg">
+<!-- Top Action / Back Link -->
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm group" href="#">
+<span class="material-symbols-outlined text-[16px] transition-transform group-hover:-translate-x-0.5">arrow_back</span>
+<span>Back to All Workspaces</span>
+</a>
+<div class="flex items-center gap-space-xs font-code-timecode text-code-timecode text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Operational Region: US-East (Virginia Cluster)</span>
+</div>
+</div>
+<!-- Workspace Header Card -->
+<div class="bg-surface-container-low rounded-lg p-space-lg shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<!-- Left: Workspace Identity Lockup -->
+<div class="flex items-start gap-space-md">
+<div class="w-14 h-14 rounded-lg bg-secondary-container/40 flex items-center justify-center text-primary shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+</div>
+<div class="space-y-space-2xs min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Nexus Gaming Studio</h1>
+<button class="text-outline hover:text-on-surface transition-colors p-1" title="Rename Workspace" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+<span class="font-code-timecode text-code-timecode text-outline bg-surface-container px-2 py-0.5 rounded font-mono tabular-nums">ID: ws_nexus_gm01</span>
+</div>
+<!-- Metadata Pills Strip -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-secondary-container/60 text-primary">
+                Gaming & Esports
+              </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-label-sm text-label-sm font-medium bg-tertiary-container/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                Primary Owner
+              </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-label-sm text-label-sm font-medium bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Active Environment
+              </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-code-timecode text-code-timecode text-outline bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[14px]">hard_drive</span>
+<span class="tabular-nums">1.4 TB / 2.0 TB NVMe Vault</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Right: Actions Toolbar -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="h-10 px-4 rounded-lg bg-surface-container-high hover:bg-error-container text-error hover:text-on-error-container font-label-md text-label-md transition-colors active:translate-y-px flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+<span>Archive Workspace</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors active:translate-y-px flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+<span>Export Bundle</span>
+</button>
+<button class="h-10 px-5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-colors active:translate-y-px flex items-center gap-2 shadow-lg shadow-primary/20" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>New Project in Workspace</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Metric Summary Strip (4 Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 01 -->
+<div class="bg-surface-container-low p-space-md rounded-lg relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">01 Active Projects</span>
+<span class="material-symbols-outlined text-[18px] text-primary">video_library</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-semibold tabular-nums">14</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Active Files</span>
+</div>
+<div class="flex items-center gap-2 mt-2 font-label-sm text-label-sm text-outline tabular-nums">
+<span class="text-tertiary">8 In Production</span>
+<span>•</span>
+<span class="text-secondary">4 Review</span>
+<span>•</span>
+<span>2 Queued</span>
+</div>
+</div>
+<div class="mt-space-sm h-1 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="bg-tertiary h-full" style="width: 57.1%"></div>
+<div class="bg-secondary h-full" style="width: 28.6%"></div>
+<div class="bg-outline h-full" style="width: 14.3%"></div>
+</div>
+</div>
+<!-- Card 02 -->
+<div class="bg-surface-container-low p-space-md rounded-lg relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">02 Monthly AI Budget</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">neurology</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-semibold tabular-nums">$184.50</span>
+<span class="font-code-timecode text-code-timecode text-outline tabular-nums">/ $250.00</span>
+</div>
+<div class="flex items-center justify-between mt-2 font-label-sm text-label-sm tabular-nums">
+<span class="text-tertiary font-semibold">73.8% Allocated</span>
+<span class="text-outline font-code-timecode">$65.50 Remaining</span>
+</div>
+</div>
+<div class="mt-space-sm h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-tertiary to-primary h-full rounded-full transition-all duration-500" style="width: 73.8%"></div>
+</div>
+</div>
+<!-- Card 03 -->
+<div class="bg-surface-container-low p-space-md rounded-lg relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">03 Connected Channels</span>
+<span class="material-symbols-outlined text-[18px] text-primary">hub</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-semibold tabular-nums">6</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Live Destinations</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2 font-code-timecode text-code-timecode text-outline truncate">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+<span>YT Shorts, TikTok, IG Reels, Twitch</span>
+</div>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="text-tertiary">All OAuth Tokens Valid</span>
+<span class="font-code-timecode tabular-nums text-outline">100% Up</span>
+</div>
+</div>
+<!-- Card 04 -->
+<div class="bg-surface-container-low p-space-md rounded-lg relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">04 Workspace Members</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">group</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-semibold tabular-nums">4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Seats Occupied</span>
+</div>
+<div class="flex -space-x-1.5 mt-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container text-[11px] font-semibold flex items-center justify-center ring-2 ring-surface-container-low font-code-timecode" title="Marcus Vance (Owner)">MV</div>
+<div class="w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary-container text-[11px] font-semibold flex items-center justify-center ring-2 ring-surface-container-low font-code-timecode" title="Sarah Jenkins (Lead Editor)">SJ</div>
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-semibold flex items-center justify-center ring-2 ring-surface-container-low font-code-timecode" title="Alex Ramos (Motion)">AR</div>
+<div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface text-[11px] font-semibold flex items-center justify-center ring-2 ring-surface-container-low font-code-timecode" title="David K. (Sound)">DK</div>
+</div>
+</div>
+<div class="mt-space-sm flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Enterprise Seat Pool</span>
+<span class="font-code-timecode tabular-nums">4 / 10 used</span>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs Strip -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-low px-space-md py-2 rounded-lg">
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 sm:pb-0">
+<button class="px-space-md py-2 text-on-surface font-label-md text-label-md font-semibold bg-surface-container rounded-lg flex items-center gap-2" type="button">
+<span>Overview</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</button>
+<button class="px-space-md py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50 font-label-md text-label-md transition-colors rounded-lg flex items-center gap-1.5" type="button">
+<span>Social Accounts</span>
+<span class="px-1.5 py-0.2 rounded font-code-timecode text-[10px] bg-surface-container-high text-on-surface-variant font-mono">6</span>
+</button>
+<button class="px-space-md py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50 font-label-md text-label-md transition-colors rounded-lg flex items-center gap-1.5" type="button">
+<span>Brand Kit</span>
+<span class="px-1.5 py-0.2 rounded font-label-sm text-[10px] bg-secondary-container/40 text-secondary">Custom LUTs</span>
+</button>
+<button class="px-space-md py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50 font-label-md text-label-md transition-colors rounded-lg" type="button">
+<span>Audit & Invoices</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm self-end sm:self-auto shrink-0">
+<span class="font-code-timecode text-code-timecode text-outline">Last Synced: 2 mins ago</span>
+<button class="p-1.5 rounded bg-surface-container text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Sync Workspace State" type="button">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</button>
+</div>
+</div>
+<!-- Main Content Dual-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- LEFT COLUMN: Forms & Associated Projects (7 Columns) -->
+<div class="lg:col-span-7 xl:col-span-8 space-y-space-lg min-w-0">
+<!-- A. Workspace Configuration & Edit Form -->
+<div class="bg-surface-container-low rounded-lg p-space-lg space-y-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Workspace Configuration</h2>
+<p class="font-body-sm text-body-sm text-outline mt-1">Update brand parameters, niche segregation, and compute quota allocations.</p>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">tune</span>
+</div>
+<form class="space-y-space-md pt-space-xs" onsubmit="event.preventDefault();">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Workspace Name -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface block" for="ws-name">
+                  Workspace Name
+                </label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md focus:bg-surface-container-high outline-none transition-colors" id="ws-name" type="text" value="Nexus Gaming Studio"/>
+<p class="font-body-sm text-body-sm text-outline">Displayed in project exports, collaborator invites, and client review decks.</p>
+</div>
+<!-- Workspace Slug / ID (Disabled) -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface block flex items-center justify-between" for="ws-slug">
+<span>Workspace Slug / System URI</span>
+<span class="text-outline font-label-sm text-label-sm font-normal">Immutable</span>
+</label>
+<div class="flex items-center h-10 px-3 rounded-lg bg-surface-container-lowest text-outline font-code-timecode text-code-timecode cursor-not-allowed">
+<span class="text-outline/70 select-none">clipflow.studio/ws/</span>
+<span class="text-on-surface select-all ml-0.5">nexus-gaming-studio</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Unique routing prefix reserved across global edge proxies.</p>
+</div>
+</div>
+<!-- Production Niche -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface block" for="ws-niche">
+                Production Niche & Pipeline Categorization
+              </label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-10 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md appearance-none focus:bg-surface-container-high outline-none cursor-pointer" id="ws-niche">
+<option selected="">Gaming & Esports (VODs, Speedruns, Twitch Cutdowns)</option>
+<option>E-Commerce & UGC Product Highlights</option>
+<option>Documentary & Video Essays (Long to Short Conversion)</option>
+<option>Finance, Crypto & Market Intelligence</option>
+<option>Software Demos & Developer Walkthroughs</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Tunes AI prompt defaults, hook velocity curves, and trend discovery algorithm weights.</p>
+</div>
+<!-- Workspace Description -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface block" for="ws-desc">
+                System Context & Editorial Directives
+              </label>
+<textarea class="w-full p-3 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md focus:bg-surface-container-high outline-none transition-colors resize-none" id="ws-desc" rows="3">High-octane GTA V, Apex Legends, and Twitch stream highlight cutdowns for vertical platforms. Dedicated to high-retention velocity editing.</textarea>
+<p class="font-body-sm text-body-sm text-outline">Used by the AI Production Assistant to calibrate brand voice, text overlays, and hook pacing.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- AI Budget Cap -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface block" for="ws-budget">
+                  Monthly AI Budget Cap
+                </label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 font-code-timecode text-outline select-none">$</span>
+<input class="w-full h-10 pl-7 pr-3 rounded-lg bg-surface-container text-on-surface font-code-timecode text-body-md tabular-nums focus:bg-surface-container-high outline-none transition-colors" id="ws-budget" step="10.00" type="number" value="250.00"/>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Hard cap on autonomous hook generation and neural voice credits.</p>
+</div>
+<!-- Default Video Resolution -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface block" for="ws-res">
+                  Default Resolution
+                </label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md appearance-none focus:bg-surface-container-high outline-none cursor-pointer" id="ws-res">
+<option selected="">1080x1920 (9:16 Vertical)</option>
+<option>1920x1080 (16:9 Landscape)</option>
+<option>1080x1080 (1:1 Square)</option>
+<option>2160x3840 (4K Vertical Master)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Default aspect ratio applied to timelines.</p>
+</div>
+<!-- Default Frame Rate -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface block" for="ws-fps">
+                  Default Framerate
+                </label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md appearance-none focus:bg-surface-container-high outline-none cursor-pointer" id="ws-fps">
+<option selected="">59.94 fps (Smooth)</option>
+<option>60.00 fps (Esports Native)</option>
+<option>30.00 fps (Standard)</option>
+<option>24.00 fps (Cinematic)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Raster sync rate for sequence renders.</p>
+</div>
+</div>
+<!-- Form Action Bar -->
+<div class="pt-space-sm flex items-center justify-end gap-space-sm">
+<button class="h-10 px-4 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" type="button">
+                Reset to Saved
+              </button>
+<button class="h-10 px-5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-colors active:translate-y-px flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Save Workspace Changes</span>
+</button>
+</div>
+</form>
+</div>
+<!-- B. Associated Projects Table Section -->
+<div class="bg-surface-container-low rounded-lg p-space-lg space-y-space-md shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Associated Projects (14)</h2>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Active sequences, rough cuts, and rendering pipelines.</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="relative w-48 sm:w-60">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-outline text-[18px]">search</span>
+<input class="w-full h-8 pl-8 pr-3 rounded bg-surface-container text-on-surface font-body-sm text-body-sm outline-none focus:bg-surface-container-high" placeholder="Search projects..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Status Filter Tabs -->
+<div class="flex items-center gap-1 overflow-x-auto pb-1">
+<button class="px-3 py-1 rounded font-label-sm text-label-sm font-semibold bg-surface-container-high text-on-surface" type="button">
+              All (14)
+            </button>
+<button class="px-3 py-1 rounded font-label-sm text-label-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+              In Production (8)
+            </button>
+<button class="px-3 py-1 rounded font-label-sm text-label-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+              Review (4)
+            </button>
+<button class="px-3 py-1 rounded font-label-sm text-label-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+              Completed (2)
+            </button>
+</div>
+<!-- Sortable Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container/60 text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l">Project Name & Format</th>
+<th class="py-2.5 px-3">Lead Editor</th>
+<th class="py-2.5 px-3">Stage / Status</th>
+<th class="py-2.5 px-3">AI Compute</th>
+<th class="py-2.5 px-3">Target Due</th>
+<th class="py-2.5 px-3 text-right rounded-r">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 space-y-1">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/40 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-10 bg-surface-container-highest rounded flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]">movie</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md font-semibold text-on-surface truncate group-hover:text-primary transition-colors">GTA Funny Moments — Episode 01</p>
+<p class="font-code-timecode text-code-timecode text-outline tabular-nums">9:16 Vertical • 1080p60 • 42s</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container text-[9px] font-bold flex items-center justify-center font-code-timecode">MV</span>
+<span>Marcus Vance</span>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-secondary-container/50 text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Finishing & VFX
+                    </span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap font-code-timecode text-code-timecode tabular-nums text-on-surface-variant">
+                    48.2k tokens <span class="text-outline">($0.12)</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="font-code-timecode text-code-timecode tabular-nums text-on-surface">Oct 29, 2024</div>
+<span class="font-label-sm text-label-sm text-primary">In 5 days</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2.5 py-1 rounded bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                        Open in Studio
+                      </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/40 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-10 bg-surface-container-highest rounded flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[16px]">movie</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Apex Legends S22 Stunt Cutdown</p>
+<p class="font-code-timecode text-code-timecode text-outline tabular-nums">9:16 Vertical • 1080p60 • 58s</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="w-5 h-5 rounded-full bg-tertiary-container text-on-tertiary-container text-[9px] font-bold flex items-center justify-center font-code-timecode">SJ</span>
+<span>Sarah Jenkins</span>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-tertiary-container/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                      Rough Cut
+                    </span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap font-code-timecode text-code-timecode tabular-nums text-on-surface-variant">
+                    22.4k tokens <span class="text-outline">($0.05)</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="font-code-timecode text-code-timecode tabular-nums text-on-surface">Nov 02, 2024</div>
+<span class="font-label-sm text-label-sm text-outline">In 9 days</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2.5 py-1 rounded bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                        Open in Studio
+                      </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/40 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-10 bg-surface-container-highest rounded flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]">movie</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Whop Patch 3.2 Viral Highlights</p>
+<p class="font-code-timecode text-code-timecode text-outline tabular-nums">9:16 Vertical • 1080p60 • 35s</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container text-[9px] font-bold flex items-center justify-center font-code-timecode">MV</span>
+<span>Marcus Vance</span>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container-highest text-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Client Review
+                    </span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap font-code-timecode text-code-timecode tabular-nums text-on-surface-variant">
+                    64.1k tokens <span class="text-outline">($0.16)</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="font-code-timecode text-code-timecode tabular-nums text-error">Tomorrow 18:00</div>
+<span class="font-label-sm text-label-sm text-error">Urgent Action</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2.5 py-1 rounded bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                        Open in Studio
+                      </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/40 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-10 bg-surface-container-highest rounded flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-[16px]">desktop_windows</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Speedrun Glitch Mastery Ep 04</p>
+<p class="font-code-timecode text-code-timecode text-outline tabular-nums">16:9 Landscape • 4K60 • 14m 20s</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container text-[9px] font-bold flex items-center justify-center font-code-timecode">AR</span>
+<span>Alex Ramos</span>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                      Planning & Scripting
+                    </span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap font-code-timecode text-code-timecode tabular-nums text-on-surface-variant">
+                    12.0k tokens <span class="text-outline">($0.03)</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="font-code-timecode text-code-timecode tabular-nums text-on-surface">Nov 08, 2024</div>
+<span class="font-label-sm text-label-sm text-outline">In 15 days</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2.5 py-1 rounded bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                        Open in Studio
+                      </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container/40 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-10 bg-surface-container-highest rounded flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[16px]">cloud_sync</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Twitch VOD Raw Extraction - Stream #88</p>
+<p class="font-code-timecode text-code-timecode text-outline tabular-nums">Source Ingest • 1080p60 • 3h 12m</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-outline text-[9px] font-bold flex items-center justify-center font-code-timecode">AI</span>
+<span>Automated Ingest</span>
+</div>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-tertiary-container/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                      Ready for Cut
+                    </span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap font-code-timecode text-code-timecode tabular-nums text-on-surface-variant">
+                    8.5k tokens <span class="text-outline">($0.02)</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<div class="font-code-timecode text-code-timecode tabular-nums text-on-surface">Ingested Today</div>
+<span class="font-label-sm text-label-sm text-tertiary">Fresh Asset</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2.5 py-1 rounded bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                        Open in Studio
+                      </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Brand Kit, Team, and Activity (5 Columns) -->
+<div class="lg:col-span-5 xl:col-span-4 space-y-space-lg min-w-0">
+<!-- C. Connected Brand Kit Preview -->
+<div class="bg-surface-container-low rounded-lg p-space-lg space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">palette</span>
+<h3 class="font-title-lg text-title-lg font-semibold text-on-surface">Brand Kit Sync</h3>
+</div>
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="#">Edit Full Kit →</a>
+</div>
+<!-- Visual Swatch Layout -->
+<div class="space-y-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-1.5">Workspace Palette</span>
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-surface-container p-2 rounded flex flex-col justify-between h-14">
+<span class="w-3.5 h-3.5 rounded bg-primary"></span>
+<span class="font-code-timecode text-[11px] text-on-surface tabular-nums">#8B5CF6</span>
+</div>
+<div class="bg-surface-container p-2 rounded flex flex-col justify-between h-14">
+<span class="w-3.5 h-3.5 rounded bg-tertiary"></span>
+<span class="font-code-timecode text-[11px] text-on-surface tabular-nums">#10B981</span>
+</div>
+<div class="bg-surface-container p-2 rounded flex flex-col justify-between h-14">
+<span class="w-3.5 h-3.5 rounded bg-surface-container-lowest"></span>
+<span class="font-code-timecode text-[11px] text-on-surface tabular-nums">#0C0E13</span>
+</div>
+</div>
+</div>
+<!-- Typography & Overlays -->
+<div class="grid grid-cols-2 gap-2 pt-1 font-body-sm text-body-sm">
+<div class="bg-surface-container p-2.5 rounded space-y-0.5">
+<span class="font-label-sm text-[10px] text-outline uppercase block">Display Font</span>
+<span class="font-semibold text-on-surface truncate block">Plus Jakarta Sans</span>
+</div>
+<div class="bg-surface-container p-2.5 rounded space-y-0.5">
+<span class="font-label-sm text-[10px] text-outline uppercase block">Body Font</span>
+<span class="font-semibold text-on-surface truncate block">Inter (Tabular)</span>
+</div>
+</div>
+<!-- Watermark / Bug Status -->
+<div class="p-2.5 bg-surface-container rounded flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">branding_watermark</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Default Watermark</span>
+<span class="font-code-timecode text-[11px] text-outline">Active • Bottom Right 24px pad</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-tertiary font-semibold uppercase">Locked</span>
+</div>
+</div>
+</div>
+<!-- D. Team & Workspace Access -->
+<div class="bg-surface-container-low rounded-lg p-space-lg space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">badge</span>
+<h3 class="font-title-lg text-title-lg font-semibold text-on-surface">Team Roster (4)</h3>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline">RBAC Active</span>
+</div>
+<div class="space-y-space-xs">
+<!-- Member 1 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-code-timecode text-[11px] font-bold flex items-center justify-center">MV</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Marcus Vance</span>
+<span class="font-body-sm text-body-sm text-outline">marcus@clipflow.studio</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-tertiary-container/30 text-tertiary">
+                Owner
+              </span>
+</div>
+<!-- Member 2 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container font-code-timecode text-[11px] font-bold flex items-center justify-center">SJ</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Sarah Jenkins</span>
+<span class="font-body-sm text-body-sm text-outline">sarah.j@clipflow.studio</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-medium bg-secondary-container/50 text-secondary">
+                Lead Editor
+              </span>
+</div>
+<!-- Member 3 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container font-code-timecode text-[11px] font-bold flex items-center justify-center">AR</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Alex Ramos</span>
+<span class="font-body-sm text-body-sm text-outline">alex.vfx@clipflow.studio</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-medium bg-surface-container-high text-on-surface-variant">
+                Motion
+              </span>
+</div>
+<!-- Member 4 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface font-code-timecode text-[11px] font-bold flex items-center justify-center">DK</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">David K.</span>
+<span class="font-body-sm text-body-sm text-outline">audio.david@nexus.gg</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-medium bg-surface-container-high text-on-surface-variant">
+                Audio Eng
+              </span>
+</div>
+</div>
+<button class="w-full h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium transition-colors flex items-center justify-center gap-1.5 active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[16px]">group_add</span>
+<span>Manage Team Access</span>
+</button>
+</div>
+<!-- E. Recent Workspace Activity Feed -->
+<div class="bg-surface-container-low rounded-lg p-space-lg space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[20px]">history</span>
+<h3 class="font-title-lg text-title-lg font-semibold text-on-surface">Recent Activity</h3>
+</div>
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+</div>
+<div class="space-y-space-md relative">
+<!-- Feed Item 1 -->
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0"></div>
+<div class="space-y-0.5 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+                  Draft v3 uploaded for <span class="font-semibold text-primary">GTA Funny Moments — Ep 01</span>
+</p>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>Marcus Vance</span>
+<span>•</span>
+<span>12 mins ago</span>
+</div>
+</div>
+</div>
+<!-- Feed Item 2 -->
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+<div class="space-y-0.5 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+                  Sarah Jenkins completed <span class="text-tertiary font-semibold">Rough Cut</span> for Apex Legends S22
+                </p>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>Sarah Jenkins</span>
+<span>•</span>
+<span>1 hour ago</span>
+</div>
+</div>
+</div>
+<!-- Feed Item 3 -->
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary mt-1.5 shrink-0"></div>
+<div class="space-y-0.5 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+                  Automated Twitch VOD ingest completed: <span class="font-code-timecode text-on-surface font-semibold">842.4 MB</span> raw MP4
+                </p>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>Edge Ingest Worker #04</span>
+<span>•</span>
+<span>3 hours ago</span>
+</div>
+</div>
+</div>
+<!-- Feed Item 4 -->
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-outline mt-1.5 shrink-0"></div>
+<div class="space-y-0.5 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+                  Monthly AI Budget Cap updated from <span class="font-code-timecode text-outline">$200.00</span> to <span class="font-code-timecode text-primary font-semibold">$250.00</span>
+</p>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>Marcus Vance</span>
+<span>•</span>
+<span>Yesterday, 16:40</span>
+</div>
+</div>
+</div>
+<!-- Feed Item 5 -->
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+<div class="space-y-0.5 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+                  YouTube channel <span class="font-medium text-on-surface">"Marcus Clips HD"</span> re-authenticated via OAuth
+                </p>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>OAuth 2.0 Token Exchange</span>
+<span>•</span>
+<span>Oct 22, 11:15</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-xs">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-on-secondary-container transition-colors" href="#">
+<span>View Full Workspace Audit Log</span>
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

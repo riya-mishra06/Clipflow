@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#958ea0","on-tertiary-fixed":"#002113","secondary-container":"#4f319c","primary-fixed-dim":"#d0bcff","outline-variant":"#494454","secondary-fixed-dim":"#cebdff","inverse-primary":"#6d3bd7","on-tertiary-container":"#00311f","tertiary-fixed":"#6ffbbe","on-background":"#e2e2e9","surface-container-high":"#282a2f","error-container":"#93000a","primary-container":"#a078ff","secondary":"#cebdff","tertiary-fixed-dim":"#4edea3","on-error-container":"#ffdad6","inverse-on-surface":"#2e3036","primary-fixed":"#e9ddff","on-error":"#690005","on-surface":"#e2e2e9","on-primary-fixed-variant":"#5516be","surface-variant":"#33353a","surface-tint":"#d0bcff","surface-bright":"#37393f","surface-container-highest":"#33353a","on-primary":"#3c0091","on-secondary-container":"#bea8ff","on-primary-container":"#340080","on-surface-variant":"#cbc3d7","on-secondary-fixed":"#21005e","error":"#ffb4ab","on-secondary-fixed-variant":"#4f319c","tertiary":"#4edea3","on-secondary":"#381385","background":"#111318","inverse-surface":"#e2e2e9","secondary-fixed":"#e8ddff","on-primary-fixed":"#23005c","surface-container-low":"#1a1b21","on-tertiary-fixed-variant":"#005236","surface-dim":"#111318","surface-container-lowest":"#0c0e13","surface":"#111318","tertiary-container":"#00a572","surface-container":"#1e1f25","on-tertiary":"#003824","primary":"#d0bcff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.75rem","space-lg":"1.5rem","margin-mobile":"1rem","space-xl":"2rem","space-2xs":"0.25rem","space-md":"1rem","gutter":"1.5rem","space-xs":"0.5rem","margin":"2rem","gutter-mobile":"1rem","space-2xl":"3rem"},fontFamily:{"body-sm":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"label-md":["Inter"],"code-timecode":["Inter"],"label-sm":["Inter"],"display-lg":["Plus Jakarta Sans"],"body-lg":["Inter"],"title-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"title-md":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"]},fontSize:{"body-sm":["12px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}],"headline-xl-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"code-timecode":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"title-lg":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"500"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><main class="min-h-screen w-full flex flex-col justify-center items-center relative overflow-hidden bg-surface-container-lowest px-gutter-mobile md:px-gutter"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow Orbs -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-primary-container/10 blur-[120px] pointer-events-none"></div>
+<div class="absolute top-1/2 -right-24 w-[30rem] h-[30rem] rounded-full bg-secondary-container/15 blur-[140px] pointer-events-none"></div>
+<div class="absolute -bottom-24 left-1/3 w-[26rem] h-[26rem] rounded-full bg-tertiary-container/10 blur-[130px] pointer-events-none"></div>
+<!-- Main Dual Split Container -->
+<div class="relative w-full max-w-[1440px] mx-auto py-space-md lg:py-space-xl px-0 lg:px-space-md">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg lg:gap-space-xl items-start">
+<!-- ========================================================================= -->
+<!-- LEFT COLUMN (55% on desktop = 7 cols of 12) - Brand Experience & Showcase -->
+<!-- ========================================================================= -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg p-space-md md:p-space-lg rounded-xl bg-surface-container-low/60 backdrop-blur-md shadow-2xl">
+<!-- Top System Lockup -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-container via-inverse-primary to-secondary-container flex items-center justify-center shadow-lg shadow-secondary-container/40">
+<span class="material-symbols-outlined text-on-primary text-title-lg">movie_filter</span>
+</div>
+<div class="flex items-center gap-space-2xs">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Clipflow</span>
+<span class="ml-space-2xs px-space-xs py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm uppercase tracking-wider">Creator Studio</span>
+</div>
+</div>
+<!-- Badges -->
+<div class="flex items-center gap-space-xs">
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>v2.4 Production Engine</span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5 px-space-xs py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-body-sm text-tertiary">lock</span>
+<span>SSL 256-Bit Encrypted</span>
+</div>
+</div>
+</div>
+<!-- Hero Typography Block -->
+<div class="flex flex-col gap-space-xs mt-space-xs">
+<div class="inline-flex items-center gap-1.5 w-fit px-space-sm py-1 rounded-full bg-primary/10 text-primary-fixed-dim font-label-sm text-label-sm font-semibold tracking-wider uppercase">
+<span class="material-symbols-outlined text-body-sm">auto_awesome</span>
+              Next-Gen Creator Pipeline
+            </div>
+<h1 class="font-headline-xl text-headline-xl lg:font-display-lg lg:text-display-lg text-on-surface tracking-tight leading-none">
+              Create. Organize. Grow.
+            </h1>
+<p class="font-body-lg text-body-lg text-outline max-w-xl">
+              Everything you need to manage your creative journey, timeline assembly, and UGC pipelines all in one workspace.
+            </p>
+</div>
+<!-- Mockup / Showcase Studio Card -->
+<div class="relative w-full rounded-xl bg-surface-container-lowest p-space-md overflow-hidden shadow-2xl">
+<!-- Top Mockup Toolbar -->
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-error-container"></span>
+<span class="w-3 h-3 rounded-full bg-surface-variant"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<span class="ml-space-2xs font-code-timecode text-code-timecode text-on-surface-variant">clip_master_v3_9x16.pr</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-tertiary font-code-timecode text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-body-sm">speed</span>
+                  Virality Index 96.4 / 100
+                </span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+                  Auto-Sync 99.8%
+                </span>
+</div>
+</div>
+<!-- Mockup Canvas Visualizer & Pipeline Tracks -->
+<div class="grid grid-cols-12 gap-space-sm">
+<!-- Left Preview Window -->
+<div class="col-span-12 sm:col-span-5 relative rounded-lg overflow-hidden bg-surface-container aspect-[9/12] flex flex-col justify-end p-space-sm">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="Futuristic vertical TikTok and Reels video editing interface displaying a charismatic video creator with cyber neon purple cinematic lighting, audio waveform layers, and viral auto-captions glowing on the screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwpPf1EM7U1mjhy86AXWZg4shxCURCr15gdoY8p-BE2Z7aaK03VXEW6NnJHViP31umoF8k6nMvYGAFNi-c3Ht_-R0l6ON2RdvNhhIxwnUGCAgjzrZzbDCBQ40bUZCeEnE75ZyTiA6Zeg1v8Gl89oyjb53AJDFwPq3aYE4fqkOGXR62xnSvGb4OA322n-JA5F-Ulf2u54FWCqG7UVtpcXGO7sW7WWI7p6Yyewm4JLQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<div class="relative z-10 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Hook Segment • 00:03.14</span>
+<p class="font-title-md text-title-md text-on-surface font-semibold line-clamp-2">"3 editing secrets that 10x your organic retention rate..."</p>
+<div class="flex items-center gap-space-2xs mt-1">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-body-sm text-body-sm text-tertiary">Audio Denoise Active (-14 LUFS)</span>
+</div>
+</div>
+</div>
+<!-- Right Multi-Track & Soundwave Timeline -->
+<div class="col-span-12 sm:col-span-7 flex flex-col justify-between gap-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<!-- Track 1: Video UGC Master -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">video_camera_front</span> A-Roll Camera (4K 60fps)</span>
+<span class="font-code-timecode text-code-timecode text-outline">00:45.00</span>
+</div>
+<div class="h-7 w-full bg-surface-container-highest rounded flex items-center px-1 gap-1 overflow-hidden">
+<div class="h-5 w-1/3 bg-primary-container rounded flex items-center px-2 text-on-primary font-label-sm text-label-sm font-bold truncate">Hook_Cut01</div>
+<div class="h-5 w-1/4 bg-primary rounded flex items-center px-2 text-on-primary-container font-label-sm text-label-sm truncate">Beat_Drop</div>
+<div class="h-5 flex-1 bg-secondary-container rounded flex items-center px-2 text-on-secondary-container font-label-sm text-label-sm truncate">CTA_Outro</div>
+</div>
+</div>
+<!-- Track 2: Animated Waveform -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-tertiary">graphic_eq</span> Dynamic Dialogue &amp; SFX</span>
+<span class="font-code-timecode text-code-timecode text-tertiary">+3.2 dB Peak</span>
+</div>
+<!-- Inline SVG Soundwave Visualizer -->
+<div class="h-10 w-full bg-surface-container rounded flex items-center px-2 overflow-hidden">
+<svg class="w-full h-8 text-tertiary opacity-90" preserveaspectratio="none" viewbox="0 0 300 40">
+<path d="M0,20 Q10,5 20,20 T40,20 T60,5 T80,35 T100,10 T120,28 T140,2 T160,38 T180,14 T200,26 T220,6 T240,32 T260,18 T280,24 T300,20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<!-- Track 3: Kinetic Captions -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-secondary">subtitles</span> Kinetic Captions (Whisper AI)</span>
+<span class="font-code-timecode text-code-timecode text-secondary">99.8% Conf.</span>
+</div>
+<div class="h-6 w-full bg-surface-container rounded flex items-center px-1 gap-1">
+<div class="h-4 w-1/5 bg-secondary-fixed-dim rounded"></div>
+<div class="h-4 w-1/4 bg-secondary rounded"></div>
+<div class="h-4 w-1/3 bg-primary-fixed-dim rounded"></div>
+</div>
+</div>
+<!-- Mini Analytics Radar Card inside editor -->
+<div class="mt-1 p-space-xs rounded bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-title-md">trending_up</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface font-semibold">Predicted Reach: 450K+</div>
+<div class="font-body-sm text-body-sm text-outline">Algorithmic velocity spike in tech &amp; gaming</div>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-tertiary font-bold bg-surface-container-high px-2 py-0.5 rounded">High Viral</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3 Compact Feature Highlights -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-title-md">monetization_on</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Discover Paid Campaigns</h2>
+<p class="font-body-sm text-body-sm text-outline">$280k+ active creator bounties, sponsor deals, and instant payouts.</p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/30 text-secondary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-title-md">video_library</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Manage Projects</h2>
+<p class="font-body-sm text-body-sm text-outline">Multi-track footage storage, version revisions, and cloud timeline sync.</p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/20 text-tertiary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-title-md">query_stats</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Track Your Growth</h2>
+<p class="font-body-sm text-body-sm text-outline">Real-time engagement heatmaps, algorithmic insights &amp; audience retention.</p>
+</div>
+</div>
+<!-- Social Proof Section -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden shadow">
+<img class="w-full h-full object-cover" data-alt="Portrait of an elite digital video creator with purple atmospheric studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeL7gC41035Y0m_BYB9bcZFoRA_EHy6GtUE4DxaEOF75R2ZPF9WHaxa58oPjgy0Iojpp8yRbJaK_iTOomUP6m_W85ZOaam8ZeblMK5QIQf82Z-AWnnkULVNV7gfv4bH4RAU_UzjET9PSCrTM_uCQKyaMQMevLLHlY7MLpL8remLLo6p7Rb_q0Kvvqb-GmV3vHoON0zZ1Vr8_X0MxOBG23rMPKTeY1n4AtPr9a5Yxc"/>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden shadow">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female video producer smiling in a modern dark production studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqswJufrIRJ5q6AUse4F0fRG7M_BvX2ufoB4MPv0iMzRTJZCClg9Ian7q19HgsZ1jVDD8E_cX--1r_DbNfjX3YPjsOVI5sZXlyrZLg13ZulNxwVOWFRjpFou33d79cIfS9a04EHHNsK6RjCQWbQXLh12htsLirDILFkaZWaQRwGI-hcisxOU_De_XobHyQWKG3GWpSrlx86cABylM1hV27N5Wn3nPIoS9EWNicek4"/>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden shadow">
+<img class="w-full h-full object-cover" data-alt="Portrait of an audio engineer with headphones in a dark obsidian creative workstation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAESi7tKSkfh85fIufGmyAbjNujNR7dzn-obDR6yKvpWq84YZHroalgK9vsleRxZ6y-b6x-iyiQP3OCcdsTh4phxDrRSPjC1YvL0CB_52LWkcARV76uyafAeU3N84kNm2PAkodPXYhfC4z-7kOaAd5yDAQFvV48trUmp2jP9LLtn5Q2MEv5PH5LOiKiMUGpcmhwIRHGLKBKVgliDQtAOukCBxIFczzDDC2Lyib0_qo"/>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary font-label-sm text-label-sm font-bold shadow">
+                +18k
+              </div>
+</div>
+<p class="font-body-sm text-body-sm text-outline">
+              Trusted by <span class="text-on-surface font-semibold">18,000+</span> elite clippers, UGC creators, and post-production studios.
+            </p>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- RIGHT COLUMN (45% on desktop = 5 cols of 12) - Registration Authentication -->
+<!-- ========================================================================= -->
+<div class="lg:col-span-5 flex flex-col justify-center">
+<div class="w-full rounded-2xl bg-surface-container-low p-space-md sm:p-space-lg lg:p-space-xl shadow-2xl relative">
+<!-- Interactive Demo State Switcher Pills -->
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-lowest p-space-xs rounded-xl">
+<span class="font-label-sm text-label-sm text-outline pl-space-xs">Demo State:</span>
+<div class="flex items-center gap-1">
+<button class="px-space-xs py-1 rounded-lg text-label-sm font-label-sm bg-primary text-on-primary shadow transition-all" id="btn-state-default" onclick="setFormState('default')" type="button">
+                  Default
+                </button>
+<button class="px-space-xs py-1 rounded-lg text-label-sm font-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" id="btn-state-error" onclick="setFormState('error')" type="button">
+                  Validation Error
+                </button>
+<button class="px-space-xs py-1 rounded-lg text-label-sm font-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" id="btn-state-loading" onclick="setFormState('loading')" type="button">
+                  Loading
+                </button>
+</div>
+</div>
+<!-- Form Header -->
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Creator Studio Onboarding</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg sm:font-headline-xl sm:text-headline-xl text-on-surface font-bold tracking-tight">
+                Create your account
+              </h2>
+<p class="font-body-md text-body-md text-outline">
+                Start building your high-velocity creative workflow with Clipflow.
+              </p>
+</div>
+<!-- Alert Container for Validation Errors -->
+<div class="hidden mb-space-md p-space-sm rounded-xl bg-error-container/20 text-error flex items-start gap-space-xs" id="validation-alert">
+<span class="material-symbols-outlined text-title-md text-error shrink-0">error</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-error">Registration Incomplete</span>
+<span class="font-body-sm text-body-sm text-error/90" id="error-message-text">Password must contain at least one special character, and email format must be valid.</span>
+</div>
+</div>
+<!-- Registration Form Element -->
+<form class="flex flex-col gap-space-md" id="register-form" onsubmit="event.preventDefault(); simulateSubmit();">
+<!-- Field 1: Full Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="full_name">
+<span>Full Name</span>
+<span class="font-body-sm text-body-sm text-outline">Creator Handle</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-title-md pointer-events-none">person</span>
+<input class="w-full bg-surface-container rounded-lg pl-11 pr-4 py-2.5 text-on-surface font-body-md text-body-md placeholder-outline focus:outline-none focus:bg-surface-container-high transition-all" id="full_name" name="full_name" placeholder="Enter your full name" type="text" value="Marcus Vance"/>
+</div>
+</div>
+<!-- Field 2: Workstation Email -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="email">
+<span>Email Address</span>
+<span class="font-body-sm text-body-sm text-primary">Workstation email preferred</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-title-md pointer-events-none">mail</span>
+<input class="w-full bg-surface-container rounded-lg pl-11 pr-10 py-2.5 text-on-surface font-body-md text-body-md placeholder-outline focus:outline-none focus:bg-surface-container-high transition-all" id="email" name="email" placeholder="you@example.com" type="email" value="marcus.vance@studioflow.io"/>
+<span class="material-symbols-outlined absolute right-3 text-tertiary text-title-md" id="email-valid-icon">check_circle</span>
+</div>
+</div>
+<!-- Field 3: Password -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="password">
+<span>Password</span>
+<span class="font-body-sm text-body-sm text-outline">Security rating</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-title-md pointer-events-none">lock</span>
+<input class="w-full bg-surface-container rounded-lg pl-11 pr-11 py-2.5 text-on-surface font-body-md text-body-md placeholder-outline focus:outline-none focus:bg-surface-container-high transition-all" id="password" name="password" oninput="evaluatePasswordStrength(this.value)" placeholder="Create a strong password" type="password" value="StudioMasterKey2025!"/>
+<button class="absolute right-3 text-outline hover:text-on-surface focus:outline-none" onclick="togglePasswordVisibility('password', 'eye-icon-1')" type="button">
+<span class="material-symbols-outlined text-title-md" id="eye-icon-1">visibility</span>
+</button>
+</div>
+<!-- Password Strength Meter -->
+<div class="flex flex-col gap-1 mt-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">Strength</span>
+<span class="text-tertiary font-semibold" id="strength-label">Strong (85%)</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5 h-1.5 w-full">
+<div class="h-full rounded-full bg-tertiary transition-colors" id="bar-1"></div>
+<div class="h-full rounded-full bg-tertiary transition-colors" id="bar-2"></div>
+<div class="h-full rounded-full bg-tertiary transition-colors" id="bar-3"></div>
+<div class="h-full rounded-full bg-primary transition-colors" id="bar-4"></div>
+</div>
+</div>
+<!-- Password Requirements Checklist -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-1 pt-1 font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5 text-tertiary" id="req-length">
+<span class="material-symbols-outlined text-label-md">check</span>
+<span>At least 8 characters</span>
+</div>
+<div class="flex items-center gap-1.5 text-tertiary" id="req-upper">
+<span class="material-symbols-outlined text-label-md">check</span>
+<span>One uppercase letter</span>
+</div>
+<div class="flex items-center gap-1.5 text-tertiary sm:col-span-2" id="req-special">
+<span class="material-symbols-outlined text-label-md">check</span>
+<span>One number or special character (@#$!)</span>
+</div>
+</div>
+</div>
+<!-- Field 4: Confirm Password -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="confirm_password">
+<span>Confirm Password</span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1" id="match-status">
+<span class="material-symbols-outlined text-label-md">verified</span> Passwords match
+                  </span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-title-md pointer-events-none">shield</span>
+<input class="w-full bg-surface-container rounded-lg pl-11 pr-11 py-2.5 text-on-surface font-body-md text-body-md placeholder-outline focus:outline-none focus:bg-surface-container-high transition-all" id="confirm_password" name="confirm_password" placeholder="Confirm your password" type="password" value="StudioMasterKey2025!"/>
+<button class="absolute right-3 text-outline hover:text-on-surface focus:outline-none" onclick="togglePasswordVisibility('confirm_password', 'eye-icon-2')" type="button">
+<span class="material-symbols-outlined text-title-md" id="eye-icon-2">visibility</span>
+</button>
+</div>
+</div>
+<!-- Terms & Privacy Checkbox -->
+<div class="flex items-start gap-space-xs mt-1">
+<input checked="" class="mt-1 w-4 h-4 rounded bg-surface-container text-primary focus:ring-0 focus:outline-none accent-primary cursor-pointer" id="agree_terms" name="agree_terms" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-outline select-none leading-relaxed" for="agree_terms">
+                  I agree to the
+                  <a class="text-on-surface hover:text-primary underline transition-colors" href="#">Terms of Service</a>
+                  and
+                  <a class="text-on-surface hover:text-primary underline transition-colors" href="#">Privacy Policy</a>,
+                  and consent to encrypted clip processing.
+                </label>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full mt-space-xs py-3 px-space-md rounded-xl bg-gradient-to-r from-primary-container via-inverse-primary to-secondary-container hover:brightness-110 active:scale-[0.99] text-on-primary font-title-md text-title-md font-semibold tracking-wide shadow-xl shadow-secondary-container/25 transition-all flex items-center justify-center gap-2 group cursor-pointer" id="submit-btn" type="submit">
+<!-- Default State Label -->
+<span class="flex items-center gap-2" id="cta-text">
+<span>Create Account</span>
+<span class="material-symbols-outlined text-title-md group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</span>
+<!-- Hidden Loading Spinner -->
+<span class="hidden items-center gap-2" id="cta-spinner">
+<svg class="animate-spin h-5 w-5 text-on-primary" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+<span>Provisioning Studio Node...</span>
+</span>
+</button>
+</form>
+<!-- Direct Navigation to Sign In -->
+<div class="mt-space-md text-center">
+<span class="font-body-md text-body-md text-outline">Already have a Clipflow workstation?</span>
+<a class="ml-1 font-title-md text-title-md text-primary font-semibold hover:underline inline-flex items-center gap-0.5" href="#">
+                Sign In
+                <span class="material-symbols-outlined text-label-md">north_east</span>
+</a>
+</div>
+<!-- Trust & Security Micro Footer -->
+<div class="mt-space-lg pt-space-sm flex flex-wrap items-center justify-between gap-space-xs text-outline font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-body-sm text-tertiary">verified_user</span>
+<span>Protected by Studio Guard</span>
+</div>
+<div class="flex items-center gap-3">
+<a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+<span>•</span>
+<a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro Interaction Script for Form States & Toggles -->
+<script>
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!input || !icon) return;
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function evaluatePasswordStrength(val) {
+      const bar1 = document.getElementById('bar-1');
+      const bar2 = document.getElementById('bar-2');
+      const bar3 = document.getElementById('bar-3');
+      const bar4 = document.getElementById('bar-4');
+      const label = document.getElementById('strength-label');
+      const reqLen = document.getElementById('req-length');
+      const reqUpper = document.getElementById('req-upper');
+      const reqSpec = document.getElementById('req-special');
+
+      const hasLen = val.length >= 8;
+      const hasUpper = /[A-Z]/.test(val);
+      const hasSpec = /[0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(val);
+
+      if (reqLen) reqLen.className = hasLen ? "flex items-center gap-1.5 text-tertiary" : "flex items-center gap-1.5 text-outline";
+      if (reqUpper) reqUpper.className = hasUpper ? "flex items-center gap-1.5 text-tertiary" : "flex items-center gap-1.5 text-outline";
+      if (reqSpec) reqSpec.className = hasSpec ? "flex items-center gap-1.5 text-tertiary" : "flex items-center gap-1.5 text-outline";
+
+      const score = [hasLen, hasUpper, hasSpec].filter(Boolean).length;
+
+      if (val.length === 0) {
+        label.textContent = "Empty";
+        label.className = "text-outline font-semibold";
+        bar1.className = "h-full rounded-full bg-surface-container transition-colors";
+        bar2.className = "h-full rounded-full bg-surface-container transition-colors";
+        bar3.className = "h-full rounded-full bg-surface-container transition-colors";
+        bar4.className = "h-full rounded-full bg-surface-container transition-colors";
+      } else if (score === 1) {
+        label.textContent = "Weak (30%)";
+        label.className = "text-error font-semibold";
+        bar1.className = "h-full rounded-full bg-error transition-colors";
+        bar2.className = "h-full rounded-full bg-surface-container transition-colors";
+        bar3.className = "h-full rounded-full bg-surface-container transition-colors";
+        bar4.className = "h-full rounded-full bg-surface-container transition-colors";
+      } else if (score === 2) {
+        label.textContent = "Medium (60%)";
+        label.className = "text-secondary font-semibold";
+        bar1.className = "h-full rounded-full bg-secondary transition-colors";
+        bar2.className = "h-full rounded-full bg-secondary transition-colors";
+        bar3.className = "h-full rounded-full bg-surface-container transition-colors";
+        bar4.className = "h-full rounded-full bg-surface-container transition-colors";
+      } else {
+        label.textContent = "Strong (85%)";
+        label.className = "text-tertiary font-semibold";
+        bar1.className = "h-full rounded-full bg-tertiary transition-colors";
+        bar2.className = "h-full rounded-full bg-tertiary transition-colors";
+        bar3.className = "h-full rounded-full bg-tertiary transition-colors";
+        bar4.className = "h-full rounded-full bg-primary transition-colors";
+      }
+    }
+
+    function setFormState(state) {
+      const btnDefault = document.getElementById('btn-state-default');
+      const btnError = document.getElementById('btn-state-error');
+      const btnLoading = document.getElementById('btn-state-loading');
+      
+      const alertBox = document.getElementById('validation-alert');
+      const ctaText = document.getElementById('cta-text');
+      const ctaSpinner = document.getElementById('cta-spinner');
+      const emailIcon = document.getElementById('email-valid-icon');
+      const matchStatus = document.getElementById('match-status');
+      const confirmInput = document.getElementById('confirm_password');
+
+      // Reset tabs styling
+      [btnDefault, btnError, btnLoading].forEach(b => {
+        b.className = "px-space-xs py-1 rounded-lg text-label-sm font-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface transition-all";
+      });
+
+      if (state === 'default') {
+        btnDefault.className = "px-space-xs py-1 rounded-lg text-label-sm font-label-sm bg-primary text-on-primary shadow transition-all";
+        alertBox.classList.add('hidden');
+        ctaText.classList.remove('hidden');
+        ctaSpinner.classList.add('hidden');
+        ctaSpinner.classList.remove('flex');
+        emailIcon.className = "material-symbols-outlined absolute right-3 text-tertiary text-title-md";
+        matchStatus.className = "font-body-sm text-body-sm text-tertiary flex items-center gap-1";
+        matchStatus.innerHTML = '<span class="material-symbols-outlined text-label-md">verified</span> Passwords match';
+        confirmInput.value = "StudioMasterKey2025!";
+      } else if (state === 'error') {
+        btnError.className = "px-space-xs py-1 rounded-lg text-label-sm font-label-sm bg-error-container text-on-error-container shadow transition-all";
+        alertBox.classList.remove('hidden');
+        ctaText.classList.remove('hidden');
+        ctaSpinner.classList.add('hidden');
+        ctaSpinner.classList.remove('flex');
+        emailIcon.className = "material-symbols-outlined absolute right-3 text-error text-title-md";
+        matchStatus.className = "font-body-sm text-body-sm text-error flex items-center gap-1";
+        matchStatus.innerHTML = '<span class="material-symbols-outlined text-label-md">cancel</span> Passwords do not match';
+        confirmInput.value = "MismatchedPassword123";
+      } else if (state === 'loading') {
+        btnLoading.className = "px-space-xs py-1 rounded-lg text-label-sm font-label-sm bg-secondary-container text-on-secondary-container shadow transition-all";
+        alertBox.classList.add('hidden');
+        ctaText.classList.add('hidden');
+        ctaSpinner.classList.remove('hidden');
+        ctaSpinner.classList.add('flex');
+      }
+    }
+
+    function simulateSubmit() {
+      setFormState('loading');
+      setTimeout(() => {
+        setFormState('default');
+      }, 2000);
+    }
+  </script>
+</div></main></body></html>

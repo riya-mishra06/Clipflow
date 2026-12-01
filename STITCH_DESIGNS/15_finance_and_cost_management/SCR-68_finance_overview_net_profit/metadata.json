@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-68",
+  "stitchScreenId": "59d381a46218405e8f9f4efd518143a9",
+  "module": "15_finance_and_cost_management",
+  "title": "Clipflow - Creator Studio Finance Overview & Net Profit (Studio Obsidian)",
+  "specTitle": "Finance Overview & Net Profit",
+  "route": "/finance",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "5826",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/a7553c452c9348b592222e8a99e20d28",
+  "screenshotResource": "projects/7193177268084455593/files/1b9f106ef6be4934aa594cfcc8d343fc",
+  "localDir": "15_finance_and_cost_management/SCR-68_finance_overview_net_profit"
+}

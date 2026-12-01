@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-14",
+  "stitchScreenId": "18aa2cda60964188bdbc881d9e99541d",
+  "module": "03_projects_and_workspaces",
+  "title": "Clipflow - Creator Studio Project Activity & Archive History (Studio Obsidian)",
+  "specTitle": "Project Activity & Archive History",
+  "route": "/projects/[id]/activity",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "2560",
+  "height": "3854",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/fd564160722e414e99b42f8086cc5b1a",
+  "screenshotResource": "projects/7193177268084455593/files/da78b17a4c4745be859ab68b0b5514cd",
+  "localDir": "03_projects_and_workspaces/SCR-14_project_activity_archive_history"
+}

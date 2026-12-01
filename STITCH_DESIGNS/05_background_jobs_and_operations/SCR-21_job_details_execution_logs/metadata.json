@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-21",
+  "stitchScreenId": "5ae2b7d851c3406887c8c2d9057f839b",
+  "module": "05_background_jobs_and_operations",
+  "title": "Clipflow - Creator Studio Job Details & Execution Logs (Studio Obsidian)",
+  "specTitle": "Job Details & Execution Logs",
+  "route": "/jobs/[jobId]",
+  "parentScreen": "SCR-20 (`/jobs`)",
+  "width": "2560",
+  "height": "3632",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/59a7b19289cb4bb78fab5b14a54cb55f",
+  "screenshotResource": "projects/7193177268084455593/files/538e5c4b52b9485abb3c962897875da9",
+  "localDir": "05_background_jobs_and_operations/SCR-21_job_details_execution_logs"
+}

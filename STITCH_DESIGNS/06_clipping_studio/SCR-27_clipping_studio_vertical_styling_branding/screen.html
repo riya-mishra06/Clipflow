@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"outline-variant":"#494454","tertiary-fixed-dim":"#4edea3","on-error":"#690005","on-secondary-fixed-variant":"#4f319c","surface-dim":"#111318","on-secondary-fixed":"#21005e","primary":"#d0bcff","on-surface-variant":"#cbc3d7","surface-container-highest":"#33353a","surface-container":"#1e1f25","on-primary-container":"#340080","surface":"#111318","on-tertiary":"#003824","tertiary-container":"#00a572","error-container":"#93000a","on-primary-fixed-variant":"#5516be","on-secondary":"#381385","background":"#111318","surface-variant":"#33353a","secondary":"#cebdff","primary-fixed":"#e9ddff","surface-container-high":"#282a2f","on-tertiary-fixed-variant":"#005236","on-primary-fixed":"#23005c","primary-fixed-dim":"#d0bcff","on-secondary-container":"#bea8ff","surface-container-low":"#1a1b21","on-error-container":"#ffdad6","tertiary":"#4edea3","on-surface":"#e2e2e9","inverse-surface":"#e2e2e9","inverse-on-surface":"#2e3036","on-primary":"#3c0091","primary-container":"#a078ff","on-tertiary-container":"#00311f","outline":"#958ea0","surface-bright":"#37393f","surface-container-lowest":"#0c0e13","on-background":"#e2e2e9","error":"#ffb4ab","inverse-primary":"#6d3bd7","tertiary-fixed":"#6ffbbe","secondary-container":"#4f319c","on-tertiary-fixed":"#002113","secondary-fixed":"#e8ddff","surface-tint":"#d0bcff","secondary-fixed-dim":"#cebdff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-mobile":"1rem","space-sm":"0.75rem","margin":"2rem","gutter-mobile":"1rem","space-md":"1rem","space-2xs":"0.25rem","space-xl":"2rem","space-lg":"1.5rem","space-2xl":"3rem","gutter":"1.5rem","space-xs":"0.5rem"},"fontFamily":{"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"headline-xl":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"title-md":["Inter"],"label-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"title-lg":["Inter"],"body-md":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"code-timecode":["Inter"]},"fontSize":{"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"500"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"code-timecode":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low border-r border-outline-variant/30 z-50 flex flex-col justify-between overflow-hidden"><div class="flex flex-col h-full"><div class="h-16 px-space-md flex items-center gap-space-xs border-b border-outline-variant/30 flex-shrink-0"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary-container text-[18px]">movie_edit</span></div><div class="flex flex-col min-w-0"><span class="font-headline-md text-title-md tracking-tight text-on-surface truncate font-bold">Clipflow</span><span class="font-label-sm text-label-sm tracking-widest uppercase text-outline truncate">Creator Studio</span></div></div><div class="flex-1 overflow-y-auto px-space-xs py-space-sm space-y-space-md"><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Core</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Workspaces</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">auto_videocam</span><span>Projects</span></a></nav><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Production &amp; Studios</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">video_library</span><span>Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="storage-and-backups" href="#"><span class="material-symbols-outlined text-[18px]">cloud_sync</span><span>Storage &amp; Backups</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span>Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">animation</span><span>Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">layers</span><span>Templates &amp; Exports</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">bookmark</span><span>Reference Library</span></a></nav><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">AI &amp; Growth</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">magic_button</span><span>AI Assistant</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span>Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span>Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">handshake</span><span>Affiliates</span></a></nav><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Distribution &amp; Business</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Calendar &amp; Publish</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span>Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Analytics</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">attach_money</span><span>Finance &amp; Budgets</span></a></nav><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">System &amp; Learning</div><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">hourglass_top</span><span>Background Jobs</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span>Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a></nav></div><div class="p-space-xs border-t border-outline-variant/30 bg-surface-container-low flex-shrink-0"><div class="flex items-center gap-space-xs p-space-2xs rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-title-md text-body-md text-on-surface truncate leading-tight">Marcus Vance</span><span class="font-body-sm text-body-sm text-outline truncate leading-tight">@marcus.ugc</span></div></div></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded-lg border border-outline-variant/40 hover:bg-surface-container-high transition-colors cursor-pointer flex-shrink-0"><span class="font-title-md text-body-sm text-on-surface font-semibold">Creator Studio</span><span class="material-symbols-outlined text-outline text-[16px]">expand_more</span></div><div class="h-4 w-px bg-outline-variant/40 flex-shrink-0"></div><ol class="flex items-center gap-space-2xs font-body-sm text-body-sm text-outline truncate"><li class="hover:text-on-surface transition-colors"><a href="#">Dashboard</a></li><li class="flex items-center"><span class="material-symbols-outlined text-[14px]">chevron_right</span></li><li class="hover:text-on-surface transition-colors"><a href="#">Projects</a></li><li class="flex items-center"><span class="material-symbols-outlined text-[14px]">chevron_right</span></li><li class="hover:text-on-surface transition-colors"><a href="#">Clipping Studio</a></li><li class="flex items-center"><span class="material-symbols-outlined text-[14px]">chevron_right</span></li><li class="text-primary font-medium truncate">Source Setup</li></ol></div><div class="flex items-center gap-space-sm flex-shrink-0"><div class="relative flex items-center"><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/40 px-space-sm py-1.5 rounded-lg text-outline w-64 hover:border-outline-variant transition-colors cursor-pointer"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm flex-1 text-on-surface-variant">Search assets, clips...</span><kbd class="bg-surface-container-highest px-1.5 py-0.5 rounded font-code-timecode text-label-sm text-on-surface-variant border border-outline-variant/30">⌘K</kbd></div></div><a class="flex items-center gap-1.5 bg-surface-container border border-outline-variant/40 px-2.5 py-1.5 rounded-lg text-tertiary hover:bg-surface-container-high transition-colors" data-path="background-jobs" href="#"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-md text-label-sm text-on-surface tabular-nums">2 Active Jobs</span></a><button class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<!-- Studio Stepper Header -->
+<div class="w-full bg-surface-container-low px-space-lg py-space-sm flex items-center justify-between gap-space-md shadow-sm">
+<!-- Left: Project Pill & Save Status -->
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-sm py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-primary text-[16px]">movie</span>
+<span class="font-code-timecode text-code-timecode text-on-surface tabular-nums truncate">PRJ-2024-GTA01</span>
+<span class="text-outline">/</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Stunt Reel</span>
+</div>
+<div class="hidden xl:flex items-center gap-1.5 text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-body-sm text-body-sm tabular-nums">Saved to local scratch • 14s ago</span>
+</div>
+</div>
+<!-- Center: 5-Step Horizontal Stepper -->
+<nav aria-label="Studio workflow steps" class="flex items-center gap-space-xs">
+<!-- Step 1: Completed -->
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded-lg bg-surface-container text-on-surface-variant">
+<span class="w-5 h-5 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-md text-label-sm hidden md:inline">1. Source Setup</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<!-- Step 2: Completed -->
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded-lg bg-surface-container text-on-surface-variant">
+<span class="w-5 h-5 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-md text-label-sm hidden md:inline">2. Transcript &amp; ASR</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<!-- Step 3: Completed -->
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded-lg bg-surface-container text-on-surface-variant">
+<span class="w-5 h-5 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-md text-label-sm hidden md:inline">3. Moment Selection</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<!-- Step 4: Active -->
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-primary-container text-on-primary-container shadow-sm">
+<span class="w-5 h-5 rounded-full bg-on-primary-container text-primary flex items-center justify-center font-code-timecode text-label-sm tabular-nums">4</span>
+<span class="font-label-md text-label-sm font-semibold">Style &amp; Branding</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<!-- Step 5: Upcoming -->
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded-lg bg-surface-container-lowest text-outline">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-outline flex items-center justify-center font-code-timecode text-label-sm tabular-nums">5</span>
+<span class="font-label-md text-label-sm hidden md:inline">Review &amp; Export</span>
+</div>
+</nav>
+<!-- Right: Exit Studio -->
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<button class="h-9 px-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5 font-label-md text-label-md active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Exit Studio</span>
+</button>
+</div>
+</div>
+<!-- 3-Pane Studio Workspace -->
+<div class="flex w-full h-[calc(100dvh-7.75rem)] overflow-hidden bg-surface-container-lowest">
+<!-- 1. Left Pane (~260px): Clip Batch Selector List -->
+<aside class="w-[260px] flex-shrink-0 bg-surface-container-low flex flex-col h-full overflow-hidden">
+<div class="p-space-md bg-surface-container flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Clip Batch</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-code-timecode text-label-sm text-on-surface-variant tabular-nums">6</span>
+</div>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-primary transition-colors font-label-sm text-label-sm flex items-center gap-1 flex-shrink-0 active:translate-y-px" id="applyAllBtn" type="button">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+<span>Apply All</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-space-xs space-y-space-xs" id="clipBatchList">
+<!-- Clip #01 (Active) -->
+<button class="clip-item w-full text-left p-space-sm rounded-xl bg-surface-container-high shadow-sm transition-all flex flex-col gap-1.5" data-clip-duration="00:35.200" data-clip-id="01" data-clip-title="Mid-Air Chopper Near-Miss" type="button">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-code-timecode text-label-sm text-primary tabular-nums">CLIP #01</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm">9:16 Ready</span>
+</div>
+<p class="font-title-md text-body-md text-on-surface line-clamp-2 leading-snug">Mid-Air Chopper Near-Miss</p>
+<div class="flex items-center justify-between text-outline">
+<span class="font-code-timecode text-body-sm tabular-nums">35.2s</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Active</span>
+</span>
+</div>
+</button>
+<!-- Clip #02 -->
+<button class="clip-item w-full text-left p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-1.5" data-clip-duration="00:33.800" data-clip-id="02" data-clip-title="Police AI Physics Ragdoll" type="button">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-code-timecode text-label-sm text-on-surface-variant tabular-nums">CLIP #02</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Styled</span>
+</div>
+<p class="font-title-md text-body-md text-on-surface line-clamp-2 leading-snug">Police AI Physics Ragdoll</p>
+<div class="flex items-center justify-between text-outline">
+<span class="font-code-timecode text-body-sm tabular-nums">33.8s</span>
+<span class="font-label-sm text-label-sm">115% Zoom</span>
+</div>
+</button>
+<!-- Clip #03 -->
+<button class="clip-item w-full text-left p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-1.5" data-clip-duration="00:37.400" data-clip-id="03" data-clip-title="High-Speed Drift Alleyway" type="button">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-code-timecode text-label-sm text-on-surface-variant tabular-nums">CLIP #03</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Pending</span>
+</div>
+<p class="font-title-md text-body-md text-on-surface line-clamp-2 leading-snug">High-Speed Drift Alleyway</p>
+<div class="flex items-center justify-between text-outline">
+<span class="font-code-timecode text-body-sm tabular-nums">37.4s</span>
+<span class="font-label-sm text-label-sm">Default</span>
+</div>
+</button>
+<!-- Clip #04 -->
+<button class="clip-item w-full text-left p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-1.5" data-clip-duration="00:34.900" data-clip-id="04" data-clip-title="Lobby Banter &amp; Stunt" type="button">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-code-timecode text-label-sm text-on-surface-variant tabular-nums">CLIP #04</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Pending</span>
+</div>
+<p class="font-title-md text-body-md text-on-surface line-clamp-2 leading-snug">Lobby Banter &amp; Stunt</p>
+<div class="flex items-center justify-between text-outline">
+<span class="font-code-timecode text-body-sm tabular-nums">34.9s</span>
+<span class="font-label-sm text-label-sm">Default</span>
+</div>
+</button>
+<!-- Clip #05 -->
+<button class="clip-item w-full text-left p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-1.5" data-clip-duration="00:28.500" data-clip-id="05" data-clip-title="Highway Cruiser Spawn" type="button">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-code-timecode text-label-sm text-on-surface-variant tabular-nums">CLIP #05</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Styled</span>
+</div>
+<p class="font-title-md text-body-md text-on-surface line-clamp-2 leading-snug">Highway Cruiser Spawn</p>
+<div class="flex items-center justify-between text-outline">
+<span class="font-code-timecode text-body-sm tabular-nums">28.5s</span>
+<span class="font-label-sm text-label-sm">110% Zoom</span>
+</div>
+</button>
+<!-- Clip #06 -->
+<button class="clip-item w-full text-left p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-1.5" data-clip-duration="00:31.000" data-clip-id="06" data-clip-title="Billboard Overpass Jump" type="button">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-code-timecode text-label-sm text-on-surface-variant tabular-nums">CLIP #06</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Pending</span>
+</div>
+<p class="font-title-md text-body-md text-on-surface line-clamp-2 leading-snug">Billboard Overpass Jump</p>
+<div class="flex items-center justify-between text-outline">
+<span class="font-code-timecode text-body-sm tabular-nums">31.0s</span>
+<span class="font-label-sm text-label-sm">Default</span>
+</div>
+</button>
+</div>
+</aside>
+<!-- 2. Center Pane (flex-1): Letterboxed 9:16 Vertical Crop/Zoom Preview Player -->
+<section class="flex-1 min-w-0 flex flex-col bg-surface-container-lowest h-full overflow-hidden">
+<!-- Top Preview Meta Bar -->
+<div class="px-space-lg py-space-xs flex items-center justify-between bg-surface-container-low/60">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-code-timecode text-label-sm tabular-nums" id="activeClipBadge">CLIP #01</span>
+<h2 class="font-title-md text-title-md text-on-surface truncate" id="activeClipTitle">Mid-Air Chopper Near-Miss</h2>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<span class="px-2 py-1 rounded bg-surface-container font-code-timecode text-label-sm text-on-surface-variant tabular-nums">9:16 • 1080×1920</span>
+<span class="px-2 py-1 rounded bg-surface-container font-code-timecode text-label-sm text-tertiary tabular-nums">60 FPS</span>
+</div>
+</div>
+<!-- Letterboxed 9:16 Canvas -->
+<div class="flex-1 min-h-0 flex items-center justify-center p-space-md bg-surface-container-lowest relative overflow-hidden">
+<!-- 9:16 Vertical Frame -->
+<div class="relative h-full max-h-[620px] aspect-[9/16] rounded-xl overflow-hidden bg-surface-container shadow-xl flex items-center justify-center">
+<img class="w-full h-full object-cover transition-transform duration-200" data-alt="Action-packed open-world stunt gameplay frame at dusk, showing a matte black sports car launching off a concrete highway ramp just meters beneath a low-flying police helicopter with searchlight beams cutting through atmospheric purple-tinted haze, crisp high-contrast cinematic lighting matching dark obsidian and electric violet studio aesthetic" id="previewImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD_jtpbEsB5GkyTzhoz55pgjqj1Ftq6Vt3-DJtlgYUnuIgRscvx0xhM8Yz8hjmdv5XNNKw8_KesyJrcj4r351pSP0dWDnjYd12zkduE3DJtefKgTvGdz4_Hcw0Lvme6NM_tCqYPmWRSOpeKSnOTejT-FNMoKjRkgfeIQckf44aORVjVRhdUrEGhrdVMbDzVCx-4ye5bPolDK2Xbgf0hC_n1S3ff7GJqd_KnXgvg0nSCX7xNFnXeBLyq2NwWEDeWw" style="transform: scale(1.15) translate(4%, -2%);"/>
+<!-- Dark Gradient Scrim for Caption Readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-surface-container-lowest/40 pointer-events-none"></div>
+<!-- Toggleable Safe-Zone Guides Overlay -->
+<div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-3" id="safeZoneOverlay">
+<!-- Top TikTok/Reels Safe Margin -->
+<div class="w-full h-14 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="font-code-timecode text-label-sm text-primary uppercase tracking-wider">Top UI Safe Margin (14%)</span>
+</div>
+<!-- Right Side Action Rail Safe Zone -->
+<div class="absolute right-2 bottom-24 w-10 h-44 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="[writing-mode:vertical-rl] font-code-timecode text-label-sm text-primary uppercase tracking-wider">UI Rail</span>
+</div>
+<!-- Bottom Safe Margin -->
+<div class="w-full h-20 rounded-lg bg-primary/10 flex items-end justify-center pb-1.5">
+<span class="font-code-timecode text-label-sm text-primary uppercase tracking-wider">Bottom Caption &amp; Nav Safe Margin</span>
+</div>
+</div>
+<!-- Live Kinetic Caption Overlay in Lower-Third Safe Zone -->
+<div class="absolute inset-x-4 bottom-24 flex flex-col items-center text-center pointer-events-none">
+<div class="px-3 py-1.5 rounded-lg bg-surface-container-lowest/75 backdrop-blur-md shadow-md">
+<p class="font-headline-md text-headline-md uppercase tracking-tight text-on-surface leading-tight">
+                HE CLEARED THE <span class="text-primary font-bold">AIRBORNE</span> <span class="text-tertiary font-bold">CHOPPER</span>
+</p>
+</div>
+</div>
+<!-- Subtle Brand Watermark in Bottom-Right Safe Corner -->
+<div class="absolute right-4 bottom-6 px-2 py-1 rounded bg-surface-container-lowest/70 backdrop-blur-sm pointer-events-none" id="watermarkOverlay" style="opacity: 0.75;">
+<span class="font-code-timecode text-label-sm text-on-surface tracking-wider">NEXUS GAMING • @marcus.ugc</span>
+</div>
+</div>
+</div>
+<!-- Transport Bar -->
+<div class="px-space-lg py-space-sm bg-surface-container-low flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs">
+<button class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center hover:opacity-90 transition-opacity active:translate-y-px" id="playPauseBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="playPauseIcon">play_arrow</span>
+</button>
+<button class="h-9 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors font-code-timecode text-code-timecode tabular-nums active:translate-y-px" type="button">-5s</button>
+<button class="h-9 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors font-code-timecode text-code-timecode tabular-nums active:translate-y-px" type="button">+5s</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-timecode text-code-timecode text-on-surface tabular-nums">00:14.200</span>
+<span class="text-outline">/</span>
+<span class="font-code-timecode text-code-timecode text-on-surface-variant tabular-nums" id="activeClipDuration">00:35.200</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-9 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1 font-label-md text-label-sm active:translate-y-px" id="resetCropBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">crop_free</span>
+<span>Reset Crop</span>
+</button>
+<button class="h-9 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors font-code-timecode text-code-timecode tabular-nums active:translate-y-px" type="button">1.0x</button>
+</div>
+</div>
+</section>
+<!-- 3. Right Pane (320px): Inspector Dock -->
+<aside class="w-[320px] flex-shrink-0 bg-surface-container-low flex flex-col h-full overflow-hidden">
+<!-- Segmented Tabs -->
+<div class="p-space-xs bg-surface-container">
+<div class="grid grid-cols-4 gap-1 p-1 rounded-lg bg-surface-container-lowest">
+<button class="inspector-tab py-1.5 px-1 rounded-md bg-primary-container text-on-primary-container font-label-sm text-label-sm text-center transition-colors" data-tab="framing" type="button">Framing</button>
+<button class="inspector-tab py-1.5 px-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm text-center transition-colors" data-tab="captions" type="button">Captions</button>
+<button class="inspector-tab py-1.5 px-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm text-center transition-colors" data-tab="branding" type="button">Branding</button>
+<button class="inspector-tab py-1.5 px-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm text-center transition-colors" data-tab="seo" type="button">Titles</button>
+</div>
+</div>
+<!-- Inspector Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-space-md space-y-space-md">
+<!-- Framing & Zoom Section -->
+<div class="inspector-panel space-y-space-md" id="panel-framing">
+<div class="space-y-space-xs">
+<label class="font-label-md text-label-sm uppercase tracking-wider text-outline block">Crop Mode</label>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="p-space-xs rounded-lg bg-primary-container/20 text-primary font-label-md text-label-sm flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">center_focus_strong</span>
+<span>Smart Track</span>
+</button>
+<button class="p-space-xs rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-sm flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">pan_tool</span>
+<span>Manual Pan</span>
+</button>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container space-y-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-body-sm text-body-sm text-on-surface" for="zoomSlider">Zoom Scale</label>
+<span class="font-code-timecode text-code-timecode text-primary tabular-nums" id="zoomValue">115%</span>
+</div>
+<input class="w-full accent-primary cursor-pointer" id="zoomSlider" max="160" min="100" type="range" value="115"/>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<div class="p-space-xs rounded-lg bg-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">X Offset</span>
+<span class="font-code-timecode text-code-timecode text-on-surface tabular-nums">+4%</span>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Y Offset</span>
+<span class="font-code-timecode text-code-timecode text-on-surface tabular-nums">-2%</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">9:16 Safe-Zone Guides</span>
+<span class="font-body-sm text-body-sm text-outline">TikTok &amp; Reels UI margins</span>
+</div>
+<button aria-pressed="true" class="w-11 h-6 rounded-full bg-primary-container p-0.5 transition-colors flex items-center justify-end" id="safeZoneToggle" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-container shadow-sm"></span>
+</button>
+</div>
+</div>
+<!-- Captions Preset Section -->
+<div class="space-y-space-xs">
+<label class="font-label-md text-label-sm uppercase tracking-wider text-outline block">Caption Style Preset</label>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="p-space-xs rounded-lg bg-primary-container/20 text-primary text-left space-y-0.5" type="button">
+<span class="font-label-md text-label-sm block">TikTok Kinetic Pop</span>
+<span class="font-body-sm text-label-sm text-on-surface-variant block">Active</span>
+</button>
+<button class="p-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-left space-y-0.5" type="button">
+<span class="font-label-md text-label-sm block">Karaoke Word</span>
+<span class="font-body-sm text-label-sm text-outline block">Highlight</span>
+</button>
+<button class="p-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-left space-y-0.5" type="button">
+<span class="font-label-md text-label-sm block">Minimal Lower</span>
+<span class="font-body-sm text-label-sm text-outline block">Clean Sans</span>
+</button>
+<button class="p-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-left space-y-0.5" type="button">
+<span class="font-label-md text-label-sm block">Bold Beast Punch</span>
+<span class="font-body-sm text-label-sm text-outline block">Heavy</span>
+</button>
+</div>
+</div>
+<!-- Branding Watermark Section -->
+<div class="p-space-sm rounded-xl bg-surface-container space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-sm uppercase tracking-wider text-outline">Brand Watermark</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm">Enabled</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Nexus Gaming Studio</p>
+<div class="flex items-center justify-between text-on-surface-variant pt-1">
+<span class="font-body-sm text-body-sm">Opacity: <span class="font-code-timecode text-on-surface tabular-nums">75%</span></span>
+<span class="font-body-sm text-body-sm">Bottom Right</span>
+</div>
+</div>
+<!-- Compact Titles & SEO Preview Card -->
+<div class="p-space-sm rounded-xl bg-surface-container space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-sm uppercase tracking-wider text-outline">Titles &amp; SEO</span>
+<span class="material-symbols-outlined text-primary text-[16px]">auto_awesome</span>
+</div>
+<p class="font-title-md text-body-md text-on-surface leading-snug">He Cleared an Airborne Chopper by Inches</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Watch this insane mid-air stunt dodge in Los Santos. Full chaos reel on channel.</p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-code-timecode text-label-sm text-on-surface-variant">#gaming</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-code-timecode text-label-sm text-on-surface-variant">#stuntreel</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-code-timecode text-label-sm text-on-surface-variant">#clips</span>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Footer -->
+<div class="p-space-md bg-surface-container space-y-space-xs">
+<button class="w-full h-10 rounded-lg bg-primary-container text-on-primary-container font-label-md text-body-md font-semibold hover:opacity-95 transition-opacity flex items-center justify-center gap-space-xs shadow-md active:translate-y-px" type="button">
+<span>Apply &amp; Continue to Review</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full py-1.5 text-center font-label-md text-label-sm text-on-surface-variant hover:text-primary transition-colors" type="button">
+          Save Style Preset
+        </button>
+</div>
+</aside>
+</div>
+</div>
+<script>
+  (function () {
+    const clipItems = document.querySelectorAll('.clip-item');
+    const activeClipBadge = document.getElementById('activeClipBadge');
+    const activeClipTitle = document.getElementById('activeClipTitle');
+    const activeClipDuration = document.getElementById('activeClipDuration');
+
+    clipItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        clipItems.forEach((el) => {
+          el.classList.remove('bg-surface-container-high', 'shadow-sm');
+          el.classList.add('bg-surface-container');
+        });
+        item.classList.remove('bg-surface-container');
+        item.classList.add('bg-surface-container-high', 'shadow-sm');
+
+        const id = item.getAttribute('data-clip-id');
+        const title = item.getAttribute('data-clip-title');
+        const duration = item.getAttribute('data-clip-duration');
+
+        if (activeClipBadge) activeClipBadge.textContent = 'CLIP #' + id;
+        if (activeClipTitle) activeClipTitle.textContent = title;
+        if (activeClipDuration) activeClipDuration.textContent = duration;
+      });
+    });
+
+    const zoomSlider = document.getElementById('zoomSlider');
+    const zoomValue = document.getElementById('zoomValue');
+    const previewImage = document.getElementById('previewImage');
+    const resetCropBtn = document.getElementById('resetCropBtn');
+
+    if (zoomSlider && zoomValue && previewImage) {
+      zoomSlider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        zoomValue.textContent = val + '%';
+        const scale = (Number(val) / 100).toFixed(2);
+        previewImage.style.transform = `scale(${scale}) translate(4%, -2%)`;
+      });
+    }
+
+    if (resetCropBtn && zoomSlider && zoomValue && previewImage) {
+      resetCropBtn.addEventListener('click', () => {
+        zoomSlider.value = 100;
+        zoomValue.textContent = '100%';
+        previewImage.style.transform = 'scale(1) translate(0%, 0%)';
+      });
+    }
+
+    const safeZoneToggle = document.getElementById('safeZoneToggle');
+    const safeZoneOverlay = document.getElementById('safeZoneOverlay');
+    if (safeZoneToggle && safeZoneOverlay) {
+      safeZoneToggle.addEventListener('click', () => {
+        const isPressed = safeZoneToggle.getAttribute('aria-pressed') === 'true';
+        safeZoneToggle.setAttribute('aria-pressed', String(!isPressed));
+        if (isPressed) {
+          safeZoneOverlay.classList.add('hidden');
+          safeZoneToggle.classList.remove('bg-primary-container', 'justify-end');
+          safeZoneToggle.classList.add('bg-surface-container-highest', 'justify-start');
+        } else {
+          safeZoneOverlay.classList.remove('hidden');
+          safeZoneToggle.classList.add('bg-primary-container', 'justify-end');
+          safeZoneToggle.classList.remove('bg-surface-container-highest', 'justify-start');
+        }
+      });
+    }
+
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playPauseIcon = document.getElementById('playPauseIcon');
+    if (playPauseBtn && playPauseIcon) {
+      playPauseBtn.addEventListener('click', () => {
+        const isPlaying = playPauseIcon.textContent.trim() === 'pause';
+        playPauseIcon.textContent = isPlaying ? 'play_arrow' : 'pause';
+      });
+    }
+
+    const tabs = document.querySelectorAll('.inspector-tab');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.classList.remove('bg-primary-container', 'text-on-primary-container');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary-container', 'text-on-primary-container');
+        tab.classList.remove('text-on-surface-variant');
+      });
+    });
+  })();
+</script></main></div></body></html>

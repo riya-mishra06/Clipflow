@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-47",
+  "stitchScreenId": "f7b06b30ab36409aa0b7137fa280c2fa",
+  "module": "11_native_video_editor_audio_motion",
+  "title": "Clipflow - Creator Studio Editor Timeline Versions (Studio Obsidian)",
+  "specTitle": "Editor Timeline Versions",
+  "route": "/editor/[projectId]/versions",
+  "parentScreen": "SCR-46 (`/editor/[projectId]`)",
+  "width": "2560",
+  "height": "3922",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/75fde4c71db248308b85110c12259a74",
+  "screenshotResource": "projects/7193177268084455593/files/2f32793f0155474faa81fe7219819951",
+  "localDir": "11_native_video_editor_audio_motion/SCR-47_editor_timeline_versions"
+}

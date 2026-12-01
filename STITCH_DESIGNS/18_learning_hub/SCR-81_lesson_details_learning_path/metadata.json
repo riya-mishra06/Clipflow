@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-81",
+  "stitchScreenId": "5ad2e4f1e6ae4181ad4047b1a300c590",
+  "module": "18_learning_hub",
+  "title": "Clipflow - Creator Studio Lesson Details & Learning Path",
+  "specTitle": "Clipflow - Creator Studio Lesson Details & Learning Path",
+  "route": "/learning/[id]",
+  "parentScreen": "SCR-80 (`/learning`)",
+  "width": "2560",
+  "height": "7220",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/5ad2e4f1e6ae4181ad4047b1a300c590/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/5ad2e4f1e6ae4181ad4047b1a300c590/fileEntries/screenshot",
+  "localDir": "18_learning_hub/SCR-81_lesson_details_learning_path"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-30",
+  "stitchScreenId": "7f137975cb1e496a896e9c5aefa98519",
+  "module": "07_storyboard_engine",
+  "title": "Clipflow - Creator Studio Scene Detail & Asset Assignment (Studio Obsidian)",
+  "specTitle": "Scene Detail & Asset Assignment",
+  "route": "/projects/[id]/storyboard/scenes/[sceneId]",
+  "parentScreen": "SCR-29 (`/projects/[id]/storyboard`)",
+  "width": "2560",
+  "height": "3898",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/cebfad313d1b415b99850663f02e2cbd",
+  "screenshotResource": "projects/7193177268084455593/files/921a227ca81c45f8b00ef6fa87152fc0",
+  "localDir": "07_storyboard_engine/SCR-30_scene_detail_asset_assignment"
+}

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>Clipflow Studio - Creator Studio Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-lowest": "#0c0e13",
+            "surface-dim": "#111318",
+            "surface": "#111318",
+            "surface-container-low": "#1a1b21",
+            "surface-container": "#1e1f25",
+            "surface-container-high": "#282a2f",
+            "surface-container-highest": "#33353a",
+            "outline-dim": "#2a2d36",
+            "outline-variant": "#3f424e",
+            "outline": "#958ea0",
+            "on-surface": "#e2e2e9",
+            "on-surface-variant": "#9ba1b0",
+            "primary": "#d0bcff",
+            "primary-container": "#8b5cf6",
+            "on-primary-container": "#ffffff",
+            "secondary": "#cebdff",
+            "secondary-container": "#2e2150",
+            "tertiary": "#4edea3",
+            "tertiary-container": "#003824",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "warning": "#fbbf24",
+            "warning-container": "#451a03"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            heading: ["Plus Jakarta Sans", "sans-serif"],
+            mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #0c0e13;
+        color: #e2e2e9;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0c0e13;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2a2d36;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3f424e;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest font-sans antialiased text-on-surface selection:bg-primary-container/30 selection:text-primary">
+<!-- ==================== LEFT PERSISTENT SIDEBAR (240px / w-60) ==================== -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-surface border-r border-outline-dim z-50 flex flex-col justify-between">
+<div class="flex flex-col h-full overflow-hidden">
+<!-- Brand Top Lockup -->
+<div class="h-16 flex items-center justify-between px-4 border-b border-outline-dim flex-shrink-0">
+<div class="flex items-center gap-2.5">
+<div class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-primary-container to-[#6d28d9] flex items-center justify-center shadow-[0_0_16px_rgba(139,92,246,0.35)] ring-1 ring-white/20">
+<span class="material-symbols-outlined text-[19px] text-white font-bold">bolt</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-heading font-bold text-sm tracking-wider uppercase text-on-surface">Clipflow</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono font-semibold bg-primary-container/20 text-primary border border-primary/30">v2.4</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-mono tracking-tight uppercase">Studio OS</span>
+</div>
+</div>
+</div>
+<!-- 5 Categorized Navigation Groups (Scrollable) -->
+<nav class="flex-1 overflow-y-auto px-3 py-3 space-y-4 text-xs">
+<!-- GROUP A: CORE -->
+<div>
+<span class="px-2 text-[10px] font-heading font-semibold uppercase tracking-wider text-on-surface-variant/70">Core</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-primary-container/15 text-primary font-medium border border-primary/20 shadow-[0_0_12px_rgba(139,92,246,0.15)]" href="#">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Dashboard</span>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">movie_creation</span>
+<span>All Projects</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">folder_special</span>
+<span>Asset Library</span>
+</a>
+</div>
+</div>
+<!-- GROUP B: PRODUCTION & STUDIOS -->
+<div>
+<span class="px-2 text-[10px] font-heading font-semibold uppercase tracking-wider text-on-surface-variant/70">Production &amp; Studios</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center justify-between px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">video_settings</span>
+<span>Native Video Editor</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container-high text-tertiary">GPU</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">history_toggle_off</span>
+<span>Drafts &amp; Revisions</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">smart_display</span>
+<span>Reference Library</span>
+</a>
+</div>
+</div>
+<!-- GROUP C: AI & GROWTH -->
+<div>
+<span class="px-2 text-[10px] font-heading font-semibold uppercase tracking-wider text-on-surface-variant/70">AI &amp; Growth</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center justify-between px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+<span>AI Production Assistant</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-primary-container/20 text-primary">New</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span>Trend Discovery</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">subtitles</span>
+<span>Hook &amp; Caption Gen</span>
+</a>
+</div>
+</div>
+<!-- GROUP D: DISTRIBUTION & BUSINESS -->
+<div>
+<span class="px-2 text-[10px] font-heading font-semibold uppercase tracking-wider text-on-surface-variant/70">Distribution &amp; Business</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center justify-between px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">explore</span>
+<span>Campaign Explorer</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-tertiary/10 text-tertiary font-bold">$</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Saved Campaigns</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Submissions Tracker</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Earnings &amp; Invoices</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Calendar &amp; Schedule</span>
+</a>
+</div>
+</div>
+<!-- GROUP E: SYSTEM & LEARNING -->
+<div>
+<span class="px-2 text-[10px] font-heading font-semibold uppercase tracking-wider text-on-surface-variant/70">System &amp; Learning</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">school</span>
+<span>Learning Hub</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">construction</span>
+<span>Editing Toolkit</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span>Notifications</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Account Settings</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Bottom User Profile Block -->
+<div class="p-3 border-t border-outline-dim bg-surface-container-lowest/50 flex-shrink-0 space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-[10px] font-mono text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span>Synced 14ms</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono uppercase bg-primary-container/20 text-primary font-bold">Pro Studio</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low border border-outline-dim">
+<div class="flex items-center gap-2 min-w-0">
+<div class="relative">
+<img alt="Marcus Vance" class="w-7 h-7 rounded-full object-cover ring-1 ring-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKxopwfVHTq8WHluJgh3Arbp72Op9W2rn6pabswRrUHjo9HBqr35wD-KJg16WRYW1txySkQjHrs8jvKg6F_eoINY17yUQQk39K3mpWyK9r-J50fxD4p4pDAA21Tvkux6Ykk5lTfE7JDsV-6tienNwPj_-WgkX18-ZmcqR0b0L6oYNInCMgO0B_TLMF_VKVd69WYrUeOLATdFoZWFDf_G2B2v1zoTTzs-Sqd9JwGis"/>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-tertiary ring-1 ring-surface-container-low"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Marcus Vance</span>
+<span class="text-[10px] text-on-surface-variant font-mono truncate">@marcus.ugc</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded" title="Profile options">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- ==================== MAIN CONTENT WITH TOPBAR ==================== -->
+<div class="pl-60">
+<!-- Sticky Glass Top Header (64px / h-16) -->
+<header class="sticky top-0 right-0 h-16 bg-[#111318]/90 backdrop-blur-md border-b border-white/5 z-40 px-8 flex items-center justify-between">
+<!-- Left: Breadcrumb & Workspace Switcher -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-xs font-mono text-on-surface-variant">
+<span>Studio</span>
+<span>/</span>
+<span class="text-on-surface font-medium">Dashboard</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-dim"></div>
+<!-- Workspace Switcher Dropdown Pill -->
+<div class="relative group">
+<button class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-dim hover:border-outline-variant text-xs text-on-surface transition-all">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-medium">Gaming Vertical</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span>
+</button>
+</div>
+</div>
+<!-- Center: Cmd+K Global Quick Search -->
+<div class="flex-1 max-w-md mx-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-14 bg-surface-container-low border border-outline-dim rounded-lg text-xs text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search campaigns, projects, raw timelines, presets..." type="text"/>
+<kbd class="absolute right-2.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-surface-container-high text-on-surface-variant border border-outline-dim">⌘K</kbd>
+</div>
+</div>
+<!-- Right: System Status & User Actions -->
+<div class="flex items-center gap-4">
+<!-- Active Background Jobs Indicator Pill -->
+<div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-primary-container/10 border border-primary-container/25 text-primary text-xs">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-mono text-[11px] font-medium">3 Running Jobs</span>
+</div>
+<!-- Workstation UTC Clock -->
+<div class="hidden xl:flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-low border border-outline-dim text-on-surface-variant text-[11px] font-mono">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="tabular-nums font-semibold text-on-surface">02:44:18 UTC</span>
+</div>
+<!-- Notifications Bell -->
+<button class="relative p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Notifications">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+</button>
+<div class="h-4 w-[1px] bg-outline-dim"></div>
+<!-- User Quick Avatar -->
+<div class="relative cursor-pointer">
+<img alt="Marcus Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-primary/40 hover:ring-primary transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKxopwfVHTq8WHluJgh3Arbp72Op9W2rn6pabswRrUHjo9HBqr35wD-KJg16WRYW1txySkQjHrs8jvKg6F_eoINY17yUQQk39K3mpWyK9r-J50fxD4p4pDAA21Tvkux6Ykk5lTfE7JDsV-6tienNwPj_-WgkX18-ZmcqR0b0L6oYNInCMgO0B_TLMF_VKVd69WYrUeOLATdFoZWFDf_G2B2v1zoTTzs-Sqd9JwGis"/>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Body Canvas -->
+<main class="max-w-[1600px] mx-auto p-8 space-y-8">
+<!-- ==================== SECTION 1: ASYMMETRIC CREATION LAUNCHER ==================== -->
+<section class="space-y-4">
+<!-- Header & Primary CTA -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-primary-container/20 text-primary border border-primary/20">Studio OS v2.4</span>
+<span class="text-xs font-mono text-on-surface-variant">Production Workstation</span>
+</div>
+<h1 class="font-heading text-2xl font-bold tracking-tight text-on-surface">What do you want to create today?</h1>
+<p class="text-xs text-on-surface-variant mt-0.5">Select a specialized workflow engine or start an empty multi-track canvas.</p>
+</div>
+<!-- Primary Action Button -->
+<button class="flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-heading font-semibold text-xs tracking-wide shadow-[0_0_24px_rgba(139,92,246,0.35)] transition-all flex-shrink-0 group">
+<span class="material-symbols-outlined text-[18px] group-hover:rotate-90 transition-transform">add</span>
+<span>+ New Production Project</span>
+<kbd class="px-1.5 py-0.2 rounded bg-black/25 text-[10px] font-mono font-normal">N</kbd>
+</button>
+</div>
+<!-- Asymmetric High-Density Quick Launch Tiles -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+<!-- Tile 1 (Large / Hero Weight: spans 2 cols) -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl bg-gradient-to-br from-[#1a1b21] via-[#1a1b21] to-[#251b3a] border border-primary/30 p-5 hover:border-primary transition-all duration-300 shadow-lg cursor-pointer">
+<div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-primary-container/15 blur-3xl pointer-events-none group-hover:bg-primary-container/25 transition-all"></div>
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 border border-primary/40 flex items-center justify-center text-primary shadow-[0_0_16px_rgba(139,92,246,0.25)]">
+<span class="material-symbols-outlined text-[22px]">auto_videocam</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-primary-container/20 text-primary border border-primary/30 font-semibold">Flagship AI Engine</span>
+</div>
+<div class="mt-4">
+<div class="flex items-center gap-2">
+<h3 class="font-heading text-base font-bold text-on-surface group-hover:text-primary transition-colors">AI Clipping Engine</h3>
+<span class="material-symbols-outlined text-[16px] text-primary opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all">arrow_forward</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1.5 leading-relaxed max-w-lg">
+                Auto-detect viral retention hooks &amp; convert long Twitch or YouTube VODs into 9:16 TikTok/Reels with kinetic word-by-word captions, dynamic face-cam tracking, and viral B-roll insertion.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono">
+<span class="text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Whisper-v3 + Smart FaceCrop Active
+              </span>
+<span class="text-on-surface-variant group-hover:text-on-surface flex items-center gap-1 font-sans">
+                Launch Engine →
+              </span>
+</div>
+</div>
+<!-- Tile 2: AI UGC Script-to-Video -->
+<div class="group relative rounded-xl bg-surface-container-low border border-outline-dim p-4 hover:border-outline-variant hover:bg-[#1f2027] transition-all cursor-pointer flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary border border-white/5">
+<span class="material-symbols-outlined text-[18px]">record_voice_over</span>
+</div>
+<h3 class="font-heading text-sm font-semibold text-on-surface mt-3 group-hover:text-secondary transition-colors">AI UGC Script-to-Video</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-normal">High-converting creator testimonial framework with split hooks, kinetic titles, and direct-response B-roll overlays.</p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-dim/50 flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant font-mono">14 Templates</span>
+<span class="text-secondary font-medium">→</span>
+</div>
+</div>
+<!-- Tile 3: Reference-to-Video -->
+<div class="group relative rounded-xl bg-surface-container-low border border-outline-dim p-4 hover:border-outline-variant hover:bg-[#1f2027] transition-all cursor-pointer flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-white/5">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+</div>
+<h3 class="font-heading text-sm font-semibold text-on-surface mt-3 group-hover:text-primary transition-colors">Reference-to-Video</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-normal">Match viral retention curves, pacing cadence, speed ramps, and sound design layers from saved TikTok references.</p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-dim/50 flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant font-mono">Curve Cloner</span>
+<span class="text-primary font-medium">→</span>
+</div>
+</div>
+<!-- Tile 4: Native Video Editor -->
+<div class="group relative rounded-xl bg-surface-container-low border border-outline-dim p-4 hover:border-outline-variant hover:bg-[#1f2027] transition-all cursor-pointer flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-tertiary border border-white/5">
+<span class="material-symbols-outlined text-[18px]">timeline</span>
+</div>
+<h3 class="font-heading text-sm font-semibold text-on-surface mt-3 group-hover:text-tertiary transition-colors">Native Video Editor</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-normal">Open multi-track web timeline cutter for frame-accurate J/L cuts, ripple edits, audio ducking, and LUT grades.</p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-dim/50 flex items-center justify-between text-[11px]">
+<span class="text-tertiary font-mono">60fps Preview</span>
+<span class="text-tertiary font-medium">→</span>
+</div>
+</div>
+<!-- Tile 5: AI Video Generation -->
+<div class="group relative rounded-xl bg-surface-container-low border border-outline-dim p-4 hover:border-outline-variant hover:bg-[#1f2027] transition-all cursor-pointer flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-white/5">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+</div>
+<h3 class="font-heading text-sm font-semibold text-on-surface mt-3 group-hover:text-primary transition-colors">AI Video Generation</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-normal">Text-to-scene B-roll generator, dynamic camera moves, and hyper-realistic AI avatar motion synthesis.</p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-dim/50 flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant font-mono">Gen-3 Engine</span>
+<span class="text-primary font-medium">→</span>
+</div>
+</div>
+<!-- Tile 6: Earning Opportunities -->
+<div class="group relative rounded-xl bg-surface-container-low border border-outline-dim p-4 hover:border-outline-variant hover:bg-[#1f2027] transition-all cursor-pointer flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-tertiary border border-white/5">
+<span class="material-symbols-outlined text-[18px]">paid</span>
+</div>
+<h3 class="font-heading text-sm font-semibold text-on-surface mt-3 group-hover:text-tertiary transition-colors">Earning Opportunities</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-normal">Directly match open brand bounties ($180 - $450/cut) and sponsored short-form creator briefs in your niche.</p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-dim/50 flex items-center justify-between text-[11px]">
+<span class="text-tertiary font-mono">18 Matches</span>
+<span class="text-tertiary font-medium">→</span>
+</div>
+</div>
+<!-- Tile 7: Trend Research & Intelligence -->
+<div class="group relative rounded-xl bg-surface-container-low border border-outline-dim p-4 hover:border-outline-variant hover:bg-[#1f2027] transition-all cursor-pointer flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-warning border border-white/5">
+<span class="material-symbols-outlined text-[18px]">radar</span>
+</div>
+<h3 class="font-heading text-sm font-semibold text-on-surface mt-3 group-hover:text-warning transition-colors">Trend Intelligence</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-normal">Real-time breakout sound radar, viral hook formats, and hashtag velocity across TikTok and YouTube.</p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-dim/50 flex items-center justify-between text-[11px]">
+<span class="text-warning font-mono">+340% Velocity</span>
+<span class="text-warning font-medium">→</span>
+</div>
+</div>
+<!-- Tile 8: Social Media Distribution -->
+<div class="group relative rounded-xl bg-surface-container-low border border-outline-dim p-4 hover:border-outline-variant hover:bg-[#1f2027] transition-all cursor-pointer flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary border border-white/5">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<h3 class="font-heading text-sm font-semibold text-on-surface mt-3 group-hover:text-secondary transition-colors">Social Distribution</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-normal">Multi-platform auto-publish with channel-specific title variations and automated audio copyright checks.</p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-outline-dim/50 flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant font-mono">4 Accounts Live</span>
+<span class="text-secondary font-medium">→</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== SECTION 2: OPERATIONAL SUMMARY GRID ==================== -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- COLUMN A / CORE OPERATIONS (lg:col-span-8) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- RECENT PROJECTS TABLE / LIST -->
+<div class="bg-surface-container-low rounded-xl border border-outline-dim overflow-hidden shadow-sm">
+<div class="p-4 border-b border-outline-dim flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-3.5 rounded-full bg-primary-container"></span>
+<h2 class="font-heading text-sm font-bold text-on-surface tracking-tight">Active Production Timelines</h2>
+<span class="px-2 py-0.2 rounded-full text-[10px] font-mono bg-surface-container text-on-surface-variant">4 Active</span>
+</div>
+<a class="text-xs text-primary hover:text-primary/80 transition-colors flex items-center gap-1 font-medium" href="#">
+<span>View All Projects</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Table Rows -->
+<div class="divide-y divide-outline-dim/60">
+<!-- Project 1 -->
+<div class="p-4 hover:bg-surface-container/50 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3 group">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0 border border-outline-dim">
+<span class="material-symbols-outlined text-[20px]">movie</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-heading text-sm font-semibold text-on-surface group-hover:text-primary transition-colors truncate">GTA Funny Moments Ep 01</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono uppercase bg-primary-container/15 text-primary border border-primary/20">Original</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container text-on-surface-variant">9:16</span>
+</div>
+<div class="flex items-center gap-3 mt-1 text-[11px] text-on-surface-variant font-mono">
+<span>Cut 04 • 00:00:58:20</span>
+<span>•</span>
+<span>Modified 12m ago</span>
+</div>
+</div>
+</div>
+<!-- Progress & Action -->
+<div class="flex items-center gap-4 flex-shrink-0 self-end md:self-auto">
+<div class="w-32 flex flex-col gap-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-on-surface-variant">Color &amp; Audio</span>
+<span class="text-primary font-bold tabular-nums">85%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-tertiary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-white text-on-surface text-xs font-medium transition-all flex items-center gap-1 border border-outline-dim">
+<span>Open</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</button>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="p-4 hover:bg-surface-container/50 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3 group">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary flex-shrink-0 border border-outline-dim">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-heading text-sm font-semibold text-on-surface group-hover:text-primary transition-colors truncate">Aether Motion - Product Teaser v2</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono uppercase bg-secondary-container text-secondary border border-secondary/20">Campaign</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container text-on-surface-variant">9:16</span>
+</div>
+<div class="flex items-center gap-3 mt-1 text-[11px] text-on-surface-variant font-mono">
+<span>ProRes 422 • 00:00:28:14</span>
+<span>•</span>
+<span class="text-error">Due Tomorrow, 5 PM</span>
+</div>
+</div>
+</div>
+<!-- Progress & Action -->
+<div class="flex items-center gap-4 flex-shrink-0 self-end md:self-auto">
+<div class="w-32 flex flex-col gap-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-on-surface-variant">Client Pass</span>
+<span class="text-tertiary font-bold tabular-nums">75%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-tertiary rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-white text-on-surface text-xs font-medium transition-all flex items-center gap-1 border border-outline-dim">
+<span>Open</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</button>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="p-4 hover:bg-surface-container/50 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3 group">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container flex-shrink-0 border border-outline-dim">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-heading text-sm font-semibold text-on-surface group-hover:text-primary transition-colors truncate">Cyberpunk Sound Design Sample</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono uppercase bg-primary-container/15 text-primary border border-primary/20">Original</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container text-on-surface-variant">16:9</span>
+</div>
+<div class="flex items-center gap-3 mt-1 text-[11px] text-on-surface-variant font-mono">
+<span>48kHz 24-bit • 00:01:05:00</span>
+<span>•</span>
+<span>Modified 3h ago</span>
+</div>
+</div>
+</div>
+<!-- Progress & Action -->
+<div class="flex items-center gap-4 flex-shrink-0 self-end md:self-auto">
+<div class="w-32 flex flex-col gap-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-on-surface-variant">Beat Sync</span>
+<span class="text-primary font-bold tabular-nums">40%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-white text-on-surface text-xs font-medium transition-all flex items-center gap-1 border border-outline-dim">
+<span>Open</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</button>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="p-4 hover:bg-surface-container/50 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3 group">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant flex-shrink-0 border border-outline-dim">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-heading text-sm font-semibold text-on-surface group-hover:text-primary transition-colors truncate">Speed Ramping UGC Practice</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono uppercase bg-surface-container text-on-surface-variant">Practice</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container text-on-surface-variant">9:16</span>
+</div>
+<div class="flex items-center gap-3 mt-1 text-[11px] text-on-surface-variant font-mono">
+<span>120fps Raw Drone Assets</span>
+<span>•</span>
+<span>Modified Yesterday</span>
+</div>
+</div>
+</div>
+<!-- Progress & Action -->
+<div class="flex items-center gap-4 flex-shrink-0 self-end md:self-auto">
+<div class="w-32 flex flex-col gap-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-on-surface-variant">Curating</span>
+<span class="text-on-surface-variant font-bold tabular-nums">15%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant rounded-full" style="width: 15%"></div>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-white text-on-surface text-xs font-medium transition-all flex items-center gap-1 border border-outline-dim">
+<span>Open</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ACTIVE BACKGROUND JOBS WIDGET -->
+<div class="bg-surface-container-low rounded-xl border border-outline-dim p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">memory</span>
+<h3 class="font-heading text-sm font-bold text-on-surface">Active Background Processing Pipeline</h3>
+</div>
+<span class="text-[11px] font-mono text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                Worker Pool 4/4 Dedicated
+              </span>
+</div>
+<!-- Jobs List -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<!-- Job 1 -->
+<div class="p-3 rounded-lg bg-surface border border-outline-dim space-y-2">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-1.5 font-mono text-[11px] truncate">
+<span class="material-symbols-outlined text-primary text-[14px]">speech_to_text</span>
+<span class="text-on-surface font-medium truncate">Whisper Transcription</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-primary-container/20 text-primary">68%</span>
+</div>
+<div class="text-[10px] font-mono text-on-surface-variant truncate">GTA_Chase_VOD_04.mp4 (ETA: 42s)</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" style="width: 68%"></div>
+</div>
+</div>
+<!-- Job 2 -->
+<div class="p-3 rounded-lg bg-surface border border-outline-dim space-y-2">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-1.5 font-mono text-[11px] truncate">
+<span class="material-symbols-outlined text-secondary text-[14px]">aspect_ratio</span>
+<span class="text-on-surface font-medium truncate">FFmpeg 9:16 Smart Reframe</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-secondary-container text-secondary">41%</span>
+</div>
+<div class="text-[10px] font-mono text-on-surface-variant truncate">NovaEnergy_Cut.mov (Encoding NVENC)</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-300" style="width: 41%"></div>
+</div>
+</div>
+<!-- Job 3 -->
+<div class="p-3 rounded-lg bg-surface border border-outline-dim space-y-2">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-1.5 font-mono text-[11px] truncate">
+<span class="material-symbols-outlined text-tertiary text-[14px]">check_circle</span>
+<span class="text-on-surface font-medium truncate">AI Hook Variation Batch</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-tertiary/20 text-tertiary font-bold">Done</span>
+</div>
+<div class="text-[10px] font-mono text-on-surface-variant truncate">3 variations generated for review</div>
+<div class="w-full h-1 bg-tertiary rounded-full"></div>
+</div>
+<!-- Job 4 -->
+<div class="p-3 rounded-lg bg-surface border border-outline-dim space-y-2">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-1.5 font-mono text-[11px] truncate">
+<span class="material-symbols-outlined text-on-surface-variant text-[14px]">download</span>
+<span class="text-on-surface font-medium truncate">Twitch VOD Ingestion</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container text-on-surface-variant">Queued</span>
+</div>
+<div class="text-[10px] font-mono text-on-surface-variant truncate">Streamer_Live_S03.mp4 (#2 in queue)</div>
+<div class="w-full h-1 bg-surface-container rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- UPCOMING PUBLISHING SCHEDULE & DEADLINES -->
+<div class="bg-surface-container-low rounded-xl border border-outline-dim p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">calendar_month</span>
+<h3 class="font-heading text-sm font-bold text-on-surface">Publishing Schedule &amp; Campaign Intake Gates</h3>
+</div>
+<a class="text-xs text-primary hover:underline font-mono" href="#">Open Master Schedule →</a>
+</div>
+<!-- Deadlines Timeline List -->
+<div class="space-y-2.5">
+<!-- Deadline 1 (Urgent) -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface border border-error/30 hover:border-error transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-error animate-ping"></div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">Aether Motion Teaser — Final Cut Export</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono uppercase bg-error/20 text-error font-bold">Due in 4h</span>
+</div>
+<span class="text-[11px] text-on-surface-variant font-mono">Deliverables Gate: 4K Master + Caption SRT + Clean Clean Feed</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded bg-error/15 text-error text-[11px] font-mono font-medium hover:bg-error/25">Submit Gate</button>
+</div>
+<!-- Deadline 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface border border-outline-dim">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-warning"></div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">Apex Hydration — Script Pitch Submission</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-warning/20 text-warning">Tomorrow 5:00 PM</span>
+</div>
+<span class="text-[11px] text-on-surface-variant font-mono">Milestone Review: 3 Hook Options with sound cues</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-[11px] font-mono hover:bg-surface-container-high">Review Pitch</button>
+</div>
+<!-- Deadline 3 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface border border-outline-dim">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">TechPulse UGC Delivery Gate</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container text-on-surface-variant">Nov 02</span>
+</div>
+<span class="text-[11px] text-on-surface-variant font-mono">Public Channel Launch &amp; Performance Tracker</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-[11px] font-mono hover:bg-surface-container-high">View Brief</button>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMN B / FINANCIAL & INTELLIGENCE PANEL (lg:col-span-4) -->
+<div class="lg:col-span-4 space-y-6">
+<!-- VERIFIED EARNINGS VS EXPENSES & AVAILABLE BUDGET -->
+<div class="bg-surface-container-low rounded-xl border border-outline-dim p-5 space-y-5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">account_balance_wallet</span>
+<h3 class="font-heading text-sm font-bold text-on-surface">Financials &amp; Compute Budget</h3>
+</div>
+<span class="text-[10px] font-mono text-on-surface-variant uppercase">October 2024</span>
+</div>
+<!-- Total Recorded Earnings -->
+<div class="p-3.5 rounded-lg bg-surface border border-outline-dim">
+<div class="flex items-center justify-between text-xs text-on-surface-variant">
+<span>Total Recorded Earnings</span>
+<span class="text-tertiary font-mono font-semibold text-[11px]">+18.4% this mo</span>
+</div>
+<div class="text-2xl font-mono font-bold text-on-surface tabular-nums mt-1">$1,480.00</div>
+<!-- Mini Trend Sparkline bar representation -->
+<div class="mt-2.5 flex items-end gap-1 h-6">
+<div class="flex-1 bg-surface-container-high rounded-t" style="height: 35%"></div>
+<div class="flex-1 bg-surface-container-high rounded-t" style="height: 45%"></div>
+<div class="flex-1 bg-surface-container-high rounded-t" style="height: 30%"></div>
+<div class="flex-1 bg-surface-container-high rounded-t" style="height: 60%"></div>
+<div class="flex-1 bg-surface-container-high rounded-t" style="height: 75%"></div>
+<div class="flex-1 bg-primary-container rounded-t" style="height: 90%"></div>
+<div class="flex-1 bg-tertiary rounded-t" style="height: 100%"></div>
+</div>
+</div>
+<!-- Financial Sub-Metrics -->
+<div class="space-y-3 text-xs">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Pending Milestones
+                </span>
+<span class="font-mono font-bold text-on-surface tabular-nums">$380.00</span>
+</div>
+<p class="text-[10px] text-on-surface-variant/80 pl-3">2 deliverables under active brand review</p>
+<div class="pt-2 border-t border-outline-dim">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                    Compute &amp; Render Usage
+                  </span>
+<span class="font-mono font-bold text-on-surface tabular-nums">$42.50 <span class="text-on-surface-variant text-[10px] font-normal">/ $100</span></span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden mt-1.5">
+<div class="h-full bg-primary-container rounded-full" style="width: 42.5%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- QUICK TEMPLATE SHORTCUTS -->
+<div class="bg-surface-container-low rounded-xl border border-outline-dim p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">bolt</span>
+<h3 class="font-heading text-sm font-bold text-on-surface">Instant Starter Presets</h3>
+</div>
+<span class="text-[10px] font-mono text-on-surface-variant">Ready to Cut</span>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<button class="w-full text-left p-2.5 rounded-lg bg-surface hover:bg-surface-container border border-outline-dim hover:border-outline-variant transition-all flex items-center justify-between group">
+<div>
+<div class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">GTA Viral Stunt 25s</div>
+<div class="text-[10px] font-mono text-on-surface-variant">Kinetic subtitles + bass booster + zoom cuts</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary">play_circle</span>
+</button>
+<button class="w-full text-left p-2.5 rounded-lg bg-surface hover:bg-surface-container border border-outline-dim hover:border-outline-variant transition-all flex items-center justify-between group">
+<div>
+<div class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">Hormozi Split-Screen Podcast</div>
+<div class="text-[10px] font-mono text-on-surface-variant">Top speaker / bottom b-roll + emojis</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary">play_circle</span>
+</button>
+<button class="w-full text-left p-2.5 rounded-lg bg-surface hover:bg-surface-container border border-outline-dim hover:border-outline-variant transition-all flex items-center justify-between group">
+<div>
+<div class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">UGC 3-Sec Hook Framework</div>
+<div class="text-[10px] font-mono text-on-surface-variant">Question hook + pain point product reveal</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary">play_circle</span>
+</button>
+<button class="w-full text-left p-2.5 rounded-lg bg-surface hover:bg-surface-container border border-outline-dim hover:border-outline-variant transition-all flex items-center justify-between group">
+<div>
+<div class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">Phonk Beat-Drop Cut</div>
+<div class="text-[10px] font-mono text-on-surface-variant">Audio transient marker cuts + flash effect</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary">play_circle</span>
+</button>
+</div>
+</div>
+<!-- LOCAL SYSTEM HEALTH & TOOLCHAIN INDICATOR -->
+<div class="bg-surface-container-low rounded-xl border border-outline-dim p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface text-[18px]">terminal</span>
+<h3 class="font-heading text-sm font-bold text-on-surface">Local Toolchain &amp; Stack</h3>
+</div>
+<span class="text-[10px] font-mono text-tertiary font-bold">ALL GREEN</span>
+</div>
+<div class="space-y-2.5 text-xs font-mono">
+<!-- Service 1: FFmpeg -->
+<div class="flex items-center justify-between p-2 rounded bg-surface border border-outline-dim">
+<div class="flex items-center gap-2 truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary flex-shrink-0"></span>
+<span class="text-on-surface truncate">FFmpeg Engine</span>
+</div>
+<span class="text-[10px] text-tertiary flex-shrink-0">v6.1 GPU NVENC</span>
+</div>
+<!-- Service 2: Whisper AI -->
+<div class="flex items-center justify-between p-2 rounded bg-surface border border-outline-dim">
+<div class="flex items-center gap-2 truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary flex-shrink-0"></span>
+<span class="text-on-surface truncate">Whisper AI</span>
+</div>
+<span class="text-[10px] text-tertiary flex-shrink-0">Whisper-large-v3</span>
+</div>
+<!-- Service 3: Storage -->
+<div class="flex items-center justify-between p-2 rounded bg-surface border border-outline-dim">
+<div class="flex items-center gap-2 truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary flex-shrink-0"></span>
+<span class="text-on-surface truncate">S3 + MongoDB</span>
+</div>
+<span class="text-[10px] text-on-surface-variant tabular-nums flex-shrink-0">18.4 / 100 GB</span>
+</div>
+<!-- Service 4: Active Threads -->
+<div class="flex items-center justify-between p-2 rounded bg-surface border border-outline-dim">
+<div class="flex items-center gap-2 truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary flex-shrink-0"></span>
+<span class="text-on-surface truncate">Render Workers</span>
+</div>
+<span class="text-[10px] text-primary flex-shrink-0">4 Active</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

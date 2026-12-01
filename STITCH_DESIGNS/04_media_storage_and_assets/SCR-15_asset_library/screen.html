@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clipflow Studio — Asset Library</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface": "#e2e2e9",
+            "tertiary-fixed-dim": "#4edea3",
+            "inverse-on-surface": "#2e3036",
+            "primary-fixed-dim": "#d0bcff",
+            "surface-container-lowest": "#0c0e13",
+            "secondary-fixed": "#e8ddff",
+            "on-secondary": "#381385",
+            "on-background": "#e2e2e9",
+            "outline-variant": "#494454",
+            "on-tertiary-container": "#00311f",
+            "surface-dim": "#111318",
+            "outline": "#958ea0",
+            "on-tertiary-fixed": "#002113",
+            "on-primary-container": "#340080",
+            "surface-tint": "#d0bcff",
+            "inverse-surface": "#e2e2e9",
+            "on-surface-variant": "#cbc3d7",
+            "tertiary": "#4edea3",
+            "on-error": "#690005",
+            "on-primary": "#3c0091",
+            "surface-container": "#1e1f25",
+            "secondary-container": "#4f319c",
+            "error": "#ffb4ab",
+            "on-secondary-container": "#bea8ff",
+            "on-secondary-fixed-variant": "#4f319c",
+            "inverse-primary": "#6d3bd7",
+            "surface-container-low": "#1a1b21",
+            "tertiary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#005236",
+            "primary": "#d0bcff",
+            "primary-fixed": "#e9ddff",
+            "surface-bright": "#37393f",
+            "error-container": "#93000a",
+            "background": "#111318",
+            "on-primary-fixed": "#23005c",
+            "on-secondary-fixed": "#21005e",
+            "surface-container-highest": "#33353a",
+            "surface-variant": "#33353a",
+            "on-tertiary": "#003824",
+            "secondary-fixed-dim": "#cebdff",
+            "surface-container-high": "#282a2f",
+            "primary-container": "#a078ff",
+            "secondary": "#cebdff",
+            "on-primary-fixed-variant": "#5516be",
+            "on-error-container": "#ffdad6",
+            "surface": "#111318",
+            "tertiary-container": "#00a572"
+          },
+          fontFamily: {
+            sans: ["'Inter'", "sans-serif"],
+            display: ["'Plus Jakarta Sans'", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      background-color: #0c0e13;
+      color: #e2e2e9;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0c0e13; }
+    ::-webkit-scrollbar-thumb { background: #282a2f; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #494454; }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-sans antialiased min-h-screen">
+<!-- ==================== PERSISTENT LEFT SIDEBAR (240px) ==================== -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-surface border-r border-outline-variant/40 z-50 flex flex-col justify-between">
+<!-- App Brand -->
+<div class="h-16 px-5 flex items-center gap-3 border-b border-outline-variant/40 shrink-0">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#8b5cf6] to-primary flex items-center justify-center text-on-primary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display font-bold text-sm tracking-tight text-on-surface leading-none">Clipflow</span>
+<span class="text-[10px] tracking-widest text-primary uppercase mt-1 font-semibold">Studio Obsidian</span>
+</div>
+</div>
+<!-- 18-Module Navigation in 5 Sections -->
+<div class="flex-1 overflow-y-auto py-3 px-3 space-y-4">
+<!-- Section 1: Core -->
+<div>
+<div class="px-2.5 pb-1.5">
+<span class="text-[10px] uppercase tracking-wider text-outline font-semibold">Core</span>
+</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">folder_copy</span>
+<span>All Projects</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-primary/15 text-primary border border-primary/30 font-semibold transition-colors text-xs" href="#">
+<span class="material-symbols-outlined text-[18px]">video_library</span>
+<span>Asset Library</span>
+</a>
+</nav>
+</div>
+<!-- Section 2: Production & Studios -->
+<div>
+<div class="px-2.5 pb-1.5">
+<span class="text-[10px] uppercase tracking-wider text-outline font-semibold">Production &amp; Studios</span>
+</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">movie_edit</span>
+<span>Native Video Editor</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">layers</span>
+<span>Drafts &amp; Revisions</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span>
+<span>Reference Library</span>
+</a>
+</nav>
+</div>
+<!-- Section 3: AI & Growth -->
+<div>
+<div class="px-2.5 pb-1.5">
+<span class="text-[10px] uppercase tracking-wider text-outline font-semibold">AI &amp; Growth</span>
+</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+<span>AI Production Assistant</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span>Trend Discovery</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+<span>Hook &amp; Caption Gen</span>
+</a>
+</nav>
+</div>
+<!-- Section 4: Distribution & Business -->
+<div>
+<div class="px-2.5 pb-1.5">
+<span class="text-[10px] uppercase tracking-wider text-outline font-semibold">Distribution &amp; Business</span>
+</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">explore</span>
+<span>Campaign Explorer</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Saved Campaigns</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Submissions Tracker</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Earnings &amp; Invoices</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Calendar &amp; Schedule</span>
+</a>
+</nav>
+</div>
+<!-- Section 5: System & Learning -->
+<div>
+<div class="px-2.5 pb-1.5">
+<span class="text-[10px] uppercase tracking-wider text-outline font-semibold">System &amp; Learning</span>
+</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">school</span>
+<span>Learning Hub</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">build</span>
+<span>Editing Toolkit</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span>Notifications</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span>Account Settings</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Sidebar Footer -->
+<div class="p-3 border-t border-outline-variant/40 bg-surface shrink-0">
+<div class="bg-surface-container-low border border-outline-variant/40 rounded-lg p-2.5 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#8b5cf6] to-primary flex items-center justify-center font-bold text-on-primary-fixed text-xs shrink-0">
+          MV
+        </div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-xs font-semibold text-on-surface truncate">Marcus Vance</span>
+<span class="text-[11px] text-outline truncate">@marcus.ugc</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- ==================== MAIN CONTENT AREA ==================== -->
+<div class="pl-60">
+<!-- Sticky Glass Top Header (64px) -->
+<header class="fixed top-0 left-60 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 px-8 flex items-center justify-between border-b border-outline-variant/40">
+<!-- Breadcrumb & Workspace Switcher -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-xs">
+<span class="text-on-surface-variant hover:text-on-surface transition-colors font-medium cursor-pointer">Dashboard</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-semibold">Asset Library</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/40"></div>
+<!-- Workspace Switcher Pill -->
+<button class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant/40 hover:border-outline transition-colors text-xs font-medium text-on-surface">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Creator Studio</span>
+<span class="material-symbols-outlined text-[15px] text-outline">unfold_more</span>
+</button>
+</div>
+<!-- Right Controls: Cmd+K Search, Active Jobs, Notifications -->
+<div class="flex items-center gap-3">
+<!-- Global Search -->
+<div class="flex items-center gap-2 bg-surface-container border border-outline-variant/40 px-3 py-1.5 rounded-lg text-on-surface-variant w-64 focus-within:border-primary/60 transition-colors">
+<span class="material-symbols-outlined text-[17px] text-outline">search</span>
+<input class="bg-transparent border-0 outline-none text-xs text-on-surface placeholder:text-outline w-full focus:ring-0 p-0" placeholder="Search assets, tags..." type="text"/>
+<kbd class="text-[10px] font-medium text-outline bg-surface-container-high px-1.5 py-0.5 rounded border border-outline-variant/40 tabular-nums">⌘K</kbd>
+</div>
+<!-- Active Jobs Indicator -->
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/40 hover:border-outline text-xs font-medium text-on-surface-variant transition-colors">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="tabular-nums">2 Active Jobs</span>
+</button>
+<!-- Notifications Bell -->
+<button class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant/40 hover:border-outline text-on-surface-variant hover:text-on-surface flex items-center justify-center relative transition-colors">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+</button>
+</div>
+</header>
+<!-- Page Body (pt-16 for 64px header, max-w-[1600px]) -->
+<main class="pt-16 px-8 pb-16 min-h-screen max-w-[1600px] mx-auto">
+<div class="pt-6 space-y-6">
+<!-- Page Title & Actions -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-display font-semibold text-2xl text-on-surface tracking-tight">Asset Library</h1>
+<p class="text-xs text-on-surface-variant mt-1">
+              Centralized media repository for raw footage, proxies, audio stems, and campaign briefs.
+            </p>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<a class="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px]">cleaning_services</span>
+<span>Storage &amp; Cleanup</span>
+</a>
+<button class="h-10 px-4 rounded-lg bg-[#8b5cf6] hover:bg-primary-container text-white transition-colors text-xs font-semibold flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+<span>Upload Media</span>
+</button>
+</div>
+</section>
+<!-- Local Disk Space Summary Bar -->
+<section class="bg-surface-container-low border border-outline-variant/40 rounded-xl p-4 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">hard_drive</span>
+<span class="text-xs font-semibold text-on-surface">Local Disk Space</span>
+<span class="text-xs text-outline tabular-nums">24.6 GB used of 100.0 GB</span>
+</div>
+<div class="flex flex-wrap items-center gap-4 text-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-[#8b5cf6]"></span>
+<span class="text-on-surface-variant">Raw Sources</span>
+<span class="font-semibold text-on-surface tabular-nums">14.2 GB</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>
+<span class="text-on-surface-variant">Proxies</span>
+<span class="font-semibold text-on-surface tabular-nums">5.8 GB</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>
+<span class="text-on-surface-variant">Exports</span>
+<span class="font-semibold text-on-surface tabular-nums">3.4 GB</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-outline"></span>
+<span class="text-on-surface-variant">Temp</span>
+<span class="font-semibold text-on-surface tabular-nums">1.2 GB</span>
+</div>
+</div>
+</div>
+<!-- Clean Segmented Progress Bar -->
+<div class="w-full h-2 bg-surface-container-lowest rounded-full overflow-hidden flex gap-0.5">
+<div class="h-full bg-[#8b5cf6]" style="width: 14.2%;" title="Raw Sources: 14.2 GB"></div>
+<div class="h-full bg-primary" style="width: 5.8%;" title="Proxies: 5.8 GB"></div>
+<div class="h-full bg-tertiary" style="width: 3.4%;" title="Exports: 3.4 GB"></div>
+<div class="h-full bg-outline" style="width: 1.2%;" title="Temp: 1.2 GB"></div>
+</div>
+</section>
+<!-- Filter Bar: Media Type, Workspace, Project, Grid/List Toggle -->
+<section class="bg-surface-container-low border border-outline-variant/40 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+<!-- Media Type Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto">
+<button class="px-3 py-1.5 rounded-lg bg-primary/15 text-primary border border-primary/30 text-xs font-semibold tabular-nums">
+              All (48)
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-colors tabular-nums">
+              Video (22)
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-colors tabular-nums">
+              Image (8)
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-colors tabular-nums">
+              Audio (11)
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-colors tabular-nums">
+              Transcript (7)
+            </button>
+</div>
+<!-- Dropdowns & View Toggle -->
+<div class="flex flex-wrap items-center gap-2">
+<select class="bg-surface-container border border-outline-variant/40 text-on-surface py-1.5 px-3 rounded-lg text-xs outline-none focus:border-primary">
+<option>Workspace: Creator Studio</option>
+<option>Workspace: Client Agency</option>
+<option>Workspace: Personal</option>
+</select>
+<select class="bg-surface-container border border-outline-variant/40 text-on-surface py-1.5 px-3 rounded-lg text-xs outline-none focus:border-primary">
+<option>All Projects</option>
+<option>GTA Funny Moments — Ep 01</option>
+<option>Podcast Highlights — Ep 12</option>
+<option>Gaming Shorts Collection</option>
+</select>
+<div class="h-5 w-px bg-outline-variant/40 mx-1"></div>
+<!-- Grid / List View Toggle -->
+<div class="flex items-center bg-surface-container p-0.5 rounded-lg border border-outline-variant/40">
+<button class="p-1.5 rounded-md bg-surface-container-high text-primary" title="Grid View">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:text-on-surface" title="List View">
+<span class="material-symbols-outlined text-[16px]">view_list</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Asset Grid (Retaining natural 16:9 / 9:16 aspect ratio thumbnails) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-start">
+<!-- CARD 1: 16:9 Video (In-Use Protected) -->
+<article class="bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 rounded-xl overflow-hidden flex flex-col group transition-colors">
+<div class="relative aspect-video bg-surface-container-lowest overflow-hidden">
+<img alt="GTA car drift" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZjUqBrnxOoR-dUZFevygO51e8h2HembjnQp54Q2SAp_Gxsd5C21U7ZLBFaBCn6BhhQPWolOM7YBqGHgHpY_vTUwMlfa05fqfpSk44JiAHAvtOTxB2W5iaAcP_w2XUj9wgaLz_anCttQQ8C81O7pN4OhGAS-MbWIwXD2pPc5DBKQbChZ0RFOGhoymTgVL0kkx3frMV8-LLYbS0o9igJA8yMPXoIHTQuws8yGrHwbM"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-primary text-[10px] font-semibold tabular-nums">1080p60</span>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-on-surface text-[11px] font-medium tabular-nums">02:45</span>
+</div>
+<div class="p-3.5 space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-semibold text-xs text-on-surface truncate" title="gta_raw_footage_01.mp4">gta_raw_footage_01.mp4</h4>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-tertiary/15 text-tertiary text-[10px] font-semibold shrink-0" title="Used in active timeline">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                    In Use
+                  </span>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 tabular-nums">842 MB • MP4 Video • Oct 22, 2024</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<button class="text-xs font-medium hover:text-primary flex items-center gap-1 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Preview</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-error/15 text-on-surface-variant hover:text-error transition-colors" title="In-use: Removing will unlink from GTA Funny Moments — Ep 01">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CARD 2: 16:9 Video (In-Use Protected) -->
+<article class="bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 rounded-xl overflow-hidden flex flex-col group transition-colors">
+<div class="relative aspect-video bg-surface-container-lowest overflow-hidden">
+<img alt="Podcast interview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzmxC0FC6KiNn57-OSgvOFvleb0_5c6UAYsdWvTHp0w0857KfS6GCPoldIDVMKDfqnvuxzizWm0DLJqDMq9hZn44mjjprLxFKLWNgi3XX7fn49gBu-r6HJlpnt2hOACp7AnXTBFJbmkBCAc18205gwix3uSJMbTv9vfDbIQB4YeGC9pJ6JJux3bTHBs_GpD5SasCBpnVVjB0RhVGfdD0uhCPdp1LlmNKu_eoutpOo"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-primary text-[10px] font-semibold tabular-nums">4K ProRes</span>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-on-surface text-[11px] font-medium tabular-nums">00:58</span>
+</div>
+<div class="p-3.5 space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-semibold text-xs text-on-surface truncate" title="podcast_episode_12_camA.mp4">podcast_episode_12_camA.mp4</h4>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-tertiary/15 text-tertiary text-[10px] font-semibold shrink-0" title="Used in active timeline">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                    In Use
+                  </span>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 tabular-nums">1.10 GB • ProRes • Oct 21, 2024</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<button class="text-xs font-medium hover:text-primary flex items-center gap-1 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Preview</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-error/15 text-on-surface-variant hover:text-error transition-colors" title="In-use: Removing will unlink from Podcast Highlights — Ep 12">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CARD 3: 16:9 Audio SFX -->
+<article class="bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 rounded-xl overflow-hidden flex flex-col group transition-colors">
+<div class="relative aspect-video bg-surface-container-lowest flex items-center justify-center p-4">
+<svg class="w-full h-12 text-primary" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,15 Q5,2 10,15 T20,15 T30,4 T40,26 T50,8 T60,24 T70,11 T80,19 T90,6 T100,15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container/90 text-tertiary text-[10px] font-semibold tabular-nums">24-bit WAV</span>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container/90 text-on-surface text-[11px] font-medium tabular-nums">00:04</span>
+</div>
+<div class="p-3.5 space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-semibold text-xs text-on-surface truncate" title="punchy_impact_riser_v2.wav">punchy_impact_riser_v2.wav</h4>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 tabular-nums">34.0 MB • WAV Audio • Oct 22, 2024</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<button class="text-xs font-medium hover:text-primary flex items-center gap-1 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Preview</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-error/15 text-on-surface-variant hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CARD 4: 16:9 Image -->
+<article class="bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 rounded-xl overflow-hidden flex flex-col group transition-colors">
+<div class="relative aspect-video bg-surface-container-lowest overflow-hidden">
+<img alt="Neon gaming thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR6Cau4xw2XHZAf8kWW6z2CmuPhyMFzX_m3rNhVgWIOZVxsmArVmX_ZWhxYBOBdzkEr0Ekvg_NH1URS2-as90RQb4Y5v76F7Cyy0ybVHm_8O0UYFHMaiRnPU7irWn50IL0OPtVUPhFuwcCOSWO7s4vkDmKNE14NTKXCyU6-GYbFpzMcGrav3qt8uD9DcH_CRaHGat5PNbdsbNBIl79MXR8etnJUpU3Q4pyz1kukUY"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-on-surface text-[10px] font-semibold">PNG Image</span>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-on-surface text-[11px] font-medium tabular-nums">1920×1080</span>
+</div>
+<div class="p-3.5 space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-semibold text-xs text-on-surface truncate" title="gaming_thumbnail_draft_v1.png">gaming_thumbnail_draft_v1.png</h4>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 tabular-nums">4.8 MB • PNG Graphic • Oct 23, 2024</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<button class="text-xs font-medium hover:text-primary flex items-center gap-1 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Preview</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-error/15 text-on-surface-variant hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CARD 5: 9:16 Vertical Short (In-Use Protected) -->
+<article class="bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 rounded-xl overflow-hidden flex flex-col group transition-colors">
+<div class="relative aspect-[9/16] max-h-64 w-full bg-surface-container-lowest overflow-hidden">
+<img alt="Vertical TikTok ref" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0Twyw-dTXhghPJjr_PQm1fdEIc8mhvCl5eCcQZnVCrbSfyfWNW69vDC9EDBRaqTy4ly0zRaTi8PS7it11PwDOSBTsb8EewNN0A0iiJ2vzv-uYmCkq8gwZh3SCJBRy6v1KRUehCFDUv0h8yMzKSEi6ckTJQL48lk64NlTCK77Li7XGBYsbkfLHKu6K2wiWyUTAFbaYTK2k_2GTBUIVxfmv2r3xdKLGoP9iR3rRnug"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-primary text-[10px] font-semibold tabular-nums">9:16 Vertical</span>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-on-surface text-[11px] font-medium tabular-nums">00:34</span>
+</div>
+<div class="p-3.5 space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-semibold text-xs text-on-surface truncate" title="tiktok_viral_pacing_ref.mp4">tiktok_viral_pacing_ref.mp4</h4>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-tertiary/15 text-tertiary text-[10px] font-semibold shrink-0" title="Used in active timeline">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                    In Use
+                  </span>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 tabular-nums">128 MB • MP4 Video • Oct 20, 2024</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<button class="text-xs font-medium hover:text-primary flex items-center gap-1 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Preview</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-error/15 text-on-surface-variant hover:text-error transition-colors" title="In-use: Removing will unlink from GTA Funny Moments — Ep 01">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CARD 6: 16:9 Transcript / Document -->
+<article class="bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 rounded-xl overflow-hidden flex flex-col group transition-colors">
+<div class="relative aspect-video bg-surface-container-lowest flex flex-col items-center justify-center p-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[36px] text-primary">description</span>
+<span class="text-[11px] font-medium text-on-surface mt-1.5">Whop Campaign Spec</span>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container/90 text-on-surface text-[10px] font-semibold">PDF Doc</span>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container/90 text-on-surface text-[11px] font-medium tabular-nums">4 Pages</span>
+</div>
+<div class="p-3.5 space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-semibold text-xs text-on-surface truncate" title="campaign_brief_whop_patch32.pdf">campaign_brief_whop_patch32.pdf</h4>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 tabular-nums">1.2 MB • PDF Document • Oct 19, 2024</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<button class="text-xs font-medium hover:text-primary flex items-center gap-1 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Preview</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-error/15 text-on-surface-variant hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CARD 7: 16:9 Audio Voiceover -->
+<article class="bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 rounded-xl overflow-hidden flex flex-col group transition-colors">
+<div class="relative aspect-video bg-surface-container-lowest flex items-center justify-center p-4">
+<div class="flex items-end gap-1.5 h-10">
+<div class="w-1.5 h-3 bg-tertiary rounded-full"></div>
+<div class="w-1.5 h-6 bg-tertiary rounded-full"></div>
+<div class="w-1.5 h-9 bg-tertiary rounded-full"></div>
+<div class="w-1.5 h-5 bg-tertiary rounded-full"></div>
+<div class="w-1.5 h-8 bg-tertiary rounded-full"></div>
+<div class="w-1.5 h-4 bg-tertiary rounded-full"></div>
+</div>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container/90 text-tertiary text-[10px] font-semibold">Voiceover</span>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container/90 text-on-surface text-[11px] font-medium tabular-nums">00:28</span>
+</div>
+<div class="p-3.5 space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-semibold text-xs text-on-surface truncate" title="gym_water_bottle_vo_take03.wav">gym_water_bottle_vo_take03.wav</h4>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 tabular-nums">18.0 MB • 24-bit WAV • Oct 23, 2024</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<button class="text-xs font-medium hover:text-primary flex items-center gap-1 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Preview</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-error/15 text-on-surface-variant hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CARD 8: 16:9 Video B-Roll -->
+<article class="bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 rounded-xl overflow-hidden flex flex-col group transition-colors">
+<div class="relative aspect-video bg-surface-container-lowest overflow-hidden">
+<img alt="Fitness b-roll" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ4r0LvHpmelpqXuOi5sTVPnKsGMgxzWSgKxoZgh8ZT7Q0Kny__WOM2vDxEpfNW6Kodfx6chBaPNVeZJnATMjdBTEEhJMtA-pcRD6Qbp4_1uhIxU92ByUEhViDzarIuaf-CKi98cwDGsn0yf3NsA0PrRBdT3zY1mdmSi5pKFxNBkLIOY0IflZYEM1uYSOqqfsv5MAYPrF-cN7lAxvgHAPiqd7OyJV5umQ_AWNiWQ0"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-primary text-[10px] font-semibold tabular-nums">1080p60</span>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/85 text-on-surface text-[11px] font-medium tabular-nums">00:30</span>
+</div>
+<div class="p-3.5 space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-semibold text-xs text-on-surface truncate" title="novaenergy_broll_overhead.mp4">novaenergy_broll_overhead.mp4</h4>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 tabular-nums">420 MB • MP4 Video • Oct 23, 2024</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<button class="text-xs font-medium hover:text-primary flex items-center gap-1 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Preview</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-error/15 text-on-surface-variant hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</section>
+</div>
+</main>
+</div>
+</body></html>

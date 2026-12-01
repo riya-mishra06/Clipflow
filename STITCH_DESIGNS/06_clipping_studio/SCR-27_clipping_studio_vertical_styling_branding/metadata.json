@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-27",
+  "stitchScreenId": "a6a6baf62a3447b8af0380544f023651",
+  "module": "06_clipping_studio",
+  "title": "Clipflow - Creator Studio Clipping Studio: Style & Branding (Studio Obsidian)",
+  "specTitle": "Clipping Studio \u2014 Vertical Framing, Captions & Branding",
+  "route": "/studio/clipping/[projectId]/style",
+  "parentScreen": "SCR-24 (`/studio/clipping/[projectId]`)",
+  "width": "2560",
+  "height": "2156",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/c5915bf910c84d68b841ed8b32d2f801",
+  "screenshotResource": "projects/7193177268084455593/files/c9d7726dd16049599c38641f14693628",
+  "localDir": "06_clipping_studio/SCR-27_clipping_studio_vertical_styling_branding"
+}

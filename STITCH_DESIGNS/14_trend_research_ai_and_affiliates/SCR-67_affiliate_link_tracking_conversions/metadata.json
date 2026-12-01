@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-67",
+  "stitchScreenId": "91aa3dae6e07423fbad2adb1351ad86d",
+  "module": "14_trend_research_ai_and_affiliates",
+  "title": "Clipflow - Creator Studio Affiliate Link Tracking & Conversions (Studio Obsidian)",
+  "specTitle": "Affiliate Link Tracking & Conversions",
+  "route": "/affiliates/tracking",
+  "parentScreen": "SCR-66 (`/affiliates`)",
+  "width": "2560",
+  "height": "2460",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/94a0fb494ba346728e8f495e31b539f0",
+  "screenshotResource": "projects/7193177268084455593/files/feb6eed6ea6e492f9035927157204c59",
+  "localDir": "14_trend_research_ai_and_affiliates/SCR-67_affiliate_link_tracking_conversions"
+}

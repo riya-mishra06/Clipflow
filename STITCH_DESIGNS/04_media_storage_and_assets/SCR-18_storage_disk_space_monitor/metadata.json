@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-18",
+  "stitchScreenId": "ad193c95e04940249348508134a42250",
+  "module": "04_media_storage_and_assets",
+  "title": "Clipflow - Creator Studio Storage & Disk Space Monitor (Studio Obsidian)",
+  "specTitle": "Storage & Disk Space Monitor",
+  "route": "/assets/storage",
+  "parentScreen": "SCR-15 (`/assets`)",
+  "width": "2560",
+  "height": "3586",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/6730423283384077b127682d57e36d82",
+  "screenshotResource": "projects/7193177268084455593/files/73b8eba89231468c908cca5c0c12f4d5",
+  "localDir": "04_media_storage_and_assets/SCR-18_storage_disk_space_monitor"
+}

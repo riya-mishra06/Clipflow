@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-38",
+  "stitchScreenId": "318a1651e8344c36a429e022c7a62d7b",
+  "module": "09_ai_video_studio",
+  "title": "Clipflow - Creator Studio AI Video Studio: Mode & Style Setup (Studio Obsidian)",
+  "specTitle": "AI Video Studio \u2014 Mode & Style Setup",
+  "route": "/studio/ai-video/[projectId]",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "2560",
+  "height": "3224",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/0984fa8dfda74be6bdb4242d8ab02f9c",
+  "screenshotResource": "projects/7193177268084455593/files/ddd034cc8ceb4ad8a2d3deab44c61472",
+  "localDir": "09_ai_video_studio/SCR-38_ai_video_studio_mode_style_setup"
+}

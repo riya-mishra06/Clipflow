@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-03",
+  "stitchScreenId": "988b733da9314e16ae71934b89fd677a",
+  "module": "01_auth_and_account",
+  "title": "Clipflow - Creator Studio Forgot & Reset Password",
+  "specTitle": "Clipflow - Creator Studio Forgot & Reset Password",
+  "route": "/forgot-password",
+  "parentScreen": "SCR-01 (`/login`)",
+  "width": "2560",
+  "height": "2048",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/988b733da9314e16ae71934b89fd677a/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/988b733da9314e16ae71934b89fd677a/fileEntries/screenshot",
+  "localDir": "01_auth_and_account/SCR-03_forgot_reset_password"
+}

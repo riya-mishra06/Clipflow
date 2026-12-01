@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-17",
+  "stitchScreenId": "d1e1082c5978427da6150e73ef51c034",
+  "module": "04_media_storage_and_assets",
+  "title": "Clipflow - Creator Studio Upload & Add Assets",
+  "specTitle": "Clipflow - Creator Studio Upload & Add Assets",
+  "route": "/assets/upload",
+  "parentScreen": "SCR-15 (`/assets`)",
+  "width": "2560",
+  "height": "3384",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/d1e1082c5978427da6150e73ef51c034/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/d1e1082c5978427da6150e73ef51c034/fileEntries/screenshot",
+  "localDir": "04_media_storage_and_assets/SCR-17_upload_add_assets"
+}

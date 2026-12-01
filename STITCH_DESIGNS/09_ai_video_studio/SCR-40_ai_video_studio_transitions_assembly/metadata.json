@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-40",
+  "stitchScreenId": "3fa05f9fc1be4396a76f0bd6659859a0",
+  "module": "09_ai_video_studio",
+  "title": "Clipflow - Creator Studio AI Video Studio: Transitions & Assembly (Studio Obsidian)",
+  "specTitle": "AI Video Studio \u2014 Transitions & Assembly",
+  "route": "/studio/ai-video/[projectId]/assemble",
+  "parentScreen": "SCR-38 (`/studio/ai-video/[projectId]`)",
+  "width": "2560",
+  "height": "2936",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/443d1d225a344444a8b6e2b624d0b617",
+  "screenshotResource": "projects/7193177268084455593/files/a9aae63c3a3a400ca104ae8aa2f6dd43",
+  "localDir": "09_ai_video_studio/SCR-40_ai_video_studio_transitions_assembly"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-31",
+  "stitchScreenId": "1e10aae500d549c6a5b4e6f83a45ecc7",
+  "module": "07_storyboard_engine",
+  "title": "Clipflow - Creator Studio Storyboard Consistency Profiles (Studio Obsidian)",
+  "specTitle": "Character & Product Consistency Profiles",
+  "route": "/projects/[id]/storyboard/profiles",
+  "parentScreen": "SCR-29 (`/projects/[id]/storyboard`)",
+  "width": "2560",
+  "height": "3862",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/c856e4963e1b44c58472d56fea2cfc1b",
+  "screenshotResource": "projects/7193177268084455593/files/272b0f106a5348b79b6c3beb470335aa",
+  "localDir": "07_storyboard_engine/SCR-31_character_product_consistency_profiles"
+}

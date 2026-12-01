@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-54",
+  "stitchScreenId": "a0122542bd1747d59bb170d82c213ea4",
+  "module": "12_templates_and_exports",
+  "title": "Clipflow - Creator Studio Export Package Review & Download (Studio Obsidian)",
+  "specTitle": "Export Package Review & Download",
+  "route": "/exports/[exportId]",
+  "parentScreen": "SCR-53 (`/exports`)",
+  "width": "2560",
+  "height": "4062",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/ed7bf870b4eb42ebb4baddc2a2b2a167",
+  "screenshotResource": "projects/7193177268084455593/files/3d4f04bd3fc042529c01acb415ff757b",
+  "localDir": "12_templates_and_exports/SCR-54_export_package_review_download"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-25",
+  "stitchScreenId": "27017c369a8d4d3da373d528e5404ad3",
+  "module": "06_clipping_studio",
+  "title": "Clipflow - Creator Studio Clipping Studio: Transcription & Transcript (Studio Obsidian)",
+  "specTitle": "Clipping Studio \u2014 Transcription & Transcript",
+  "route": "/studio/clipping/[projectId]/transcript",
+  "parentScreen": "SCR-24 (`/studio/clipping/[projectId]`)",
+  "width": "2560",
+  "height": "2160",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/c7f70f5d6f4c478ab8bd726b61c2cca5",
+  "screenshotResource": "projects/7193177268084455593/files/7ab559ae552e4e40bd9fb7e75c4c2320",
+  "localDir": "06_clipping_studio/SCR-25_clipping_studio_transcription_transcript"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-19",
+  "stitchScreenId": "2a20ac4cfb38493c8ffac1b278117038",
+  "module": "04_media_storage_and_assets",
+  "title": "Clipflow - Creator Studio Media Backup & Restoration (Studio Obsidian)",
+  "specTitle": "Media Backup & Restoration",
+  "route": "/assets/backups",
+  "parentScreen": "SCR-18 (`/assets/storage`)",
+  "width": "2560",
+  "height": "2956",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/46339038579b472fb33221b36d4b9c7f",
+  "screenshotResource": "projects/7193177268084455593/files/e3de6c5c6bb6409bbde5fa10a230cb80",
+  "localDir": "04_media_storage_and_assets/SCR-19_media_backup_restoration"
+}

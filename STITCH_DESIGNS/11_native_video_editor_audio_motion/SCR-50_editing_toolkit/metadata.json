@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-50",
+  "stitchScreenId": "9e3406f549e242c2af3050edde7e7239",
+  "module": "11_native_video_editor_audio_motion",
+  "title": "Clipflow - Creator Studio Editing Toolkit",
+  "specTitle": "Clipflow - Creator Studio Editing Toolkit",
+  "route": "/toolkit",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "5788",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/9e3406f549e242c2af3050edde7e7239/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/9e3406f549e242c2af3050edde7e7239/fileEntries/screenshot",
+  "localDir": "11_native_video_editor_audio_motion/SCR-50_editing_toolkit"
+}

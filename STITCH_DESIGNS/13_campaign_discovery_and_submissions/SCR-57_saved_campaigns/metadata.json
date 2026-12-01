@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-57",
+  "stitchScreenId": "d26729394c15427294c0bb46c1aef6f0",
+  "module": "13_campaign_discovery_and_submissions",
+  "title": "Clipflow - Creator Studio Saved Campaigns",
+  "specTitle": "Clipflow - Creator Studio Saved Campaigns",
+  "route": "/campaigns/saved",
+  "parentScreen": "SCR-55 (`/campaigns`)",
+  "width": "2560",
+  "height": "3310",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/d26729394c15427294c0bb46c1aef6f0/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/d26729394c15427294c0bb46c1aef6f0/fileEntries/screenshot",
+  "localDir": "13_campaign_discovery_and_submissions/SCR-57_saved_campaigns"
+}

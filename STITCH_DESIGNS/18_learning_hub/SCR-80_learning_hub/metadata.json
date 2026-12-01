@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-80",
+  "stitchScreenId": "f897e533cbbe4e889ed892cfdb677d24",
+  "module": "18_learning_hub",
+  "title": "Clipflow - Creator Studio Learning Hub",
+  "specTitle": "Clipflow - Creator Studio Learning Hub",
+  "route": "/learning",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "3520",
+  "height": "5986",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/f897e533cbbe4e889ed892cfdb677d24/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/f897e533cbbe4e889ed892cfdb677d24/fileEntries/screenshot",
+  "localDir": "18_learning_hub/SCR-80_learning_hub"
+}

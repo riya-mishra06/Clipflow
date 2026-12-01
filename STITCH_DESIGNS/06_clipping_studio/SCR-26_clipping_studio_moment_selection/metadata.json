@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-26",
+  "stitchScreenId": "6e74bc254f6440bebe35e986b3760a12",
+  "module": "06_clipping_studio",
+  "title": "Clipflow - Creator Studio Clipping Studio: Moment Selection (Studio Obsidian)",
+  "specTitle": "Clipping Studio \u2014 Clip Discovery & Moment Selection",
+  "route": "/studio/clipping/[projectId]/moments",
+  "parentScreen": "SCR-24 (`/studio/clipping/[projectId]`)",
+  "width": "2560",
+  "height": "2342",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/130e291174cc4df590bd1a9d09a60e88",
+  "screenshotResource": "projects/7193177268084455593/files/1ab7af1be1b9492a93609f1f25139897",
+  "localDir": "06_clipping_studio/SCR-26_clipping_studio_moment_selection"
+}

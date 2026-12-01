@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-46",
+  "stitchScreenId": "2e1a7f963883422890b61738c9bc9e57",
+  "module": "11_native_video_editor_audio_motion",
+  "title": "Clipflow - Creator Studio Native Video Editor (Studio Obsidian)",
+  "specTitle": "Native Video Editor",
+  "route": "/editor/[projectId]",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "2560",
+  "height": "2048",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/8192fe0a8d294c788780552cc6839277",
+  "screenshotResource": "projects/7193177268084455593/files/be220a790ca24f47933adabb8cd50c74",
+  "localDir": "11_native_video_editor_audio_motion/SCR-46_native_video_editor"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-64",
+  "stitchScreenId": "2d5a565729af408aa02cc3269a575b34",
+  "module": "14_trend_research_ai_and_affiliates",
+  "title": "Clipflow - Creator Studio AI Production Assistant (Studio Obsidian)",
+  "specTitle": "Clipflow - Creator Studio AI Production Assistant",
+  "route": "/ai-assistant",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "3494",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/e4593c8287f741dfb68de3fbb9c49928",
+  "screenshotResource": "projects/7193177268084455593/files/bbaf6b77a5fe4468b04baa4107bf5ce0",
+  "localDir": "14_trend_research_ai_and_affiliates/SCR-64_ai_production_assistant"
+}

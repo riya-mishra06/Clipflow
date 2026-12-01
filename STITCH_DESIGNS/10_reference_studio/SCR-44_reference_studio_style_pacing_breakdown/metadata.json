@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-44",
+  "stitchScreenId": "da1582c9404f481fb2c8058a04681131",
+  "module": "10_reference_studio",
+  "title": "Clipflow - Creator Studio Reference Studio: Style & Pacing Breakdown (Studio Obsidian)",
+  "specTitle": "Reference Studio \u2014 Style & Pacing Breakdown",
+  "route": "/studio/reference/[projectId]/analysis",
+  "parentScreen": "SCR-43 (`/studio/reference/[projectId]`)",
+  "width": "2560",
+  "height": "3064",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/f8120d76505e457ebf65c1b995e70267",
+  "screenshotResource": "projects/7193177268084455593/files/cec0dc571ae140f09b6f6c56d12cbe96",
+  "localDir": "10_reference_studio/SCR-44_reference_studio_style_pacing_breakdown"
+}

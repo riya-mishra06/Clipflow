@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-66",
+  "stitchScreenId": "5b7a30a427544018bc6647132cfe50f9",
+  "module": "14_trend_research_ai_and_affiliates",
+  "title": "Clipflow - Creator Studio Affiliate Product Discovery (Studio Obsidian)",
+  "specTitle": "Affiliate Product Discovery",
+  "route": "/affiliates",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "2868",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/6cfa0ed2311c4755bedbf96aa66077a3",
+  "screenshotResource": "projects/7193177268084455593/files/0c252a7009464b4889de46dcbda5c934",
+  "localDir": "14_trend_research_ai_and_affiliates/SCR-66_affiliate_product_discovery"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-63",
+  "stitchScreenId": "e576f1206512410583617d675ac26efb",
+  "module": "14_trend_research_ai_and_affiliates",
+  "title": "Clipflow - Creator Studio Trend Details & Studio Launcher (Studio Obsidian)",
+  "specTitle": "Trend Details & Studio Launcher",
+  "route": "/trends/[id]",
+  "parentScreen": "SCR-62 (`/trends`)",
+  "width": "2560",
+  "height": "4654",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/978efef9fb224f0bb770ddaa5d136a72",
+  "screenshotResource": "projects/7193177268084455593/files/a78768795cb444dc997f7b118fd8dd46",
+  "localDir": "14_trend_research_ai_and_affiliates/SCR-63_trend_details_studio_launcher"
+}

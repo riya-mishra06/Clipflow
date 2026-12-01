@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-39",
+  "stitchScreenId": "f674af7c299d4dd7b27cc1d63b9d3ef6",
+  "module": "09_ai_video_studio",
+  "title": "Clipflow - Creator Studio AI Video Studio: Storyboard & Scenes (Studio Obsidian)",
+  "specTitle": "AI Video Studio \u2014 Storyboard & Scene Generation",
+  "route": "/studio/ai-video/[projectId]/scenes",
+  "parentScreen": "SCR-38 (`/studio/ai-video/[projectId]`)",
+  "width": "2560",
+  "height": "2870",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/baf5c0b388bd403ea253236d4b1e9781",
+  "screenshotResource": "projects/7193177268084455593/files/8550280f9b404458ab9754478082f670",
+  "localDir": "09_ai_video_studio/SCR-39_ai_video_studio_storyboard_scene_generation"
+}

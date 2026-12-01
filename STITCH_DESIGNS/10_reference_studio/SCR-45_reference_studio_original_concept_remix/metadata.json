@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-45",
+  "stitchScreenId": "75f6668bf5f349218c2ef188b7d3364a",
+  "module": "10_reference_studio",
+  "title": "Clipflow - Creator Studio Reference Studio: Original Concept & Remix (Studio Obsidian)",
+  "specTitle": "Reference Studio \u2014 Original Concept & Remix",
+  "route": "/studio/reference/[projectId]/remix",
+  "parentScreen": "SCR-43 (`/studio/reference/[projectId]`)",
+  "width": "2560",
+  "height": "6402",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/237ecaac4aa6491bb6065ba1614fb76a",
+  "screenshotResource": "projects/7193177268084455593/files/2c7c0b6c708d413eb172177e1c1c2677",
+  "localDir": "10_reference_studio/SCR-45_reference_studio_original_concept_remix"
+}

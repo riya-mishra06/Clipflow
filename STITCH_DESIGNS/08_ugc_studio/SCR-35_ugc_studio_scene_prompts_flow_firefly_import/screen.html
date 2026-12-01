@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed":"#6ffbbe","secondary-container":"#4f319c","secondary":"#cebdff","on-surface":"#e2e2e9","surface-variant":"#33353a","on-secondary-container":"#bea8ff","surface-tint":"#d0bcff","tertiary-container":"#00a572","on-primary-fixed-variant":"#5516be","outline-variant":"#494454","tertiary-fixed-dim":"#4edea3","on-primary-fixed":"#23005c","outline":"#958ea0","on-primary":"#3c0091","surface-dim":"#111318","on-tertiary":"#003824","secondary-fixed":"#e8ddff","background":"#111318","on-tertiary-fixed-variant":"#005236","surface-container-high":"#282a2f","error":"#ffb4ab","surface":"#111318","surface-bright":"#37393f","on-primary-container":"#340080","primary":"#d0bcff","surface-container-highest":"#33353a","inverse-surface":"#e2e2e9","tertiary":"#4edea3","inverse-on-surface":"#2e3036","primary-fixed-dim":"#d0bcff","surface-container-low":"#1a1b21","on-secondary":"#381385","on-error-container":"#ffdad6","error-container":"#93000a","surface-container-lowest":"#0c0e13","secondary-fixed-dim":"#cebdff","surface-container":"#1e1f25","on-tertiary-fixed":"#002113","on-secondary-fixed-variant":"#4f319c","on-surface-variant":"#cbc3d7","on-tertiary-container":"#00311f","primary-fixed":"#e9ddff","on-secondary-fixed":"#21005e","on-background":"#e2e2e9","on-error":"#690005","primary-container":"#a078ff","inverse-primary":"#6d3bd7"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-2xl":"3rem","space-sm":"0.75rem","gutter":"1.5rem","margin-mobile":"1rem","space-xs":"0.5rem","margin":"2rem","space-xl":"2rem","space-lg":"1.5rem","gutter-mobile":"1rem","space-md":"1rem","space-2xs":"0.25rem"},"fontFamily":{"headline-xl-mobile":["Plus Jakarta Sans"],"title-lg":["Inter"],"headline-xl":["Plus Jakarta Sans"],"body-md":["Inter"],"display-lg":["Plus Jakarta Sans"],"code-timecode":["Inter"],"label-sm":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"title-md":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-md":["Inter"],"body-lg":["Inter"]},"fontSize":{"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"700"}],"code-timecode":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"500"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-dim z-50 flex flex-col justify-between border-r border-outline-variant/30 select-none"><div class="flex flex-col flex-1 overflow-hidden"><div class="h-16 px-space-md flex items-center gap-space-xs border-b border-outline-variant/20 flex-shrink-0"><div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-[20px]">play_shapes</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md leading-none text-on-surface tracking-tight font-bold">Clipflow</span><span class="font-label-sm text-label-sm tracking-wider uppercase text-outline font-semibold mt-space-2xs">CREATOR STUDIO</span></div></div><nav class="flex-1 overflow-y-auto px-space-xs py-space-sm space-y-space-md" data-active-classes="bg-surface-container-high text-primary font-medium border-l-2 border-primary"><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold block mb-space-2xs">Core</span><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="dashboard" href="#">Dashboard</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="workspaces" href="#">Workspaces</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="projects" href="#">Projects</a></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold block mb-space-2xs">Production &amp; Studios</span><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="ugc-studio-scene-prompts-and-media" href="#">UGC Studio</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="clipping-studio" href="#">Clipping Studio</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="native-video-editor" href="#">Native Video Editor</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="asset-library" href="#">Asset Library</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="storage-and-backups" href="#">Storage &amp; Backups</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="audio-and-voiceover" href="#">Audio &amp; Voiceover</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="motion-and-toolkit" href="#">Motion &amp; Toolkit</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="templates-and-exports" href="#">Templates &amp; Exports</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="reference-library" href="#">Reference Library</a></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold block mb-space-2xs">AI &amp; Growth</span><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="ai-assistant" href="#">AI Assistant</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="trend-discovery" href="#">Trend Discovery</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="campaigns" href="#">Campaigns</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="affiliates" href="#">Affiliates</a></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold block mb-space-2xs">Distribution &amp; Business</span><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="calendar-and-publish" href="#">Calendar &amp; Publish</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="social-accounts" href="#">Social Accounts</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="analytics" href="#">Analytics</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="finance-and-budgets" href="#">Finance &amp; Budgets</a></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold block mb-space-2xs">System &amp; Learning</span><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="background-jobs" href="#">Background Jobs</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="learning-hub" href="#">Learning Hub</a><a class="flex items-center px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="settings" href="#">Settings</a></div></nav></div><div class="p-space-xs border-t border-outline-variant/30 flex-shrink-0 bg-surface-container-lowest/60"><div class="flex items-center gap-space-xs p-space-2xs rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md font-semibold text-on-surface truncate">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline truncate font-code-timecode">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline-variant text-[16px]">more_vert</span></div></div></aside><div class="pl-60 min-h-screen bg-surface flex flex-col"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 z-40 flex items-center justify-between px-space-md gap-space-md"><div class="flex items-center gap-space-sm min-w-0"><button class="flex items-center gap-space-2xs px-space-xs py-space-2xs rounded-lg bg-surface-container-low border border-outline-variant/40 hover:bg-surface-container-high transition-colors font-label-md text-label-md font-semibold text-on-surface"><span class="material-symbols-outlined text-primary text-[16px]">auto_awesome_motion</span><span>Creator Studio</span><span class="material-symbols-outlined text-outline text-[14px]">unfold_more</span></button><div class="h-4 w-px bg-outline-variant/40 hidden sm:block"></div><nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-space-2xs font-label-md text-label-md text-outline truncate"><a class="hover:text-on-surface transition-colors" data-path="dashboard" href="#">Dashboard</a><span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span><a class="hover:text-on-surface transition-colors" data-path="projects" href="#">Projects</a><span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span><a class="hover:text-on-surface transition-colors" data-path="ugc-studio-scene-prompts-and-media" href="#">UGC Studio</a><span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span><span class="text-on-surface font-semibold">Scene Media</span></nav></div><div class="flex items-center gap-space-sm flex-shrink-0"><div class="relative hidden md:flex items-center"><span class="material-symbols-outlined absolute left-space-xs text-outline text-[16px]">search</span><input class="w-64 pl-8 pr-12 py-space-2xs rounded-lg bg-surface-container-low border border-outline-variant/40 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" placeholder="Search clips, assets, tools..." type="text"/><div class="absolute right-space-xs flex items-center gap-space-2xs pointer-events-none"><kbd class="font-label-sm text-label-sm px-1 rounded bg-surface-container-high border border-outline-variant/60 text-outline font-code-timecode">⌘K</kbd></div></div><a class="flex items-center gap-space-2xs px-space-xs py-space-2xs rounded-full bg-surface-container-low border border-outline-variant/40 hover:bg-surface-container-high transition-colors font-label-sm text-label-sm font-medium text-tertiary" data-path="background-jobs" href="#"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span>2 Active Jobs</span></a><button aria-label="Notifications" class="p-space-2xs rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors relative"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary"></span></button><div class="h-4 w-px bg-outline-variant/40"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 flex-1 w-full bg-surface-container-lowest"><div class="flex flex-col w-full">
+<div class="max-w-[1600px] w-full mx-auto p-space-lg space-y-space-lg">
+<!-- Top Sub-Header & Project Metadata Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col gap-space-md">
+<!-- Breadcrumb Meta / Project Identity Strip -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-outline-variant/30">
+<div class="flex flex-wrap items-center gap-space-xs text-body-sm font-body-sm text-outline">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-semibold font-code-timecode text-code-timecode tracking-wider">PRJ-2024-UGC04</span>
+<span>•</span>
+<span class="text-on-surface font-medium font-title-md text-body-sm">Lumina Peptide Barrier Serum</span>
+<span>•</span>
+<span>Gen-Z / Skincare Enthusiasts</span>
+<span>•</span>
+<span class="font-code-timecode text-code-timecode text-primary font-medium">9:16 Vertical (30.0s / 900f @ 30fps)</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Local NVMe Synced</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-surface-container-high text-on-surface-variant font-code-timecode text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">toll</span>
+<span class="tabular-nums">Est. 0.45 Credits</span>
+</div>
+<button class="flex items-center gap-1 px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]">file_download</span>
+<span>Export Deck (.json)</span>
+</button>
+<button class="flex items-center gap-1 px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]">refresh</span>
+<span>Re-run Prompts</span>
+</button>
+</div>
+</div>
+<!-- Stepper Navigation Header -->
+<div class="grid grid-cols-1 sm:grid-cols-5 gap-space-xs items-center pt-space-2xs">
+<!-- Step 1 Completed -->
+<div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-lowest/60">
+<div class="w-6 h-6 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[15px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-code-timecode text-label-sm uppercase text-outline">Step 01</span>
+<span class="font-title-md text-body-sm text-on-surface truncate">Product Brief</span>
+</div>
+</div>
+<!-- Step 2 Completed -->
+<div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-lowest/60">
+<div class="w-6 h-6 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[15px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-code-timecode text-label-sm uppercase text-outline">Step 02</span>
+<span class="font-title-md text-body-sm text-on-surface truncate">Concept &amp; Script</span>
+</div>
+</div>
+<!-- Step 3 Active -->
+<div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-primary/10 relative overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-0.5 bg-primary"></div>
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 font-code-timecode text-label-sm font-semibold">
+            03
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-code-timecode text-label-sm uppercase text-primary font-semibold">Step 03 • Active</span>
+<span class="font-title-md text-body-sm text-on-surface font-semibold truncate">Scene Prompts &amp; Media</span>
+</div>
+</div>
+<!-- Step 4 Upcoming -->
+<div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-lowest/30 opacity-70">
+<div class="w-6 h-6 rounded-full bg-surface-container-high text-outline flex items-center justify-center flex-shrink-0 font-code-timecode text-label-sm">
+            04
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-code-timecode text-label-sm uppercase text-outline">Step 04</span>
+<span class="font-title-md text-body-sm text-on-surface-variant truncate">Review &amp; Audio</span>
+</div>
+</div>
+<!-- Step 5 Upcoming -->
+<div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-lowest/30 opacity-70">
+<div class="w-6 h-6 rounded-full bg-surface-container-high text-outline flex items-center justify-center flex-shrink-0 font-code-timecode text-label-sm">
+            05
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-code-timecode text-label-sm uppercase text-outline">Step 05</span>
+<span class="font-title-md text-body-sm text-on-surface-variant truncate">Storyboard &amp; Render</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dual Provider Workflow & Generation Switcher Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<!-- Workflow Guidance -->
+<div class="flex-1 space-y-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-secondary-container/40 text-secondary font-label-sm text-label-sm font-semibold uppercase tracking-wider">Manual External Provider Workflow</span>
+<span class="text-outline text-body-sm">• Standard Production Mode</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface-variant leading-relaxed max-w-4xl">
+          Engineered for dual pipeline creation: Copy optimized cinematic motion tags into <strong class="text-on-surface">Google Flow</strong> for fluid 9:16 dynamics, and feed texture/lighting parameters into <strong class="text-on-surface">Adobe Firefly</strong> for photoreal macro cosmetic realism. Export output files directly back to each scene slot.
+        </p>
+</div>
+<!-- Cloud API Switcher & Quick Actions -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm flex-shrink-0 bg-surface-container p-space-sm rounded-lg">
+<div class="flex items-center justify-between sm:justify-start gap-space-sm px-space-xs">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Direct Cloud API Mode</span>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">Balance: $65.50 USDC</span>
+</div>
+<!-- Toggle Pill -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="directApiToggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="h-6 w-px bg-outline-variant/30 hidden sm:block"></div>
+<div class="flex items-center gap-space-2xs">
+<button class="flex items-center gap-1.5 px-space-xs py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface transition-colors font-label-md text-label-md active:translate-y-px" id="copyAllPromptsBtn">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy All Prompts</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-xs py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface transition-colors font-label-md text-label-md active:translate-y-px">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Batch Upload</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Scene Production Cards Stack (Scenes 01 to 05) -->
+<div class="space-y-space-md">
+<!-- SCENE 01 (Imported) -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-md transition-all hover:bg-surface-container/90 space-y-space-md">
+<!-- Scene Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-code-timecode text-code-timecode font-semibold tracking-wider">SCENE 01 • HOOK (HIGH RETENTION)</span>
+<span class="text-outline text-label-sm font-code-timecode tabular-nums">00:00.00 — 00:03.00 (3.0s / 90f)</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm text-outline truncate max-w-xl">
+<span class="font-medium text-on-surface-variant truncate">VO: "Stop slugging pure vaseline on your breakout zones..."</span>
+</div>
+<div class="flex items-center gap-space-2xs">
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Imported</span>
+</div>
+</div>
+</div>
+<!-- 3-Column Ergonomics Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- Col 1: Google Flow Video Prompt (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">videocam</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Google Flow Video Prompt</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Extreme Macro • Whip-zoom 1.2x</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Cinematic vertical macro shot of 24yo creator looking shocked into bathroom mirror, tapping irritated cheek redness. Hyper-realistic skin pores, natural diffuse bathroom vanity lighting, subtle motion blur on sudden whip-zoom. 4k photoreal, raw documentary UGC style --ar 9:16 --motion 6
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Cinematic vertical macro shot of 24yo creator looking shocked into bathroom mirror, tapping irritated cheek redness. Hyper-realistic skin pores, natural diffuse bathroom vanity lighting, subtle motion blur on sudden whip-zoom. 4k photoreal, raw documentary UGC style --ar 9:16 --motion 6')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Video Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">Seed #94821 • Motion 6 • 3.0s</span>
+</div>
+</div>
+<!-- Col 2: Adobe Firefly Image / Texture Prompt (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">image</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Adobe Firefly Keyframe</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Macro Skin Texture</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Editorial dermatological close-up of inflamed facial skin, hyper-detailed epidermal dryness, dramatic side-angled vanity rim light, shallow depth of field, 85mm portrait lens, uncompressed RAW skin texture.
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Editorial dermatological close-up of inflamed facial skin, hyper-detailed epidermal dryness, dramatic side-angled vanity rim light, shallow depth of field, 85mm portrait lens, uncompressed RAW skin texture.')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Image Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline">Neg: 3D, CGI, plastic</span>
+</div>
+</div>
+<!-- Col 3: Media Preview Slot (3 cols) -->
+<div class="lg:col-span-3 flex flex-col items-center justify-center">
+<div class="relative w-36 h-64 rounded-lg overflow-hidden bg-surface-container-lowest shadow-inner group">
+<img class="w-full h-full object-cover" data-alt="Vertical 9:16 shot of a 24-year-old creator looking closely into a bathroom mirror with soft morning warm vanity lighting, examining dry skin texture with cinematic macro focus and subtle depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSpo9_PWyfOaGEBuhtgYxmZMnSoz2pdgCIHZLQcP6_35z5vt_CB_g7qlhOdVLSc9fLHdpA1a4bjZlIPKDwNuvhqefYIP6zc2QyhR2fk5jrKwWmzGdzGkJENKF2b9Z2vcxV54RIAURZ1QzUd4pi8IvrDcr6Ex_9tcDstzUOBNu5CyaUTY2Kq2kiEsl2wHF68u-CiGmS9_c_zwrrDMnHmZD6Q2zr6BbClkXJfefbnSHjY56IiIU6uWae2AU-m7pexg"/>
+<!-- Video Badge & Overlay -->
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-code-timecode text-label-sm text-on-surface tabular-nums">
+                00:03.0
+              </div>
+<div class="absolute top-2 right-2 flex items-center gap-1">
+<button class="w-6 h-6 rounded bg-surface-container-lowest/80 backdrop-blur flex items-center justify-center text-on-surface hover:text-primary transition-colors" title="Inspect Frame">
+<span class="material-symbols-outlined text-[14px]">fullscreen</span>
+</button>
+</div>
+<!-- Bottom file meta -->
+<div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/80 to-transparent flex flex-col">
+<span class="font-code-timecode text-label-sm text-on-surface truncate">sc01_flow_v2.mp4</span>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">1080x1920 • 60fps</span>
+</div>
+<!-- Quick Hover Action Overlay -->
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+<button class="px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+<span>Replace</span>
+</button>
+<button class="px-space-xs py-1 rounded bg-surface-container-high hover:bg-error/30 text-error font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">delete</span>
+<span>Clear</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SCENE 02 (Imported) -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-md transition-all hover:bg-surface-container/90 space-y-space-md">
+<!-- Scene Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-code-timecode text-code-timecode font-semibold tracking-wider">SCENE 02 • AGITATION &amp; RELATABILITY</span>
+<span class="text-outline text-label-sm font-code-timecode tabular-nums">00:03.00 — 00:09.00 (6.0s / 180f)</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm text-outline truncate max-w-xl">
+<span class="font-medium text-on-surface-variant truncate">VO: "Heavy occlusives trap trapped sebum. Here is what happened to my lipid barrier..."</span>
+</div>
+<div class="flex items-center gap-space-2xs">
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Imported</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- Col 1: Flow Video Prompt -->
+<div class="lg:col-span-5 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">videocam</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Google Flow Video Prompt</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Pan Down • Hand Gestures</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Handheld TikTok format, creator holding heavy ointment jar showing clogged pores, shake head disapprovingly, casual bedroom environment, warm ambient room light, authentic creator vlog cadence --ar 9:16 --motion 5 --seed 44102
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Handheld TikTok format, creator holding heavy ointment jar showing clogged pores, shake head disapprovingly, casual bedroom environment, warm ambient room light, authentic creator vlog cadence --ar 9:16 --motion 5 --seed 44102')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Video Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">Seed #44102 • Motion 5 • 6.0s</span>
+</div>
+</div>
+<!-- Col 2: Firefly Image Prompt -->
+<div class="lg:col-span-4 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">image</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Adobe Firefly Keyframe</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Microscopic Lipid Diagram</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Scientific visual rendering of human skin moisture barrier layers, fractured ceramides illuminated in delicate violet fluorescence, translucent cells, scientific editorial render style, clean minimalist background.
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Scientific visual rendering of human skin moisture barrier layers, fractured ceramides illuminated in delicate violet fluorescence, translucent cells, scientific editorial render style, clean minimalist background.')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Image Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline">Neg: Cartoonish, oversaturated</span>
+</div>
+</div>
+<!-- Col 3: Media Preview Slot -->
+<div class="lg:col-span-3 flex flex-col items-center justify-center">
+<div class="relative w-36 h-64 rounded-lg overflow-hidden bg-surface-container-lowest shadow-inner group">
+<img class="w-full h-full object-cover" data-alt="Vertical 9:16 video snapshot of a young creator in a warm bedroom setting holding up a cosmetic container while discussing skincare routine, expressive genuine facial delivery, realistic handheld camera angle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlhIHFPPmDx9l7Dafv0SS-i8VtFTC-pA34eCdXXBfLjRXxgItKrwmTdcPxJgOXZyeKCIjLHX29q9-pxfzwdu0Eir23ukXym_b4SUVAhw6lcnp8TM0UasNwzFFC2IzrSrPmO0SgqSL42NBVqjq3DpqaLZkQ3OcLc8S5wJBU0J7F-VD8VS0GBcDd3XSAiPM0GlGuCIHNTAgoqWmS1UAGZ8ogY2WnOyiNcRhltl1pzSLDLP70QhDQvjoZCH-lm35ElA"/>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur font-code-timecode text-label-sm text-on-surface tabular-nums">
+                00:06.0
+              </div>
+<div class="absolute top-2 right-2 flex items-center gap-1">
+<button class="w-6 h-6 rounded bg-surface-container-lowest/80 backdrop-blur flex items-center justify-center text-on-surface hover:text-primary transition-colors" title="Inspect Frame">
+<span class="material-symbols-outlined text-[14px]">fullscreen</span>
+</button>
+</div>
+<div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/80 to-transparent flex flex-col">
+<span class="font-code-timecode text-label-sm text-on-surface truncate">sc02_creator_take03.mp4</span>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">1080x1920 • 30fps</span>
+</div>
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+<button class="px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+<span>Replace</span>
+</button>
+<button class="px-space-xs py-1 rounded bg-surface-container-high hover:bg-error/30 text-error font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">delete</span>
+<span>Clear</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SCENE 03 (Generating via Direct Cloud API) -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-md transition-all hover:bg-surface-container/90 space-y-space-md relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse"></div>
+<!-- Scene Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-code-timecode text-code-timecode font-semibold tracking-wider">SCENE 03 • HERO PRODUCT DEMO</span>
+<span class="text-outline text-label-sm font-code-timecode tabular-nums">00:09.00 — 00:18.00 (9.0s / 270f)</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm text-outline truncate max-w-xl">
+<span class="font-medium text-on-surface-variant truncate">VO: "Enter Lumina Peptide: Multi-molecular hydration that sinks in within 8 seconds..."</span>
+</div>
+<div class="flex items-center gap-space-2xs">
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-semibold animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span>Rendering 68%</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- Col 1: Flow Video Prompt -->
+<div class="lg:col-span-5 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">videocam</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Google Flow Video Prompt</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Slow-motion Dropper • Macro Flare</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Macro commercial cinematic 9:16 vertical video of Lumina Peptide Serum dropper squeezing single viscous dewy droplet directly onto clean glowing cheekbone. Smooth glide across skin, instant glassy glow transformation, soft ethereal rim lighting, 120fps slow-motion --ar 9:16 --motion 4
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Macro commercial cinematic 9:16 vertical video of Lumina Peptide Serum dropper squeezing single viscous dewy droplet directly onto clean glowing cheekbone. Smooth glide across skin, instant glassy glow transformation, soft ethereal rim lighting, 120fps slow-motion --ar 9:16 --motion 4')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Video Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">Seed #78310 • Motion 4 • 9.0s</span>
+</div>
+</div>
+<!-- Col 2: Firefly Image Prompt -->
+<div class="lg:col-span-4 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">image</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Adobe Firefly Keyframe</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Commercial Dropper Hero</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Editorial luxury cosmetic photo, frosted lavender bottle labelled 'Lumina Peptide Barrier', suspended clear serum drop clinging to glass pipette, pristine reflection on dark obsidian surface, soft studio lighting, ultra-sharp clarity.
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Editorial luxury cosmetic photo, frosted lavender bottle labelled Lumina Peptide Barrier, suspended clear serum drop clinging to glass pipette, pristine reflection on dark obsidian surface, soft studio lighting, ultra-sharp clarity.')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Image Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline">Neg: Blurry, distorted logo</span>
+</div>
+</div>
+<!-- Col 3: Media Slot: Active Rendering State -->
+<div class="lg:col-span-3 flex flex-col items-center justify-center">
+<div class="relative w-36 h-64 rounded-lg overflow-hidden bg-surface-container-lowest flex flex-col items-center justify-center p-3 text-center">
+<!-- Animated Scanning Waveform Line -->
+<div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse"></div>
+<!-- Subtle pulsing circle -->
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-2 animate-bounce">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+</div>
+<span class="font-title-md text-label-sm font-semibold text-on-surface">RunPod Node #02</span>
+<span class="font-code-timecode text-label-sm text-primary font-bold my-1 tabular-nums">68% rendered</span>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">ETA 14s remaining</span>
+<!-- Mini Progress Track -->
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-300" style="width: 68%;"></div>
+</div>
+<button class="mt-4 px-2 py-1 rounded bg-surface-container-high hover:bg-error/20 hover:text-error text-outline font-label-sm text-label-sm transition-colors">
+                Cancel Job
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- SCENE 04 (Pending Import) -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-md transition-all hover:bg-surface-container/90 space-y-space-md">
+<!-- Scene Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-code-timecode text-code-timecode font-semibold tracking-wider">SCENE 04 • PROOF &amp; SOCIAL BENEFITS</span>
+<span class="text-outline text-label-sm font-code-timecode tabular-nums">00:18.00 — 00:25.00 (7.0s / 210f)</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm text-outline truncate max-w-xl">
+<span class="font-medium text-on-surface-variant truncate">VO: "Zero greasiness under sunscreen, and my redness disappeared by day three."</span>
+</div>
+<div class="flex items-center gap-space-2xs">
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-surface-container-high text-outline font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+<span>Pending Import</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- Col 1: Flow Video Prompt -->
+<div class="lg:col-span-5 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">videocam</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Google Flow Video Prompt</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Natural Day Light • Pinch Test</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              UGC selfie video in natural daylight beside window, smiling creator gently pinching plump healthy cheek, beaming confidence, radiant skin texture without visible foundation or pores clogging, organic movement --ar 9:16 --motion 5
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('UGC selfie video in natural daylight beside window, smiling creator gently pinching plump healthy cheek, beaming confidence, radiant skin texture without visible foundation or pores clogging, organic movement --ar 9:16 --motion 5')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Video Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">Seed #61984 • Motion 5 • 7.0s</span>
+</div>
+</div>
+<!-- Col 2: Firefly Image Prompt -->
+<div class="lg:col-span-4 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">image</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Adobe Firefly Keyframe</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Before &amp; After Split</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Clinical split macro photo of skin barrier restoration: left side flaking compromised texture, right side dewy bouncy calm skin barrier, neutral studio backdrop, high medical authenticity.
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Clinical split macro photo of skin barrier restoration: left side flaking compromised texture, right side dewy bouncy calm skin barrier, neutral studio backdrop, high medical authenticity.')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Image Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline">Neg: AI plastic face</span>
+</div>
+</div>
+<!-- Col 3: Media Slot: Interactive Dropzone -->
+<div class="lg:col-span-3 flex flex-col items-center justify-center">
+<label class="w-36 h-64 rounded-lg bg-surface-container-lowest/60 hover:bg-surface-container-lowest transition-colors flex flex-col items-center justify-center p-3 text-center cursor-pointer group">
+<input accept="video/mp4,video/quicktime,image/*" class="sr-only" type="file"/>
+<div class="w-10 h-10 rounded-full bg-surface-container-high group-hover:bg-primary/20 group-hover:text-primary text-outline flex items-center justify-center transition-colors mb-2">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface leading-tight">Drop Flow / Firefly output</span>
+<span class="font-code-timecode text-label-sm text-outline mt-1">MP4 / MOV / PNG</span>
+<span class="font-code-timecode text-label-sm text-primary mt-2 px-1.5 py-0.5 rounded bg-primary/10">Browse files</span>
+</label>
+</div>
+</div>
+</section>
+<!-- SCENE 05 (Pending Import) -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-md transition-all hover:bg-surface-container/90 space-y-space-md">
+<!-- Scene Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-code-timecode text-code-timecode font-semibold tracking-wider">SCENE 05 • URGENT CTA / OFFER</span>
+<span class="text-outline text-label-sm font-code-timecode tabular-nums">00:25.00 — 00:30.00 (5.0s / 150f)</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm text-outline truncate max-w-xl">
+<span class="font-medium text-on-surface-variant truncate">VO: "Link below for 20% off the starter bundle before this restock sells out."</span>
+</div>
+<div class="flex items-center gap-space-2xs">
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-surface-container-high text-outline font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+<span>Pending Import</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- Col 1: Flow Video Prompt -->
+<div class="lg:col-span-5 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">videocam</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Google Flow Video Prompt</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Fast Push-in • Pointing Down</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Fast zoom in on smiling creator holding Lumina Peptide box, pointing finger down towards screen bottom with enthusiastic expression, natural bedroom background, clean natural daylight vlog aesthetic --ar 9:16 --motion 6
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Fast zoom in on smiling creator holding Lumina Peptide box, pointing finger down towards screen bottom with enthusiastic expression, natural bedroom background, clean natural daylight vlog aesthetic --ar 9:16 --motion 6')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Video Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums">Seed #20119 • Motion 6 • 5.0s</span>
+</div>
+</div>
+<!-- Col 2: Firefly Image Prompt -->
+<div class="lg:col-span-4 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">image</span>
+<span class="font-title-md text-label-md font-semibold text-on-surface">Adobe Firefly Keyframe</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline">Bundle Flatlay Hero</span>
+</div>
+<div class="relative group bg-surface-container-lowest p-space-sm rounded-lg font-code-timecode text-code-timecode text-on-surface-variant leading-relaxed select-all">
+              Commercial overhead flatlay of Lumina Peptide Serum with starter hydration kit, fresh dewy water droplets, minimalist satin silk cloth texture, high key clean branding aesthetic.
+            </div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 px-space-xs py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors active:translate-y-px" onclick="navigator.clipboard.writeText('Commercial overhead flatlay of Lumina Peptide Serum with starter hydration kit, fresh dewy water droplets, minimalist satin silk cloth texture, high key clean branding aesthetic.')">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Image Prompt</span>
+</button>
+<span class="font-code-timecode text-label-sm text-outline">Neg: Low resolution, text artifacts</span>
+</div>
+</div>
+<!-- Col 3: Media Slot: Interactive Dropzone -->
+<div class="lg:col-span-3 flex flex-col items-center justify-center">
+<label class="w-36 h-64 rounded-lg bg-surface-container-lowest/60 hover:bg-surface-container-lowest transition-colors flex flex-col items-center justify-center p-3 text-center cursor-pointer group">
+<input accept="video/mp4,video/quicktime,image/*" class="sr-only" type="file"/>
+<div class="w-10 h-10 rounded-full bg-surface-container-high group-hover:bg-primary/20 group-hover:text-primary text-outline flex items-center justify-center transition-colors mb-2">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface leading-tight">Drop Flow / Firefly output</span>
+<span class="font-code-timecode text-label-sm text-outline mt-1">MP4 / MOV / PNG</span>
+<span class="font-code-timecode text-label-sm text-primary mt-2 px-1.5 py-0.5 rounded bg-primary/10">Browse files</span>
+</label>
+</div>
+</div>
+</section>
+</div>
+<!-- Sticky Bottom Master Action & Status Bar -->
+<div class="sticky bottom-4 z-30 bg-surface-container-low/95 backdrop-blur-xl rounded-xl p-space-md shadow-xl flex flex-col md:flex-row items-center justify-between gap-space-md">
+<!-- Left: Completion Progress -->
+<div class="flex items-center gap-space-sm w-full md:w-auto">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">dashboard_customize</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-body-sm font-semibold text-on-surface">2 of 5 Scenes Ready</span>
+<span class="font-code-timecode text-label-sm text-tertiary tabular-nums">(40% Complete)</span>
+</div>
+<span class="font-code-timecode text-label-sm text-outline tabular-nums truncate">Master Timeline: 00:30.00 • 900 Frames @ 30fps</span>
+</div>
+</div>
+<!-- Center: Quick Utilities -->
+<div class="flex items-center gap-space-xs text-body-sm">
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Save NVMe State</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span>Export Manifest (.json)</span>
+</button>
+</div>
+<!-- Right: Main Step Transitions -->
+<div class="flex items-center gap-space-sm w-full md:w-auto justify-end">
+<a class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-label-md text-label-md font-medium text-center" href="#">
+          ← Back to Script
+        </a>
+<button class="h-10 px-space-lg rounded-lg bg-primary text-on-primary font-title-md text-body-sm font-semibold hover:opacity-95 shadow-lg shadow-primary/20 transition-all active:translate-y-px flex items-center justify-center gap-2">
+<span>Continue to Scene Review</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+    // Lightweight toast/feedback interactions for prompt copying and API toggling
+    document.getElementById('copyAllPromptsBtn')?.addEventListener('click', function() {
+      const allPrompts = [
+        "SCENE 1 (Google Flow): Cinematic vertical macro shot of 24yo creator looking shocked into bathroom mirror, tapping irritated cheek redness. Hyper-realistic skin pores, natural diffuse bathroom vanity lighting, subtle motion blur on sudden whip-zoom. 4k photoreal, raw documentary UGC style --ar 9:16 --motion 6",
+        "SCENE 2 (Google Flow): Handheld TikTok format, creator holding heavy ointment jar showing clogged pores, shake head disapprovingly, casual bedroom environment, warm ambient room light, authentic creator vlog cadence --ar 9:16 --motion 5 --seed 44102",
+        "SCENE 3 (Google Flow): Macro commercial cinematic 9:16 vertical video of Lumina Peptide Serum dropper squeezing single viscous dewy droplet directly onto clean glowing cheekbone. Smooth glide across skin, instant glassy glow transformation, soft ethereal rim lighting, 120fps slow-motion --ar 9:16 --motion 4",
+        "SCENE 4 (Google Flow): UGC selfie video in natural daylight beside window, smiling creator gently pinching plump healthy cheek, beaming confidence, radiant skin texture without visible foundation or pores clogging, organic movement --ar 9:16 --motion 5",
+        "SCENE 5 (Google Flow): Fast zoom in on smiling creator holding Lumina Peptide box, pointing finger down towards screen bottom with enthusiastic expression, natural bedroom background, clean natural daylight vlog aesthetic --ar 9:16 --motion 6"
+      ].join("\n\n");
+      
+      navigator.clipboard.writeText(allPrompts).then(() => {
+        const originalText = this.innerHTML;
+        this.innerHTML = '<span class="material-symbols-outlined text-[16px] text-tertiary">check</span><span class="text-tertiary">All Prompts Copied!</span>';
+        setTimeout(() => {
+          this.innerHTML = originalText;
+        }, 2200);
+      });
+    });
+
+    document.getElementById('directApiToggle')?.addEventListener('change', function(e) {
+      if (e.target.checked) {
+        console.log("Direct API Generation Mode activated. Remote RunPod nodes listening.");
+      } else {
+        console.log("Manual External Provider Workflow active.");
+      }
+    });
+  </script>
+</div></main></div></body></html>

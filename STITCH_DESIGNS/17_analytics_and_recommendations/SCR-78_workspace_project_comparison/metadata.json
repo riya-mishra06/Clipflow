@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-78",
+  "stitchScreenId": "677e066c0f904f86afccc61ccb19e71a",
+  "module": "17_analytics_and_recommendations",
+  "title": "Clipflow - Creator Studio Workspace & Project Comparison",
+  "specTitle": "Workspace & Project Comparison",
+  "route": "/analytics/compare",
+  "parentScreen": "SCR-77 (`/analytics`)",
+  "width": "2560",
+  "height": "2800",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/1d733fde9f2a4494948ecc3be8383947",
+  "screenshotResource": "projects/7193177268084455593/files/95bb9e05ecc44868943cfa0a19d005ce",
+  "localDir": "17_analytics_and_recommendations/SCR-78_workspace_project_comparison"
+}

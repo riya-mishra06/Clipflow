@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-79",
+  "stitchScreenId": "3bd8082fd71d4545b7064151af0dfc12",
+  "module": "17_analytics_and_recommendations",
+  "title": "Clipflow - Creator Studio AI Performance Insights & Recommendations",
+  "specTitle": "AI Performance Insights & Recommendations",
+  "route": "/analytics/recommendations",
+  "parentScreen": "SCR-77 (`/analytics`)",
+  "width": "2560",
+  "height": "3004",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/0d5b26daae8d4fa49b398367ea654d80",
+  "screenshotResource": "projects/7193177268084455593/files/3bb112af5e7c4dc1a65e385722e8f0a4",
+  "localDir": "17_analytics_and_recommendations/SCR-79_ai_performance_insights_recommendations"
+}

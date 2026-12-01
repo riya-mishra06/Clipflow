@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-76",
+  "stitchScreenId": "384d93e1499f446da17015237036ed5a",
+  "module": "16_social_media_and_publishing",
+  "title": "Clipflow - Creator Studio Publication History & Retries (Studio Obsidian)",
+  "specTitle": "Publication History, Queue & Retries",
+  "route": "/publish/history",
+  "parentScreen": "SCR-74 (`/calendar`)",
+  "width": "3712",
+  "height": "2146",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/5bfcf9c52d664eb6b4abe4c38d9bda07",
+  "screenshotResource": "projects/7193177268084455593/files/78de5323697143618e15d7ec3bb9d697",
+  "localDir": "16_social_media_and_publishing/SCR-76_publication_history_queue_retries"
+}

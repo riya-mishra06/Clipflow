@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline-variant":"#494454","on-error":"#690005","tertiary-fixed":"#6ffbbe","surface-container-high":"#282a2f","on-primary-fixed":"#23005c","on-secondary-container":"#bea8ff","on-primary-container":"#340080","secondary-fixed-dim":"#cebdff","inverse-on-surface":"#2e3036","inverse-primary":"#6d3bd7","on-secondary-fixed":"#21005e","on-primary-fixed-variant":"#5516be","inverse-surface":"#e2e2e9","on-primary":"#3c0091","primary-fixed":"#e9ddff","surface-container":"#1e1f25","surface-container-highest":"#33353a","surface-container-low":"#1a1b21","tertiary":"#4edea3","secondary-container":"#4f319c","background":"#111318","on-tertiary":"#003824","primary-container":"#a078ff","surface":"#111318","on-secondary-fixed-variant":"#4f319c","on-surface-variant":"#cbc3d7","error-container":"#93000a","on-tertiary-fixed":"#002113","on-background":"#e2e2e9","secondary":"#cebdff","primary-fixed-dim":"#d0bcff","on-secondary":"#381385","outline":"#958ea0","surface-tint":"#d0bcff","tertiary-container":"#00a572","primary":"#d0bcff","error":"#ffb4ab","surface-variant":"#33353a","surface-container-lowest":"#0c0e13","surface-dim":"#111318","surface-bright":"#37393f","on-error-container":"#ffdad6","on-tertiary-container":"#00311f","tertiary-fixed-dim":"#4edea3","on-tertiary-fixed-variant":"#005236","secondary-fixed":"#e8ddff","on-surface":"#e2e2e9"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","space-2xs":"0.25rem",gutter:"1.5rem","space-xl":"2rem","space-xs":"0.5rem","space-2xl":"3rem",margin:"2rem","space-lg":"1.5rem","margin-mobile":"1rem","space-sm":"0.75rem","gutter-mobile":"1rem"},fontFamily:{"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Inter"],"label-sm":["Inter"],"title-md":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"label-md":["Inter"],"body-sm":["Inter"],"display-lg":["Plus Jakarta Sans"],"code-timecode":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"title-lg":["Inter"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"500"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.03em",fontWeight:"700"}],"code-timecode":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-xl-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"title-lg":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low border-r border-outline-variant/40 z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center gap-space-xs border-b border-outline-variant/40"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md text-headline-md">C</div><div class="flex flex-col"><span class="font-headline-md text-title-md text-on-surface font-semibold tracking-tight">Clipflow</span><span class="font-label-sm text-label-sm text-primary tracking-wide uppercase">Studio OS</span></div></div><nav class="p-space-xs flex flex-col gap-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><div class="flex flex-col gap-1"><span class="px-space-xs py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">Core</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">workspaces</span><span>Workspaces</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">video_library</span><span>Projects</span></a></div><div class="flex flex-col gap-1"><span class="px-space-xs py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">Production &amp; Studios</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">folder</span><span>Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ai-video-studio" href="#"><span class="material-symbols-outlined text-[18px]">movie_edit</span><span>AI Video Studio</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span>Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span><span>Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">ios_share</span><span>Templates &amp; Exports</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">collections_bookmark</span><span>Reference Library</span></a></div><div class="flex flex-col gap-1"><span class="px-space-xs py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">AI &amp; Growth</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span>AI Assistant</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span>Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">flag</span><span>Campaigns</span></a><a aria-current="page" class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg transition-colors bg-primary-container text-on-primary-container font-semibold" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">handshake</span><span>Affiliates</span></a></div><div class="flex flex-col gap-1"><span class="px-space-xs py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">Distribution &amp; Business</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">event</span><span>Calendar &amp; Publish</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span>Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">insights</span><span>Analytics</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span>Finance &amp; Budgets</span></a></div><div class="flex flex-col gap-1"><span class="px-space-xs py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">System &amp; Learning</span><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">reorder</span><span>Background Jobs</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span>Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a></div></nav></div><div class="p-space-xs border-t border-outline-variant/40 bg-surface-container-low"><div class="flex items-center gap-space-xs p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline truncate">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/40 z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container-low px-space-xs py-1 rounded-md border border-outline-variant/40 cursor-pointer hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-primary text-[18px]">hub</span><span class="font-label-md text-label-md text-on-surface font-medium">Creator Studio</span><span class="material-symbols-outlined text-outline text-[14px]">expand_more</span></div><div class="flex items-center gap-1.5 font-label-md text-label-md text-outline"><span class="hover:text-on-surface cursor-pointer">Dashboard</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="hover:text-on-surface cursor-pointer">Affiliates</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-on-surface font-medium">Tracking &amp; Conversions</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1.5 rounded-lg border border-outline-variant/40 w-64 hover:border-outline transition-colors"><span class="material-symbols-outlined text-outline text-[16px]">search</span><input class="bg-transparent border-0 outline-none text-on-surface placeholder:text-outline font-body-sm text-body-sm w-full" placeholder="Search commands, media..." type="text"/><span class="font-code-timecode text-code-timecode px-1.5 py-0.5 rounded bg-surface-container-high text-outline">⌘K</span></div><a class="flex items-center gap-1.5 px-space-xs py-1 rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors border border-outline-variant/40" data-path="background-jobs" href="#"><span class="inline-block w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-code-timecode text-code-timecode text-tertiary tabular-nums font-medium">2 Active Jobs</span></a><button class="relative p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-[1600px] w-full mx-auto p-space-lg space-y-space-lg">
+<!-- Top Row: Page Context & Primaries -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs text-outline font-label-md text-label-md">
+<span>Dashboard</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Affiliates</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-medium">Tracking &amp; Conversions</span>
+</div>
+<div class="flex items-center flex-wrap gap-space-sm pt-1">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Affiliate Link Tracking &amp; Conversions</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Cuelinks &amp; Whop API Active • Last synced 4m ago
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Monitor click-through telemetry, real-time attribution, and conversion payouts across linked UGC video campaigns and social bio anchors.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="h-10 px-4 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-title-md border border-outline-variant/40 transition-colors flex items-center gap-2 active:translate-y-px">
+<span class="material-symbols-outlined text-[18px] text-outline">download</span>
+<span>Export Attribution (.csv / .json)</span>
+</button>
+<button class="h-10 px-5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md transition-all flex items-center gap-2 active:translate-y-px shadow-sm">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span class="font-medium">Sync Commissions</span>
+</button>
+</div>
+</div>
+<!-- Navigation Subtabs & Query Layer -->
+<div class="flex flex-col gap-space-md pt-2">
+<div class="flex flex-col md:flex-row md:items-center justify-between border-b border-outline-variant/40 pb-space-2xs gap-space-sm">
+<div class="flex items-center gap-space-lg">
+<button class="relative pb-3 flex items-center gap-2 font-title-md text-title-md font-semibold text-primary border-b-2 border-primary -mb-px">
+<span>Affiliate Links</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">14 Active</span>
+</button>
+<button class="relative pb-3 flex items-center gap-2 font-title-md text-title-md font-medium text-outline hover:text-on-surface transition-colors">
+<span>Conversions &amp; Commissions</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">128 Verified</span>
+</button>
+</div>
+<!-- Filter Controls -->
+<div class="flex items-center flex-wrap gap-space-xs">
+<div class="relative flex items-center bg-surface-container-low border border-outline-variant/40 rounded-lg px-2.5 py-1.5 focus-within:border-outline transition-colors">
+<span class="material-symbols-outlined text-[18px] text-outline mr-2">search</span>
+<input class="bg-transparent border-0 outline-none text-on-surface placeholder:text-outline font-body-sm text-body-sm w-48 lg:w-56" placeholder="Search links or products..." type="text"/>
+<kbd class="font-code-timecode text-code-timecode px-1.5 py-0.5 rounded bg-surface-container-high text-outline text-[10px]">⌘K</kbd>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container-low border border-outline-variant/40 rounded-lg pl-3 pr-8 py-1.5 font-label-md text-label-md text-on-surface outline-none cursor-pointer hover:border-outline transition-colors">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Paused</option>
+<option>Expired</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-outline absolute right-2.5 top-2 pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container-low border border-outline-variant/40 rounded-lg pl-3 pr-8 py-1.5 font-label-md text-label-md text-on-surface outline-none cursor-pointer hover:border-outline transition-colors">
+<option>All Networks</option>
+<option>Whop Bounties</option>
+<option>Cuelinks Direct</option>
+<option>Amazon Associates</option>
+<option>EA Creator Network</option>
+<option>Impact Radius</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-outline absolute right-2.5 top-2 pointer-events-none">expand_more</span>
+</div>
+<button class="flex items-center gap-1.5 bg-surface-container-low border border-outline-variant/40 rounded-lg px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[16px] text-outline">calendar_today</span>
+<span>Last 30 Days</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Metric Telemetry Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Active Short Links</span>
+<span class="material-symbols-outlined text-[20px] text-primary">link</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<span class="font-headline-xl text-headline-xl text-on-surface tabular-nums font-bold tracking-tight">24 Links</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">trending_up</span>
+<span class="font-label-md text-label-md text-tertiary font-medium">+3 added this week</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Total Clicks (30D)</span>
+<span class="material-symbols-outlined text-[20px] text-primary">ads_click</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<span class="font-headline-xl text-headline-xl text-on-surface tabular-nums font-bold tracking-tight">48,290</span>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-label-md text-label-md">
+<span class="text-tertiary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+              +18.4% vs prev
+            </span>
+<span class="text-outline">CVR: <span class="tabular-nums text-on-surface font-semibold">4.82%</span></span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Verified Conversions</span>
+<span class="material-symbols-outlined text-[20px] text-primary">shopping_cart_checkout</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<span class="font-headline-xl text-headline-xl text-on-surface tabular-nums font-bold tracking-tight">2,328</span>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-label-md text-label-md">
+<span class="text-tertiary font-medium">98.2% confidence</span>
+<span class="text-outline">AOV: <span class="tabular-nums text-on-surface font-semibold">$42.50</span></span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Pending Commission</span>
+<span class="material-symbols-outlined text-[20px] text-primary">account_balance_wallet</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<span class="font-headline-xl text-headline-xl text-primary tabular-nums font-bold tracking-tight">$3,842.50</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-outline truncate">Next: Nov 30 (Stripe Escrow)</span>
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center shrink-0" data-path="finance-and-budgets" href="#">
+              Finance
+              <span class="material-symbols-outlined text-[12px] ml-0.5">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm">
+<!-- Table Controls Bar -->
+<div class="px-space-md py-3 bg-surface-container-low border-b border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<button class="h-8 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/40 font-label-md text-label-md text-on-surface flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+<span>Copy Selected Links</span>
+</button>
+<button class="h-8 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/40 font-label-md text-label-md text-on-surface flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-outline">table_chart</span>
+<span>Export View</span>
+</button>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-outline">
+<span>Showing <span class="text-on-surface font-semibold tabular-nums">5</span> of <span class="text-on-surface font-semibold tabular-nums">24</span> tracking links</span>
+</div>
+</div>
+<!-- Main Responsive Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container border-b border-outline-variant/30 text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md w-12 text-center">
+<input class="rounded bg-surface-container-high border-outline-variant/40 text-primary focus:ring-0 focus:outline-none cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-3 px-space-md font-semibold">Product &amp; Merchant</th>
+<th class="py-3 px-space-md font-semibold">Linked UGC Project</th>
+<th class="py-3 px-space-md font-semibold">Short Link &amp; Routing</th>
+<th class="py-3 px-space-md font-semibold text-right">Clicks</th>
+<th class="py-3 px-space-md font-semibold text-right">Conversions</th>
+<th class="py-3 px-space-md font-semibold text-right">Commission</th>
+<th class="py-3 px-space-md font-semibold text-center">Status</th>
+<th class="py-3 px-space-md font-semibold text-right pr-6">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-space-md text-center">
+<input class="rounded bg-surface-container-high border-outline-variant/40 text-primary focus:ring-0 focus:outline-none cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm min-w-[220px]">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high overflow-hidden shrink-0 border border-outline-variant/40 relative flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Product shot of a minimalist amber glass cosmetic dropper bottle labeled Lumina Barrier Serum with studio softbox lighting and neutral gray backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbDtVbtLj9Si_hcgKRyuAYMoT485nveKzqWqfUNHerMoO5AoHgqeizaq_QQfU8SM_gyJA_sKgwLGSQyFGABJAmRwZD93rZJy8xEyam91Aya24wHvG5BQaYO-AUpDRQ-ejgT7HbdwqjtsDe_Oq6bVbKgr63ulg5wZBnRkUjYO4lRTMAgfHSM2pJg9pIr0kC_ANn9Z-xNXSmAsi63b9xyPVW9k9piCKTwlOUGM80CPSVL6BK7fizGwY08sVl92NFnQ"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate">Lumina Peptide Barrier Serum</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm">Whop Bounties</span>
+<span class="text-outline text-[11px]">SKU: LUM-889</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col min-w-[200px]">
+<a class="font-label-md text-label-md text-primary hover:underline font-medium truncate flex items-center gap-1" data-path="projects" href="#">
+                    PRJ-2024-UGC04
+                    <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+<span class="text-on-surface-variant font-label-sm text-label-sm truncate">Lumina Barrier Serum (TikTok Shop &amp; Bio)</span>
+<span class="inline-block mt-0.5 text-[11px] text-outline font-code-timecode">9:16 Vertical Video</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-2 min-w-[180px]">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-highest border border-outline-variant/40 text-on-surface font-code-timecode text-code-timecode">
+<span class="text-primary font-medium">clpf.st/lumina-glow</span>
+</div>
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Copy to clipboard">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-semibold">18,420</span>
+<div class="w-16 h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 85%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">1,048</span>
+</div>
+<span class="text-tertiary font-label-sm text-label-sm">5.69% CVR</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-bold">$1,840.00</span>
+<span class="text-outline font-label-sm text-label-sm">$1.75 / unit flat</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold border border-tertiary/20">Active</span>
+</td>
+<td class="py-3 px-space-md text-right pr-6">
+<div class="flex items-center justify-end gap-1">
+<a class="h-8 px-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm border border-outline-variant/40 flex items-center gap-1 transition-colors" data-path="finance-and-budgets" href="#">
+<span>Finance</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</a>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-space-md text-center">
+<input class="rounded bg-surface-container-high border-outline-variant/40 text-primary focus:ring-0 focus:outline-none cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm min-w-[220px]">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high overflow-hidden shrink-0 border border-outline-variant/40 relative flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Matte dark blue dietary supplement energy drink can labeled NovaEnergy on dark volcanic stone surface with subtle neon violet edge rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAumjzv1W-OwQD8QxXJI27_NL_RlebRS-PhpisR-JF5yuisF1k92tmmAKAzqycrXtJoHDogTOYGXvK6-kcM57PS2AE4PN9MEX_5uCZ_cjRUz9lG_1I4rbEftN2qqYlCYg0YULL7ITR6uAX3FmkddQ_KV0uO_P11S5MyYvA6O1IN55xAp_4ZV_-Rhs-nd53HmopPdJnnACVsttKFPgfAp6UyxJKwUr0T47foEqY5jsV1MLHPLAYZ7MrYrmtCIA5zLw"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate">NovaEnergy Zero-Sugar</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">Cuelinks Direct</span>
+<span class="text-outline text-[11px]">SKU: NOV-441</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col min-w-[200px]">
+<a class="font-label-md text-label-md text-primary hover:underline font-medium truncate flex items-center gap-1" data-path="projects" href="#">
+                    PRJ-2024-NOVA
+                    <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+<span class="text-on-surface-variant font-label-sm text-label-sm truncate">NovaEnergy UGC Hook Test (Reels)</span>
+<span class="inline-block mt-0.5 text-[11px] text-outline font-code-timecode">9:16 Short Form</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-2 min-w-[180px]">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-highest border border-outline-variant/40 text-on-surface font-code-timecode text-code-timecode">
+<span class="text-primary font-medium">clpf.st/nova-focus</span>
+</div>
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Copy to clipboard">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-semibold">12,150</span>
+<div class="w-16 h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 62%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">618</span>
+</div>
+<span class="text-tertiary font-label-sm text-label-sm">5.08% CVR</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-bold">$927.00</span>
+<span class="text-outline font-label-sm text-label-sm">10% CPS Rev</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold border border-tertiary/20">Active</span>
+</td>
+<td class="py-3 px-space-md text-right pr-6">
+<div class="flex items-center justify-end gap-1">
+<a class="h-8 px-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm border border-outline-variant/40 flex items-center gap-1 transition-colors" data-path="finance-and-budgets" href="#">
+<span>Finance</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</a>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-space-md text-center">
+<input class="rounded bg-surface-container-high border-outline-variant/40 text-primary focus:ring-0 focus:outline-none cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm min-w-[220px]">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high overflow-hidden shrink-0 border border-outline-variant/40 relative flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Digital art graphic card render for Apex Legends Battle Pass showing futuristic sci-fi emblem with glowing orange accents against dark metal background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkdcj5uBkjLlRdVUqoNZ4glcrERpLaoBg6GRfxQYGnkvcObOorga1-xo9VlGqrcbXusm52KjQe--UvO5FSa5WGG_S4SwkQBw9Luypn8MerTMzBqH-0NWt4OOGY2jFRE0n4cQ5z6Z3j8OWnbGPjPeNC8e_ngasOH_mj_u-DoooexGAQFpcl5T4UvJRI-Dk_cjSXQAMZ2EJssu95l0uDePsS0_SlS4oxRVzLuiOwPbWpOgV-KibBcQdl5TNo6kIAhw"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate">Apex Legends S22 Pass</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">EA Network</span>
+<span class="text-outline text-[11px]">SKU: EA-APX22</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col min-w-[200px]">
+<a class="font-label-md text-label-md text-primary hover:underline font-medium truncate flex items-center gap-1" data-path="projects" href="#">
+                    PRJ-2024-APEX
+                    <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+<span class="text-on-surface-variant font-label-sm text-label-sm truncate">Apex Legends Stunt Cutdown (YT)</span>
+<span class="inline-block mt-0.5 text-[11px] text-outline font-code-timecode">16:9 Cutdown</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-2 min-w-[180px]">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-highest border border-outline-variant/40 text-on-surface font-code-timecode text-code-timecode">
+<span class="text-primary font-medium">clpf.st/apex-s22</span>
+</div>
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Copy to clipboard">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-semibold">9,480</span>
+<div class="w-16 h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 48%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">412</span>
+</div>
+<span class="text-tertiary font-label-sm text-label-sm">4.35% CVR</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-bold">$618.00</span>
+<span class="text-outline font-label-sm text-label-sm">5% Digital</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold border border-tertiary/20">Active</span>
+</td>
+<td class="py-3 px-space-md text-right pr-6">
+<div class="flex items-center justify-end gap-1">
+<a class="h-8 px-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm border border-outline-variant/40 flex items-center gap-1 transition-colors" data-path="finance-and-budgets" href="#">
+<span>Finance</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</a>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-space-md text-center">
+<input class="rounded bg-surface-container-high border-outline-variant/40 text-primary focus:ring-0 focus:outline-none cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm min-w-[220px]">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high overflow-hidden shrink-0 border border-outline-variant/40 relative flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="High gloss premium gaming cash card mock with embossed silver text against dark obsidian background and faint cyan backlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdMcyn-S5RXanIjaw23YQMNaXq_pE3NRQIB9UHn1PdcSeJjdUXQTkciX9KQnSe8q6yX7i143sMBCuhnambAbHpFX-uq6sAn1QWS08VacMpnNa2QWF7qyAPMmAQS64kE1lC2PE2t6oVnzuLZ8HB30VJw7n8so67bwo4B8_h8WfLPp1P7LWNsM_rxMaeFfu6RkpxDTcs2_5_urnutnFZYs55ogZrXo545OHWc2LTztZ-UBNktOkIeBrWYErS6lOiKQ"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate">GTA Online Megalodon Shark</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm">Whop Bounties</span>
+<span class="text-outline text-[11px]">SKU: WHP-GTA01</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col min-w-[200px]">
+<a class="font-label-md text-label-md text-primary hover:underline font-medium truncate flex items-center gap-1" data-path="projects" href="#">
+                    PRJ-2024-GTA01
+                    <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+<span class="text-on-surface-variant font-label-sm text-label-sm truncate">GTA Funny Moments Ep 01 (Pinned)</span>
+<span class="inline-block mt-0.5 text-[11px] text-outline font-code-timecode">9:16 Shorts Hook</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-2 min-w-[180px]">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-highest border border-outline-variant/40 text-on-surface font-code-timecode text-code-timecode">
+<span class="text-primary font-medium">clpf.st/gta-shark</span>
+</div>
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Copy to clipboard">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-semibold">5,940</span>
+<div class="w-16 h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 32%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">186</span>
+</div>
+<span class="text-tertiary font-label-sm text-label-sm">3.13% CVR</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-bold">$372.00</span>
+<span class="text-outline font-label-sm text-label-sm">$2.00 fixed</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold border border-tertiary/20">Active</span>
+</td>
+<td class="py-3 px-space-md text-right pr-6">
+<div class="flex items-center justify-end gap-1">
+<a class="h-8 px-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm border border-outline-variant/40 flex items-center gap-1 transition-colors" data-path="finance-and-budgets" href="#">
+<span>Finance</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</a>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-space-md text-center">
+<input class="rounded bg-surface-container-high border-outline-variant/40 text-primary focus:ring-0 focus:outline-none cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm min-w-[220px]">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high overflow-hidden shrink-0 border border-outline-variant/40 relative flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Professional studio boom microphone Shure SM7dB in matte black finish mounted on soundstage arm with studio lighting in dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4nr6mGTL40eZRWqJhderFdcvB-9zQOLIhKopXLabo7HDcoe12uGyZuBcv0xMsRz77AsT6zXbNO6Nxei78NNlwg_93Y_2Am3IokbXCyYHHqhPJ1nfWdW-bSlqsLiqMy-s9mHJ084hlOCGQO069lYGU5hjjXm2zR5q_5QcR7OaRTfCm9NQTwQsSAmwX20Voed0cflLcdVV2c1k6yF02lLA3Y2ZJrMXuIA-hVJTy7ON3PDhTamkjjOYGq9HGkLR7zw"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate">Shure SM7dB Vocal Mic</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">Amazon Creator</span>
+<span class="text-outline text-[11px]">ASIN: B0CC...89</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col min-w-[200px]">
+<a class="font-label-md text-label-md text-primary hover:underline font-medium truncate flex items-center gap-1" data-path="projects" href="#">
+                    PRJ-2024-GEAR
+                    <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+<span class="text-on-surface-variant font-label-sm text-label-sm truncate">Creator Studio Gear Breakdown</span>
+<span class="inline-block mt-0.5 text-[11px] text-outline font-code-timecode">Bio / Linktree</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-2 min-w-[180px]">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-highest border border-outline-variant/40 text-on-surface font-code-timecode text-code-timecode">
+<span class="text-primary font-medium">clpf.st/sm7db</span>
+</div>
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Copy to clipboard">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-semibold">2,300</span>
+<div class="w-16 h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 15%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">64</span>
+</div>
+<span class="text-tertiary font-label-sm text-label-sm">2.78% CVR</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-right tabular-nums">
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface font-bold">$85.50</span>
+<span class="text-outline font-label-sm text-label-sm">4% Hardware</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-semibold border border-tertiary/20">Active</span>
+</td>
+<td class="py-3 px-space-md text-right pr-6">
+<div class="flex items-center justify-end gap-1">
+<a class="h-8 px-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm border border-outline-variant/40 flex items-center gap-1 transition-colors" data-path="finance-and-budgets" href="#">
+<span>Finance</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</a>
+<button class="p-1.5 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer Bar -->
+<div class="px-space-md py-3 bg-surface-container border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between text-outline font-label-sm text-label-sm gap-space-xs">
+<span>Page 1 of 5</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant/40 text-on-surface-variant disabled:opacity-40 cursor-not-allowed" disabled="">Previous</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant/40 text-on-surface hover:bg-surface-variant transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Attribution Integrity & Anti-Fraud Strip -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 border border-outline-variant/40">
+<span class="material-symbols-outlined text-primary text-[22px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Attribution Integrity &amp; Anti-Fraud Guard</span>
+<span class="px-2 py-0.5 rounded bg-tertiary/10 text-tertiary font-label-sm text-label-sm border border-tertiary/20">Operational</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">
+            Automated Sub-ID injection is dynamic per video cutdown. 30-day sticky window active with 14.2% malicious scraper clicks dropped at Edge.
+          </p>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-colors border border-outline-variant/40 shrink-0" data-path="settings" href="#">
+<span>Manage Network Credentials &amp; Webhooks</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div></main></div></body></html>

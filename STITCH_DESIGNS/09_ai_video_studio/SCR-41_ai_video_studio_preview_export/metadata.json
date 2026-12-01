@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-41",
+  "stitchScreenId": "7823c125bddf45de9389f558c893e978",
+  "module": "09_ai_video_studio",
+  "title": "Clipflow - Creator Studio AI Video Studio: Preview & Export (Studio Obsidian)",
+  "specTitle": "AI Video Studio \u2014 Preview & Export",
+  "route": "/studio/ai-video/[projectId]/export",
+  "parentScreen": "SCR-38 (`/studio/ai-video/[projectId]`)",
+  "width": "2560",
+  "height": "3600",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/3b5479dd7cf344fca39df8f4d2b21050",
+  "screenshotResource": "projects/7193177268084455593/files/b4de8c44f8a84a2c91a9d5133a4cdfcc",
+  "localDir": "09_ai_video_studio/SCR-41_ai_video_studio_preview_export"
+}

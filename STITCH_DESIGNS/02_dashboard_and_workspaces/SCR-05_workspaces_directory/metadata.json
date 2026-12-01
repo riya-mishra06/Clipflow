@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-05",
+  "stitchScreenId": "be5e9cf21ac34727a8a397544fa7dd73",
+  "module": "02_dashboard_and_workspaces",
+  "title": "Clipflow - Creator Studio Workspaces (Studio Obsidian)",
+  "specTitle": "Workspaces Directory",
+  "route": "/workspaces",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "2650",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/42ff13c5c674419d81c52638c8ef8f58",
+  "screenshotResource": "projects/7193177268084455593/files/c5705d3f0bb24a738566651b5779d048",
+  "localDir": "02_dashboard_and_workspaces/SCR-05_workspaces_directory"
+}

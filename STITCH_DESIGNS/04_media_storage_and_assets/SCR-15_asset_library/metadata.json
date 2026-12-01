@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-15",
+  "stitchScreenId": "04820950c8b749729310b7f58cd41221",
+  "module": "04_media_storage_and_assets",
+  "title": "Clipflow - Creator Studio Asset Library (Studio Obsidian)",
+  "specTitle": "Clipflow - Creator Studio Asset Library",
+  "route": "/assets",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "2148",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/77bb3b30e3284f1787f0c3d38c3592a7",
+  "screenshotResource": "projects/7193177268084455593/files/9fbb502e5f4d4a1c8f614b0007507f84",
+  "localDir": "04_media_storage_and_assets/SCR-15_asset_library"
+}

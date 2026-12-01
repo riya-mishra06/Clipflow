@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-49",
+  "stitchScreenId": "305f9379a520438f8a9b1cac5c1da756",
+  "module": "11_native_video_editor_audio_motion",
+  "title": "Clipflow - Creator Studio Motion Graphics & Remotion Studio (Studio Obsidian)",
+  "specTitle": "Motion Graphics & Remotion Studio",
+  "route": "/motion",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "2912",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/4203d84bad104267ab2bf88046cb4594",
+  "screenshotResource": "projects/7193177268084455593/files/d43ef7a8589f496f8fd1c62aaf71a694",
+  "localDir": "11_native_video_editor_audio_motion/SCR-49_motion_graphics_remotion_studio"
+}

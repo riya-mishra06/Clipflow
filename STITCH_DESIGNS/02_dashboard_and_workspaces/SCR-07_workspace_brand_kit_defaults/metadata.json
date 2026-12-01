@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-07",
+  "stitchScreenId": "637d57da86044e13a1589c1d0803d98d",
+  "module": "02_dashboard_and_workspaces",
+  "title": "Clipflow - Creator Studio Workspace Brand Kit & Defaults (Studio Obsidian)",
+  "specTitle": "Workspace Brand Kit & Defaults",
+  "route": "/workspaces/[workspaceId]/brand",
+  "parentScreen": "SCR-06 (`/workspaces/[workspaceId]`)",
+  "width": "2560",
+  "height": "4772",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/2e7450bfa19b4469bd08668ecc85a043",
+  "screenshotResource": "projects/7193177268084455593/files/1ffb5c8b8b0a4f5c8a271ea1b9df1319",
+  "localDir": "02_dashboard_and_workspaces/SCR-07_workspace_brand_kit_defaults"
+}

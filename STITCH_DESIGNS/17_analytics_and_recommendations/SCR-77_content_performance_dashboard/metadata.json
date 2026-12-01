@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-77",
+  "stitchScreenId": "3a29e173b13a4cb8939f628ddb9eac24",
+  "module": "17_analytics_and_recommendations",
+  "title": "Clipflow - Creator Studio Content Performance Dashboard",
+  "specTitle": "Content Performance Dashboard",
+  "route": "/analytics",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "3712",
+  "height": "2176",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/7326b92c17134218afd4945e1c3e4a27",
+  "screenshotResource": "projects/7193177268084455593/files/ceab10b3c8c4462b886156dcd8b8d05d",
+  "localDir": "17_analytics_and_recommendations/SCR-77_content_performance_dashboard"
+}

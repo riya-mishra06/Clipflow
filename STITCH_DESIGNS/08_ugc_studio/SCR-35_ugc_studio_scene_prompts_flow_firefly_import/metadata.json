@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-35",
+  "stitchScreenId": "1b506fbc74ef493999594c8198ccdcc9",
+  "module": "08_ugc_studio",
+  "title": "Clipflow - Creator Studio UGC Studio: Scene Prompts & Flow/Firefly Import (Studio Obsidian)",
+  "specTitle": "UGC Studio \u2014 Scene Prompts & Media Generation",
+  "route": "/studio/ugc/[projectId]/generate",
+  "parentScreen": "SCR-33 (`/studio/ugc/[projectId]`)",
+  "width": "2560",
+  "height": "4964",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/3a65578fb4764e32b76c47bd79484c64",
+  "screenshotResource": "projects/7193177268084455593/files/55ceab94713841998c609e35c86ed058",
+  "localDir": "08_ugc_studio/SCR-35_ugc_studio_scene_prompts_flow_firefly_import"
+}

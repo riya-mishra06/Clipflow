@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-37",
+  "stitchScreenId": "c75f8f08937646a9bdee03f8446a13db",
+  "module": "08_ugc_studio",
+  "title": "Clipflow - Creator Studio UGC Studio: Final Assembly & Export (Studio Obsidian)",
+  "specTitle": "UGC Studio \u2014 Final Assembly & Export",
+  "route": "/studio/ugc/[projectId]/export",
+  "parentScreen": "SCR-33 (`/studio/ugc/[projectId]`)",
+  "width": "2560",
+  "height": "2972",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/5b45a12896894c1595135e47778a7f76",
+  "screenshotResource": "projects/7193177268084455593/files/ab4730d9c9694ff091c9dd2d7d25c25c",
+  "localDir": "08_ugc_studio/SCR-37_ugc_studio_final_assembly_export"
+}

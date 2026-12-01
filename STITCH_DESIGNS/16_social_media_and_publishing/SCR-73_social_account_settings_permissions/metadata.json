@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-73",
+  "stitchScreenId": "5f902d423fad489baa7ce9cbe12e1f21",
+  "module": "16_social_media_and_publishing",
+  "title": "Clipflow - Creator Studio Social Account Settings & Permissions (Studio Obsidian)",
+  "specTitle": "Social Account Settings & Permissions",
+  "route": "/social-accounts/[accountId]",
+  "parentScreen": "SCR-72 (`/social-accounts`)",
+  "width": "2560",
+  "height": "2048",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/ef3b6b0a71684cc4a40ff7c316057364",
+  "screenshotResource": "projects/7193177268084455593/files/2ffff23a1986458b852fad12a2fc46ec",
+  "localDir": "16_social_media_and_publishing/SCR-73_social_account_settings_permissions"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-71",
+  "stitchScreenId": "1baf7fb1628641e593d73b2b6aa12193",
+  "module": "15_finance_and_cost_management",
+  "title": "Clipflow - Creator Studio Paid Operation Approvals & Cost Reconciliation (Studio Obsidian)",
+  "specTitle": "Paid Operation Approvals & Reconciliation",
+  "route": "/finance/approvals",
+  "parentScreen": "SCR-68 (`/finance`)",
+  "width": "2560",
+  "height": "4402",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/00e75b59ad754b0b88ec5ad9f27eb2a2",
+  "screenshotResource": "projects/7193177268084455593/files/733f9684d9f44ec7b515a2eaf0cb30fc",
+  "localDir": "15_finance_and_cost_management/SCR-71_paid_operation_approvals_reconciliation"
+}

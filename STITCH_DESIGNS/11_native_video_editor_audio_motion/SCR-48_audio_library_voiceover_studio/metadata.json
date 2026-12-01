@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-48",
+  "stitchScreenId": "457db602f3a64b428d7ac3a3482fa727",
+  "module": "11_native_video_editor_audio_motion",
+  "title": "Clipflow - Creator Studio Audio Library & Voiceover Studio (Studio Obsidian)",
+  "specTitle": "Audio Library & Voiceover Studio",
+  "route": "/audio",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "3262",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/9209bf5b60ea46d8a5ff59c58daf042b",
+  "screenshotResource": "projects/7193177268084455593/files/1a4e14837f4e4237826478ff0cd845da",
+  "localDir": "11_native_video_editor_audio_motion/SCR-48_audio_library_voiceover_studio"
+}

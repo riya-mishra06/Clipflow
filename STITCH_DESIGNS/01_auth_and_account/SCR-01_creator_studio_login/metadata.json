@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-01",
+  "stitchScreenId": "fe65dff7cf79430495713e450ac2a356",
+  "module": "01_auth_and_account",
+  "title": "Clipflow - Creator Studio Login",
+  "specTitle": "Clipflow - Creator Studio Login",
+  "route": "/login",
+  "parentScreen": "None (Public Auth)",
+  "width": "2560",
+  "height": "2048",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/fe65dff7cf79430495713e450ac2a356/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/fe65dff7cf79430495713e450ac2a356/fileEntries/screenshot",
+  "localDir": "01_auth_and_account/SCR-01_creator_studio_login"
+}

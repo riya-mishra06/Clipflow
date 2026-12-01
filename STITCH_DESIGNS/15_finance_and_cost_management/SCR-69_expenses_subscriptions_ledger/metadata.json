@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-69",
+  "stitchScreenId": "a9f53102b76c44e3875f47f31a5f30a5",
+  "module": "15_finance_and_cost_management",
+  "title": "Clipflow - Creator Studio Expenses & Subscriptions Ledger (Studio Obsidian)",
+  "specTitle": "Expenses & Subscriptions Ledger",
+  "route": "/finance/expenses",
+  "parentScreen": "SCR-68 (`/finance`)",
+  "width": "2560",
+  "height": "4206",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/4502206b7612483ea8a6b9255ccf486f",
+  "screenshotResource": "projects/7193177268084455593/files/890fd1675a3847bfbdce57777f01003e",
+  "localDir": "15_finance_and_cost_management/SCR-69_expenses_subscriptions_ledger"
+}

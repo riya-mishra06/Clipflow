@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-13",
+  "stitchScreenId": "5af561465eba4d708ff41c96c964c347",
+  "module": "03_projects_and_workspaces",
+  "title": "Clipflow - Creator Studio Drafts & Revisions",
+  "specTitle": "Clipflow - Creator Studio Drafts & Revisions",
+  "route": "/projects/[id]/drafts",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "2560",
+  "height": "3522",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/5af561465eba4d708ff41c96c964c347/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/5af561465eba4d708ff41c96c964c347/fileEntries/screenshot",
+  "localDir": "03_projects_and_workspaces/SCR-13_drafts_revisions"
+}

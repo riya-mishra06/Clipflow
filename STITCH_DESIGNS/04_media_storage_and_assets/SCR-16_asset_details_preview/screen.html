@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clipflow Studio — Asset Details &amp; Preview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          surface: {
+            DEFAULT: "#111318",
+            dim: "#111318",
+            bright: "#37393f",
+            card: "#1a1b21",
+            input: "#1e1f25",
+            lowest: "#0c0e13"
+          },
+          border: {
+            subtle: "rgba(73, 68, 84, 0.3)",
+            strong: "rgba(73, 68, 84, 0.4)"
+          },
+          primary: {
+            DEFAULT: "#8b5cf6",
+            light: "#d0bcff",
+            dark: "#5516be"
+          },
+          accent: {
+            success: "#4edea3",
+            warning: "#facc15",
+            error: "#ffb4ab",
+            destructive: "#ef4444"
+          }
+        },
+        fontFamily: {
+          sans: ["Plus Jakarta Sans", "sans-serif"],
+          mono: ["Inter", "monospace"]
+        }
+      }
+    }
+  };
+</script>
+<style>
+  body {
+    background-color: #0c0e13;
+    color: #e2e2e9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .tabular-numbers {
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: 'tnum' 1;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #0c0e13; }
+  ::-webkit-scrollbar-thumb { background: #33353a; border-radius: 9999px; }
+</style>
+</head>
+<body class="bg-[#0c0e13] text-[#e2e2e9] antialiased min-h-screen">
+<!-- ==================== 1. UNIFIED APP SHELL: LEFT SIDEBAR (w-60 / 240px) ==================== -->
+<aside class="fixed left-0 top-0 bottom-0 w-60 z-30 bg-[#111318] border-r border-[#494454]/30 flex flex-col justify-between select-none">
+<!-- Top Navigation Structure -->
+<div class="flex flex-col min-h-0 overflow-y-auto">
+<!-- Branding Header -->
+<div class="h-16 px-5 flex items-center gap-3 border-b border-[#494454]/30 shrink-0">
+<div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-violet-600/30">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="text-[15px] font-bold tracking-tight text-white leading-tight">Clipflow</span>
+<span class="text-[10px] font-semibold tracking-widest text-[#a078ff] uppercase">Studio Obsidian</span>
+</div>
+</div>
+<!-- Scrollable Nav Groups -->
+<div class="px-3 py-3 space-y-4 text-[13px]">
+<!-- Group 1: Core -->
+<div>
+<span class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Core</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Dashboard
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            All Projects
+          </a>
+<!-- Active State -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-violet-600 text-white font-medium shadow-md shadow-violet-600/30" href="#">
+<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Asset Library
+          </a>
+</div>
+</div>
+<!-- Group 2: Production & Studios -->
+<div>
+<span class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Production &amp; Studios</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Native Video Editor
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Drafts &amp; Revisions
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Reference Library
+          </a>
+</div>
+</div>
+<!-- Group 3: AI & Growth -->
+<div>
+<span class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">AI &amp; Growth</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            AI Production Assistant
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Trend Discovery
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Hook &amp; Caption Gen
+          </a>
+</div>
+</div>
+<!-- Group 4: Distribution & Business -->
+<div>
+<span class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Distribution &amp; Business</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Campaign Explorer
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Saved Campaigns
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Submissions Tracker
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Earnings &amp; Invoices
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Calendar &amp; Schedule
+          </a>
+</div>
+</div>
+<!-- Group 5: System & Learning -->
+<div>
+<span class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">System &amp; Learning</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Learning Hub
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Editing Toolkit
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Notifications
+          </a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#cbc3d7] hover:bg-[#1a1b21] hover:text-white transition-colors" href="#">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+            Account Settings
+          </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Footer: Marcus Vance Lockup -->
+<div class="p-3 border-t border-[#494454]/30 bg-[#111318] shrink-0">
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl p-2.5 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-violet-600 to-[#4edea3] flex items-center justify-center font-bold text-white text-xs shrink-0 ring-1 ring-violet-500/40">
+        MV
+      </div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-xs font-semibold text-white truncate leading-tight">Marcus Vance</span>
+<span class="text-[11px] text-[#958ea0] truncate leading-tight">@marcus.ugc</span>
+</div>
+<button class="text-[#958ea0] hover:text-white p-1 rounded transition-colors" title="Switch profile">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 9l4-4 4 4m0 6l-4 4-4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</aside>
+<!-- ==================== 2. STICKY TOP HEADER (h-16 / 64px, left-60) ==================== -->
+<header class="fixed top-0 left-60 right-0 h-16 z-20 bg-[#111318]/90 backdrop-blur border-b border-[#494454]/30 flex items-center justify-between px-8 select-none">
+<!-- Left: Breadcrumb & Workspace Pill -->
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-2 text-xs text-[#958ea0]">
+<a class="hover:text-white transition-colors" href="#">Dashboard</a>
+<span class="text-[#494454]">/</span>
+<a class="hover:text-white transition-colors" href="#">Asset Library</a>
+<span class="text-[#494454]">/</span>
+<span class="text-white font-medium flex items-center gap-1.5">
+        Asset Details
+        <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+</span>
+</nav>
+<div class="h-4 w-px bg-[#494454]/40"></div>
+<!-- Workspace Switcher Pill -->
+<button class="px-2.5 py-1 rounded-full bg-[#1e1f25] border border-[#494454]/40 hover:border-[#8b5cf6]/50 text-xs font-medium text-white flex items-center gap-1.5 transition-all">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>Creator Studio</span>
+<svg class="w-3 h-3 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 10l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Right: Search, Active Jobs, Bell, User Avatar -->
+<div class="flex items-center gap-3">
+<!-- Cmd+K Global Search -->
+<div class="relative w-64">
+<input class="w-full h-8 pl-8 pr-3 text-xs bg-[#1e1f25] border border-[#494454]/40 rounded-lg text-white placeholder-[#958ea0] focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-colors" placeholder="Search assets, codecs... (⌘K)" type="text"/>
+<svg class="w-3.5 h-3.5 text-[#958ea0] absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<!-- Active Background Jobs Indicator -->
+<div class="px-2.5 py-1 rounded-full bg-[#1a1b21] border border-[#494454]/30 flex items-center gap-1.5 text-xs text-[#cbc3d7]">
+<span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+<span class="tabular-numbers font-medium text-white">2</span> Active Jobs
+    </div>
+<!-- Notifications Button -->
+<button class="w-8 h-8 rounded-lg bg-[#1a1b21] border border-[#494454]/30 hover:border-[#958ea0] text-[#cbc3d7] hover:text-white flex items-center justify-center relative transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+</button>
+<!-- Avatar -->
+<div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-violet-600 to-[#4edea3] flex items-center justify-center text-white text-xs font-bold ring-1 ring-[#494454]/40">
+      MV
+    </div>
+</div>
+</header>
+<!-- ==================== 3. MAIN WORKSTATION CONTAINER ==================== -->
+<div class="pl-60 pt-16 min-h-screen bg-[#0c0e13]">
+<main class="max-w-[1600px] mx-auto p-8 space-y-6">
+<!-- Top Action & Navigation Rail -->
+<div class="space-y-4">
+<!-- Back Link -->
+<a class="inline-flex items-center gap-1.5 text-xs text-[#958ea0] hover:text-white transition-colors group" href="#">
+<svg class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Back to Asset Library</span>
+</a>
+<!-- Title & High-Level Actions Deck -->
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<!-- Asset Title & Status Badges -->
+<div class="space-y-2">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h1 class="text-xl font-bold tracking-tight text-white">gta_raw_footage_01.mp4</h1>
+<button class="p-1 rounded bg-[#1e1f25] border border-[#494454]/30 text-[#958ea0] hover:text-white transition-colors" onclick="navigator.clipboard.writeText('gta_raw_footage_01.mp4')" title="Copy Filename">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<div class="flex items-center gap-2 flex-wrap text-xs">
+<!-- Format Badge -->
+<span class="px-2.5 py-0.5 rounded-full bg-[#1e1f25] border border-[#494454]/40 text-[#cbc3d7] font-medium flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              Video • MP4
+            </span>
+<!-- Resolution & Codec Badge -->
+<span class="px-2.5 py-0.5 rounded-full bg-[#1e1f25] border border-[#494454]/40 text-[#cbc3d7] font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
+              1080p60 • ProRes Raw Cut
+            </span>
+<!-- In-Use Badge -->
+<span class="px-2.5 py-0.5 rounded-full bg-[#4f319c]/30 border border-[#8b5cf6]/40 text-[#d0bcff] font-medium flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              Linked: GTA Funny Moments — Ep 01
+            </span>
+<!-- Cloud Sync Badge -->
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-[#4edea3] font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4edea3] animate-pulse"></span>
+              Cloud Synced • 100%
+            </span>
+</div>
+</div>
+<!-- Top Action Buttons -->
+<div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+<!-- Secondary Action: Link to Project -->
+<button class="h-10 px-4 rounded-lg bg-[#1e1f25] hover:bg-[#282a2f] border border-[#494454]/40 text-xs font-medium text-white flex items-center gap-2 transition-all">
+<svg class="w-4 h-4 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Link to Project</span>
+</button>
+<!-- Single Primary Button: Download Asset (40px height, 8px radius, gradient) -->
+<button class="h-10 px-5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-semibold hover:brightness-110 shadow-lg shadow-violet-600/25 flex items-center gap-2 transition-all">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Download Asset (<span class="tabular-numbers">842 MB</span>)</span>
+</button>
+<!-- Delete Asset Button with in-use status badge -->
+<button class="h-10 px-3 rounded-lg bg-[#1e1f25] hover:bg-red-950/40 border border-red-500/30 text-[#ffb4ab] text-xs font-medium flex items-center gap-1.5 transition-all" title="Asset referenced in 2 active projects">
+<svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Delete</span>
+</button>
+</div>
+</div>
+<!-- Subpage Tabs Navigation -->
+<div class="flex items-center gap-1 border-b border-[#494454]/30 text-xs">
+<button class="px-4 py-2.5 border-b-2 border-violet-500 text-white font-medium flex items-center gap-2">
+<svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Preview &amp; Metadata</span>
+</button>
+<button class="px-4 py-2.5 text-[#958ea0] hover:text-white font-medium flex items-center gap-2 transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Transcript</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-[#1e1f25] text-violet-300">AI Synced</span>
+</button>
+<button class="px-4 py-2.5 text-[#958ea0] hover:text-white font-medium flex items-center gap-2 transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Quick Process (Trim / Aspect / Thumbnail / Proxy)</span>
+</button>
+</div>
+</div>
+<!-- ==================== DUAL WORKSPACE COLUMNS (~2/3 and ~1/3) ==================== -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- ==================== LEFT COLUMN (~68% / 8 cols) ==================== -->
+<div class="lg:col-span-8 space-y-6">
+<!-- 1. Letterboxed Media Preview Player Unit -->
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl overflow-hidden shadow-xl flex flex-col">
+<!-- Letterbox Canvas Deck (16:9 Aspect with bg-[#0c0e13]) -->
+<div class="relative w-full aspect-video bg-[#0c0e13] overflow-hidden flex items-center justify-center select-none group">
+<!-- Poster Frame (Simulated 4K frame) -->
+<img alt="Cinematic gameplay preview" class="w-full h-full object-contain bg-[#0c0e13]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjpvEUtfZxcefB4_7ruFC_tcF28oVGsSDUlxIKn5ejApPZ-iw-Z-YT0JDChSRVJa5SVQlJfmqM_aisSAB9Fz093Z4VEcb7OZNXEcLhLbqBUkLEpTFh4-ibtH7dPSaJCs8gIZA8K0bztNGge0XjeIBgqDS3goVC7ilh3gDRWFVfLq0ydl_0akKGAVriwzEXvVz9UfW4F3BSSaxIowdPwjIaEYxMwyIOEA_8R7eDq6tOsT0gv6zyNZ1hvhKq1jM93w"/>
+<!-- Camera Metadata Overlay Badges (Top) -->
+<div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-10">
+<span class="px-2.5 py-1 rounded bg-[#0c0e13]/85 backdrop-blur border border-[#494454]/40 text-xs font-medium text-white flex items-center gap-1.5 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-violet-400"></span>
+<span class="tabular-numbers">1080p60 • AVC1 • 59.94 fps</span>
+</span>
+<span class="px-2.5 py-1 rounded bg-[#0c0e13]/85 backdrop-blur border border-[#494454]/40 text-xs font-medium text-[#958ea0] shadow-sm tabular-numbers">
+                02:45 / 18:42 Preview Buffer
+              </span>
+</div>
+<!-- Active Tagged Cue Pip Inside Viewport -->
+<div class="absolute bottom-4 left-4 z-10 px-2.5 py-1 rounded bg-[#0c0e13]/90 backdrop-blur border border-[#494454]/40 text-xs text-white flex items-center gap-2 shadow-md">
+<span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-ping"></span>
+<span class="tabular-numbers font-semibold text-violet-300">02:15</span>
+<span class="text-[#cbc3d7]">Highway cruiser cut</span>
+</div>
+<!-- Center Play Button Overlay -->
+<button class="absolute z-10 w-16 h-16 rounded-full bg-violet-600/90 text-white flex items-center justify-center hover:bg-violet-600 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-violet-600/40">
+<svg class="w-8 h-8 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+</button>
+</div>
+<!-- Custom Studio Video Control Toolbar -->
+<div class="bg-[#111318] p-4 border-t border-[#494454]/30 space-y-2 select-none">
+<!-- Timeline Scrub Bar with Markers -->
+<div class="relative w-full h-4 flex items-center cursor-pointer group/scrub">
+<!-- Scrub Background Track -->
+<div class="w-full h-1.5 bg-[#1e1f25] rounded-full overflow-hidden relative">
+<!-- Buffer Bar (42%) -->
+<div class="absolute top-0 left-0 bottom-0 w-[42%] bg-[#37393f] rounded-full"></div>
+<!-- Play Progress Bar (12.1% -> 02:15/18:42) -->
+<div class="absolute top-0 left-0 bottom-0 w-[12.1%] bg-violet-500 rounded-full"></div>
+</div>
+<!-- Interactive Playhead Knob -->
+<div class="absolute left-[12.1%] -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-violet-400 shadow-md ring-4 ring-violet-600/30 transition-transform group-hover/scrub:scale-125"></div>
+<!-- Timestamp Pin 1 (02:15 = 12.1%) -->
+<div class="absolute left-[12.1%] -top-1 w-1.5 h-3.5 rounded-sm bg-violet-400 -translate-x-1/2 hover:scale-125 transition-transform" title="Marker: Police spawn (02:15)"></div>
+<!-- Timestamp Pin 2 (07:42 = 41.2%) -->
+<div class="absolute left-[41.2%] -top-1 w-1.5 h-3.5 rounded-sm bg-[#4edea3] -translate-x-1/2 hover:scale-125 transition-transform" title="Marker: NPC Dialogue (07:42)"></div>
+<!-- Timestamp Pin 3 (12:30 = 66.8%) -->
+<div class="absolute left-[66.8%] -top-1 w-1.5 h-3.5 rounded-sm bg-[#d0bcff] -translate-x-1/2 hover:scale-125 transition-transform" title="Marker: Drift escape (12:30)"></div>
+</div>
+<!-- Playback Control Strip -->
+<div class="flex items-center justify-between pt-1 flex-wrap gap-2 text-xs">
+<!-- Left: Play/Pause, -10s, +15s, Timecode -->
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-lg hover:bg-[#1a1b21] text-white flex items-center justify-center transition-colors">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-[#1a1b21] text-[#cbc3d7] hover:text-white flex items-center justify-center transition-colors" title="Rewind 10s">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.333 4zM4.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0011 16V8a1 1 0 00-1.6-.8l-5.334 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-[#1a1b21] text-[#cbc3d7] hover:text-white flex items-center justify-center transition-colors" title="Forward 15s">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11.933 12.8a1 1 0 000-1.6L6.6 7.2A1 1 0 005 8v8a1 1 0 001.6.8l5.333-4zM19.933 12.8a1 1 0 000-1.6l-5.333-4A1 1 0 0013 8v8a1 1 0 001.6.8l5.333-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="h-4 w-px bg-[#494454]/40 mx-1"></div>
+<div class="tabular-numbers text-white font-medium text-xs">
+                  02:15 <span class="text-[#958ea0]">/ 18:42</span>
+</div>
+</div>
+<!-- Right: Volume, Speed, Aspect Overlay Guide, Fullscreen -->
+<div class="flex items-center gap-2">
+<!-- Volume Group -->
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-[#1a1b21]">
+<svg class="w-3.5 h-3.5 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<div class="w-14 h-1 bg-[#1e1f25] rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-[#cbc3d7]"></div>
+</div>
+</div>
+<!-- Speed Pill -->
+<button class="px-2 py-1 rounded bg-[#1a1b21] hover:bg-[#1e1f25] text-white font-medium tabular-numbers transition-colors">
+                  1.0x
+                </button>
+<!-- 9:16 Aspect Overlay Guides Toggle -->
+<button class="px-2 py-1 rounded bg-[#1a1b21] hover:bg-[#1e1f25] text-[#cbc3d7] hover:text-white flex items-center gap-1 transition-colors" title="Toggle 9:16 vertical safe guide overlay">
+<svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>9:16 Guides</span>
+</button>
+<!-- Fullscreen -->
+<button class="w-8 h-8 rounded-lg hover:bg-[#1a1b21] text-white flex items-center justify-center transition-colors" title="Toggle Fullscreen">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Timestamp Notes / Clip Markers Deck -->
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h2 class="text-sm font-bold text-white tracking-tight">Timestamp Notes &amp; Clip Markers</h2>
+<span class="px-2 py-0.5 rounded-full bg-[#1e1f25] border border-[#494454]/30 text-violet-300 text-[11px] font-medium tabular-numbers">3 markers</span>
+</div>
+<button class="h-8 px-3 rounded-lg bg-[#1e1f25] hover:bg-[#282a2f] border border-[#494454]/40 text-xs text-white font-medium flex items-center gap-1.5 transition-colors">
+<svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Add Marker</span>
+</button>
+</div>
+<!-- Markers List -->
+<div class="space-y-2.5">
+<!-- Marker 1 -->
+<div class="p-3.5 rounded-lg bg-[#111318] border border-[#494454]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:border-[#8b5cf6]/40 transition-colors">
+<div class="flex items-start gap-3 min-w-0">
+<button class="px-2.5 py-1 rounded bg-violet-600/30 border border-violet-500/40 text-violet-300 tabular-numbers font-semibold text-xs tracking-wider shrink-0 hover:bg-violet-600 hover:text-white transition-colors">
+                  02:15
+                </button>
+<div class="min-w-0">
+<p class="text-xs text-white font-medium leading-snug">Highway cruiser cut — Unexpected police cruiser spawn on highway overpass. High reaction hook value.</p>
+<div class="flex items-center gap-2 mt-1 text-[11px] text-[#958ea0]">
+<span class="text-violet-400">#PoliceChase</span>
+<span>•</span>
+<span>Tagged by Marcus Vance</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 self-end sm:self-center">
+<button class="px-2.5 py-1 rounded bg-[#1e1f25] hover:bg-[#282a2f] text-xs text-white flex items-center gap-1 transition-colors">
+<svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Jump</span>
+</button>
+<button class="p-1.5 rounded hover:bg-[#1e1f25] text-[#958ea0] hover:text-white transition-colors" title="Edit marker">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="p-1.5 rounded hover:bg-red-950/40 text-[#958ea0] hover:text-red-400 transition-colors" title="Delete marker">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+<!-- Marker 2 -->
+<div class="p-3.5 rounded-lg bg-[#111318] border border-[#494454]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:border-[#8b5cf6]/40 transition-colors">
+<div class="flex items-start gap-3 min-w-0">
+<button class="px-2.5 py-1 rounded bg-[#4edea3]/20 border border-[#4edea3]/30 text-[#4edea3] tabular-numbers font-semibold text-xs tracking-wider shrink-0 hover:bg-[#4edea3] hover:text-black transition-colors">
+                  07:42
+                </button>
+<div class="min-w-0">
+<p class="text-xs text-white font-medium leading-snug">NPC dialogue glitch with sound distortion. Best punchline dialogue for subtitle pass.</p>
+<div class="flex items-center gap-2 mt-1 text-[11px] text-[#958ea0]">
+<span class="text-[#4edea3]">#FunnyMoments</span>
+<span>•</span>
+<span>Tagged by Marcus Vance</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 self-end sm:self-center">
+<button class="px-2.5 py-1 rounded bg-[#1e1f25] hover:bg-[#282a2f] text-xs text-white flex items-center gap-1 transition-colors">
+<svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Jump</span>
+</button>
+<button class="p-1.5 rounded hover:bg-[#1e1f25] text-[#958ea0] hover:text-white transition-colors" title="Edit marker">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="p-1.5 rounded hover:bg-red-950/40 text-[#958ea0] hover:text-red-400 transition-colors" title="Delete marker">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+<!-- Marker 3 -->
+<div class="p-3.5 rounded-lg bg-[#111318] border border-[#494454]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:border-[#8b5cf6]/40 transition-colors">
+<div class="flex items-start gap-3 min-w-0">
+<button class="px-2.5 py-1 rounded bg-[#d0bcff]/20 border border-[#d0bcff]/30 text-[#d0bcff] tabular-numbers font-semibold text-xs tracking-wider shrink-0 hover:bg-[#d0bcff] hover:text-black transition-colors">
+                  12:30
+                </button>
+<div class="min-w-0">
+<p class="text-xs text-white font-medium leading-snug">High-speed drift escape through alleyway. Recommended 9:16 vertical crop for TikTok viral hook.</p>
+<div class="flex items-center gap-2 mt-1 text-[11px] text-[#958ea0]">
+<span class="text-[#d0bcff]">#Gaming</span>
+<span>•</span>
+<span>Tagged by Marcus Vance</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 self-end sm:self-center">
+<button class="px-2.5 py-1 rounded bg-[#1e1f25] hover:bg-[#282a2f] text-xs text-white flex items-center gap-1 transition-colors">
+<svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Jump</span>
+</button>
+<button class="p-1.5 rounded hover:bg-[#1e1f25] text-[#958ea0] hover:text-white transition-colors" title="Edit marker">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="p-1.5 rounded hover:bg-red-950/40 text-[#958ea0] hover:text-red-400 transition-colors" title="Delete marker">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Source Information & Ingestion Provenance Deck -->
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h2 class="text-sm font-bold text-white tracking-tight">Source Information &amp; Ingestion</h2>
+</div>
+<button class="h-8 px-3 rounded-lg bg-[#1e1f25] hover:bg-[#282a2f] border border-[#494454]/40 text-xs text-[#cbc3d7] hover:text-white transition-colors">
+              Edit Provenance
+            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 bg-[#111318] p-4 rounded-lg border border-[#494454]/30 text-xs">
+<div class="space-y-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Source Type</span>
+<p class="text-white font-medium">Stream VOD Extraction (Twitch Partner)</p>
+</div>
+<div class="space-y-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Original Source URL</span>
+<a class="text-violet-400 hover:underline flex items-center gap-1 font-mono truncate" href="https://twitch.tv/videos/2281940182" target="_blank">
+<span class="truncate">https://twitch.tv/videos/2281940182</span>
+<svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+<div class="space-y-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Content Creator</span>
+<p class="text-white font-medium">Marcus Vance (@marcus.ugc)</p>
+</div>
+<div class="space-y-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Date Collected</span>
+<p class="text-white tabular-numbers">Oct 22, 2024 at 14:18 EST</p>
+</div>
+<div class="space-y-1 md:col-span-2 pt-2 border-t border-[#494454]/30">
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">License &amp; Usage Rights</span>
+<p class="text-[#4edea3] font-medium flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                Creator Permitted • Commercial Usage Allowed for Whop Campaign
+              </p>
+</div>
+<div class="space-y-1 md:col-span-2">
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Usage Restrictions</span>
+<p class="text-[#cbc3d7] bg-[#1a1b21] p-2.5 rounded border border-[#494454]/30">
+                Do not reuse sponsor bumper sequence (<span class="tabular-numbers">00:00–00:15</span>). Twitch broadcaster music track in background requires SFX isolation pass before final export.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== RIGHT COLUMN (~32% / 4 cols) ==================== -->
+<div class="lg:col-span-4 space-y-6">
+<!-- 1. FFprobe Technical Metadata Panel -->
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between pb-2 border-b border-[#494454]/30">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h3 class="text-sm font-bold text-white tracking-tight">FFprobe Inspection</h3>
+</div>
+<span class="text-[10px] px-2 py-0.5 rounded bg-[#1e1f25] border border-[#494454]/40 font-mono text-[#958ea0]">ffprobe 6.1-static</span>
+</div>
+<!-- Stream #0:0 (Video) -->
+<div class="space-y-2">
+<div class="flex items-center gap-1.5 text-xs font-semibold text-violet-300">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Stream #0:0 — Video</span>
+</div>
+<div class="bg-[#111318] p-3 rounded-lg border border-[#494454]/30 text-xs space-y-1.5">
+<div class="flex justify-between"><span class="text-[#958ea0]">Codec</span><span class="text-white font-medium">H.264 / AVC High @ L4.2</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Color Space</span><span class="text-white font-medium">BT.709 (1-1-1)</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Pixel Format</span><span class="text-white font-mono">yuv420p</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Resolution</span><span class="text-white font-medium tabular-numbers">1920 × 1080 (Full HD)</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Aspect Ratio</span><span class="text-white font-medium tabular-numbers">16:9 (DAR)</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Bitrate</span><span class="text-white font-medium tabular-numbers">42.5 Mbps CBR</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Framerate</span><span class="text-white font-medium tabular-numbers">59.940 fps constant</span></div>
+</div>
+</div>
+<!-- Stream #0:1 (Audio) -->
+<div class="space-y-2">
+<div class="flex items-center gap-1.5 text-xs font-semibold text-[#4edea3]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-3-9v6m-3-4v2m12-4v6m3-8v10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Stream #0:1 — Audio</span>
+</div>
+<div class="bg-[#111318] p-3 rounded-lg border border-[#494454]/30 text-xs space-y-1.5">
+<div class="flex justify-between"><span class="text-[#958ea0]">Codec</span><span class="text-white font-medium">AAC LC (Low Complexity)</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Sampling Rate</span><span class="text-white font-medium tabular-numbers">48,000 Hz</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Channels</span><span class="text-white font-medium">Stereo (2.0)</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Bitrate</span><span class="text-white font-medium tabular-numbers">320 kbps</span></div>
+</div>
+</div>
+<!-- Container & Filesystem -->
+<div class="space-y-2">
+<div class="flex items-center gap-1.5 text-xs font-semibold text-[#cbc3d7]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Container &amp; Filesystem</span>
+</div>
+<div class="bg-[#111318] p-3 rounded-lg border border-[#494454]/30 text-xs space-y-1.5">
+<div class="flex justify-between"><span class="text-[#958ea0]">Format</span><span class="text-white font-medium">MPEG-4 ISO/IEC 14496-14</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">File Size</span><span class="text-white font-medium tabular-numbers">842.4 MB (883,312,640 bytes)</span></div>
+<div class="flex justify-between"><span class="text-[#958ea0]">Duration</span><span class="text-white font-mono tabular-numbers">00:18:42.15</span></div>
+<div class="flex flex-col gap-0.5 pt-1">
+<span class="text-[#958ea0]">Storage Key</span>
+<span class="text-violet-300 font-mono text-[11px] truncate bg-[#1e1f25] px-1.5 py-0.5 rounded">s3://clipflow-raw-vault/gaming/ws-09/2024/10/gta_raw_01.mp4</span>
+</div>
+<div class="flex justify-between pt-1"><span class="text-[#958ea0]">MD5 Checksum</span><span class="text-white font-mono text-[11px]">9f8e4a7b2c1d0e5f...</span></div>
+</div>
+</div>
+</div>
+<!-- 2. Linked Projects & Timeline Scenes List (1px dividers) -->
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h3 class="text-sm font-bold text-white tracking-tight">Linked Timelines</h3>
+<span class="px-2 py-0.5 rounded-full bg-[#1e1f25] text-violet-300 text-[10px] font-medium tabular-numbers">2</span>
+</div>
+<button class="p-1 rounded bg-[#1e1f25] hover:bg-[#282a2f] text-violet-400 hover:text-violet-300 transition-colors" title="Link to another project">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<div class="divide-y divide-[#494454]/30 bg-[#111318] rounded-lg border border-[#494454]/30 overflow-hidden text-xs">
+<!-- Project 1 -->
+<div class="p-3 hover:bg-[#1a1b21] transition-colors space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-white truncate max-w-[200px]">GTA Funny Moments — Ep 01</span>
+<span class="px-2 py-0.5 rounded-full bg-emerald-950/50 border border-emerald-500/30 text-[#4edea3] text-[10px] font-medium">In Production</span>
+</div>
+<div class="flex items-center justify-between text-[11px] text-[#958ea0]">
+<span>3 cuts referencing this raw master</span>
+<span class="tabular-numbers">Cuts @ 02:15, 07:42, 12:30</span>
+</div>
+<div class="pt-1 flex items-center justify-between">
+<span class="text-[10px] text-[#958ea0]">Editor: Marcus Vance</span>
+<a class="text-violet-400 hover:text-violet-300 font-medium flex items-center gap-1" href="#">
+<span>Open in Studio</span>
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="p-3 hover:bg-[#1a1b21] transition-colors space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-white truncate max-w-[200px]">NovaEnergy UGC Hook Test</span>
+<span class="px-2 py-0.5 rounded-full bg-amber-950/50 border border-amber-500/30 text-amber-300 text-[10px] font-medium">Scripting</span>
+</div>
+<div class="flex items-center justify-between text-[11px] text-[#958ea0]">
+<span>B-roll scene 02 (drift reaction sequence)</span>
+<span class="tabular-numbers">Cut @ 12:30</span>
+</div>
+<div class="pt-1 flex items-center justify-between">
+<span class="text-[10px] text-[#958ea0]">Editor: Sarah Jenkins</span>
+<a class="text-violet-400 hover:text-violet-300 font-medium flex items-center gap-1" href="#">
+<span>Open in Studio</span>
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Asset Tags & Collections -->
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl p-5 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h3 class="text-sm font-bold text-white tracking-tight">Tags</h3>
+</div>
+<button class="px-2 py-1 rounded bg-[#1e1f25] hover:bg-[#282a2f] text-violet-400 text-xs font-medium flex items-center gap-1 transition-colors">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Add Tag</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-[#111318] border border-[#494454]/40 text-[#cbc3d7] text-xs flex items-center gap-1.5 group hover:border-violet-500/50 transition-colors">
+              #GTA
+              <button class="text-[#958ea0] hover:text-red-400 transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-[#111318] border border-[#494454]/40 text-[#cbc3d7] text-xs flex items-center gap-1.5 group hover:border-violet-500/50 transition-colors">
+              #RawFootage
+              <button class="text-[#958ea0] hover:text-red-400 transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-[#111318] border border-[#494454]/40 text-[#cbc3d7] text-xs flex items-center gap-1.5 group hover:border-violet-500/50 transition-colors">
+              #Gaming
+              <button class="text-[#958ea0] hover:text-red-400 transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-[#111318] border border-[#494454]/40 text-[#cbc3d7] text-xs flex items-center gap-1.5 group hover:border-violet-500/50 transition-colors">
+              #FunnyMoments
+              <button class="text-[#958ea0] hover:text-red-400 transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-[#111318] border border-[#494454]/40 text-[#cbc3d7] text-xs flex items-center gap-1.5 group hover:border-violet-500/50 transition-colors">
+              #Whop
+              <button class="text-[#958ea0] hover:text-red-400 transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-[#111318] border border-[#494454]/40 text-[#cbc3d7] text-xs flex items-center gap-1.5 group hover:border-violet-500/50 transition-colors">
+              #1080p60
+              <button class="text-[#958ea0] hover:text-red-400 transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-[#111318] border border-[#494454]/40 text-[#cbc3d7] text-xs flex items-center gap-1.5 group hover:border-violet-500/50 transition-colors">
+              #PoliceChase
+              <button class="text-[#958ea0] hover:text-red-400 transition-colors"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+</span>
+</div>
+</div>
+<!-- 4. Quick Utilities & Danger Zone -->
+<div class="bg-[#1a1b21] border border-[#494454]/30 rounded-xl p-5 space-y-4">
+<span class="text-[10px] font-bold uppercase tracking-wider text-[#958ea0]">Studio Utilities</span>
+<div class="space-y-2">
+<!-- Utility 1: Vertical Crop -->
+<button class="w-full px-3.5 py-2.5 rounded-lg bg-[#111318] hover:bg-[#1e1f25] border border-[#494454]/30 text-white text-xs font-medium flex items-center justify-between transition-colors">
+<span class="flex items-center gap-2">
+<svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Generate 9:16 Vertical Crop</span>
+</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-violet-600/30 text-violet-300 font-semibold">AI Hook</span>
+</button>
+<!-- Utility 2: Export Markers EDL/XML -->
+<button class="w-full px-3.5 py-2.5 rounded-lg bg-[#111318] hover:bg-[#1e1f25] border border-[#494454]/30 text-white text-xs font-medium flex items-center justify-between transition-colors">
+<span class="flex items-center gap-2">
+<svg class="w-4 h-4 text-[#4edea3]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Export Markers (EDL / XML)</span>
+</span>
+<svg class="w-3.5 h-3.5 text-[#958ea0]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Utility 3: Move to Folder -->
+<button class="w-full px-3.5 py-2.5 rounded-lg bg-[#111318] hover:bg-[#1e1f25] border border-[#494454]/30 text-white text-xs font-medium flex items-center justify-between transition-colors">
+<span class="flex items-center gap-2">
+<svg class="w-4 h-4 text-[#cbc3d7]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Move to Folder...</span>
+</span>
+<span class="text-[#958ea0] text-[11px]">Raw / S04</span>
+</button>
+</div>
+<!-- Danger Zone with Explicit In-Use Warning -->
+<div class="pt-3 border-t border-[#494454]/30 space-y-2">
+<span class="text-[10px] font-bold uppercase tracking-wider text-red-400">Danger Zone</span>
+<div class="p-2.5 rounded-lg bg-red-950/20 border border-red-500/30 text-xs space-y-1.5">
+<div class="flex items-center gap-1.5 text-red-400 font-semibold">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Protected Asset</span>
+</div>
+<p class="text-[11px] text-[#cbc3d7] leading-relaxed">
+                Referenced in <span class="text-white font-semibold">2 active project timelines</span>. Archiving will detach proxies without deleting raw storage vault files.
+              </p>
+</div>
+<button class="w-full px-3 py-2 rounded-lg bg-[#1e1f25] hover:bg-red-950/40 border border-red-500/30 text-red-300 hover:text-red-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+<svg class="w-3.5 h-3.5 text-red-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Delete Asset from Library</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

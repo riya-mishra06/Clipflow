@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-52",
+  "stitchScreenId": "643173536e8649f095a2218d0127437a",
+  "module": "12_templates_and_exports",
+  "title": "Clipflow - Creator Studio Template Editor & Versioning (Studio Obsidian)",
+  "specTitle": "Template Editor & Versioning",
+  "route": "/templates/[templateId]",
+  "parentScreen": "SCR-51 (`/templates`)",
+  "width": "2560",
+  "height": "4240",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/f688d430d5a343aa801f1ec4aaa60075",
+  "screenshotResource": "projects/7193177268084455593/files/ff7b2aee440d434c97db364ef3cc36f2",
+  "localDir": "12_templates_and_exports/SCR-52_template_editor_versioning"
+}

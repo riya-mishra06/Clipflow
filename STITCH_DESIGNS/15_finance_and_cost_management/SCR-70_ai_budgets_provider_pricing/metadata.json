@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-70",
+  "stitchScreenId": "ad9b8b32e45c409a947292bbcf8a3418",
+  "module": "15_finance_and_cost_management",
+  "title": "Clipflow - Creator Studio AI Budgets & Provider Pricing (Studio Obsidian)",
+  "specTitle": "AI Budgets & Provider Pricing",
+  "route": "/finance/budgets",
+  "parentScreen": "SCR-68 (`/finance`)",
+  "width": "2560",
+  "height": "4726",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/a042d55b9f47428ba1ac731e5f732510",
+  "screenshotResource": "projects/7193177268084455593/files/6c2566d8536f4052bf274ec16e95b4e7",
+  "localDir": "15_finance_and_cost_management/SCR-70_ai_budgets_provider_pricing"
+}

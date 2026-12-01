@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-43",
+  "stitchScreenId": "a87bedaec80e415e8fd3222f38def301",
+  "module": "10_reference_studio",
+  "title": "Clipflow - Creator Studio Reference Studio: Media Upload & Extraction (Studio Obsidian)",
+  "specTitle": "Reference Studio \u2014 Media Upload & Extraction",
+  "route": "/studio/reference/[projectId]",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "2560",
+  "height": "4318",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/2f3dd3b0a2b44053ae8188b7d1c8c696",
+  "screenshotResource": "projects/7193177268084455593/files/52cf7f2b169d49e38b8b8d7add714d49",
+  "localDir": "10_reference_studio/SCR-43_reference_studio_media_upload_extraction"
+}

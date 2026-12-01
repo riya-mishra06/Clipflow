@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#cbc3d7", "primary-fixed-dim": "#d0bcff", "on-tertiary-fixed": "#002113", "on-tertiary": "#003824", "surface-container-high": "#282a2f", "surface-variant": "#33353a", "surface-container-lowest": "#0c0e13", "surface-dim": "#111318", "on-surface": "#e2e2e9", "surface-container-highest": "#33353a", "inverse-surface": "#e2e2e9", "tertiary-container": "#00a572", "secondary-container": "#4f319c", "surface-bright": "#37393f", "on-primary-fixed": "#23005c", "on-background": "#e2e2e9", "on-tertiary-container": "#00311f", "outline-variant": "#494454", "on-primary-fixed-variant": "#5516be", "primary": "#d0bcff", "surface-container-low": "#1a1b21", "on-tertiary-fixed-variant": "#005236", "on-secondary": "#381385", "on-primary": "#3c0091", "on-error-container": "#ffdad6", "on-secondary-fixed-variant": "#4f319c", "on-error": "#690005", "secondary": "#cebdff", "error-container": "#93000a", "secondary-fixed": "#e8ddff", "inverse-primary": "#6d3bd7", "tertiary": "#4edea3", "tertiary-fixed": "#6ffbbe", "on-secondary-container": "#bea8ff", "on-secondary-fixed": "#21005e", "surface-tint": "#d0bcff", "inverse-on-surface": "#2e3036", "error": "#ffb4ab", "tertiary-fixed-dim": "#4edea3", "surface-container": "#1e1f25", "primary-fixed": "#e9ddff", "on-primary-container": "#340080", "outline": "#958ea0", "secondary-fixed-dim": "#cebdff", "background": "#111318", "surface": "#111318", "primary-container": "#a078ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "space-md": "1rem", "gutter-mobile": "1rem", "space-2xs": "0.25rem", "space-sm": "0.75rem", "gutter": "1.5rem", "margin": "2rem", "space-xl": "2rem", "margin-mobile": "1rem", "space-2xl": "3rem", "space-xs": "0.5rem" }, "fontFamily": { "label-md": ["Inter"], "title-lg": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "display-lg": ["Plus Jakarta Sans"], "code-timecode": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "title-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"] }, "fontSize": { "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }], "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "code-timecode": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" }], "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }] } } } }</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low border-r border-outline-variant/40 z-50 flex flex-col justify-between"><div class="flex flex-col h-full overflow-hidden"><div class="h-16 flex items-center px-space-md border-b border-outline-variant/30 flex-shrink-0"><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined text-[20px]">auto_videocam</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface leading-none">Clipflow</span><span class="font-label-sm text-label-sm text-outline tracking-wider uppercase leading-none mt-1">Creator Studio</span></div></div></div><nav class="flex-1 overflow-y-auto px-space-xs py-space-sm space-y-space-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><div class="space-y-1"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-1">Core</span><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-sm text-body-sm">Dashboard</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">workspaces</span><span class="font-body-sm text-body-sm">Workspaces</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">video_library</span><span class="font-body-sm text-body-sm">Projects</span></a></div><div class="space-y-1"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-1">Production &amp; Studios</span><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="clipping-studio" href="#"><span class="material-symbols-outlined text-[18px]">content_cut</span><span class="font-body-sm text-body-sm">Clipping Studio</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="native-video-editor" href="#"><span class="material-symbols-outlined text-[18px]">movie_edit</span><span class="font-body-sm text-body-sm">Native Video Editor</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">folder_open</span><span class="font-body-sm text-body-sm">Asset Library</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="storage-and-backups" href="#"><span class="material-symbols-outlined text-[18px]">cloud_done</span><span class="font-body-sm text-body-sm">Storage &amp; Backups</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="font-body-sm text-body-sm">Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">magic_button</span><span class="font-body-sm text-body-sm">Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">output</span><span class="font-body-sm text-body-sm">Templates &amp; Exports</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reference-studio" href="#"><span class="material-symbols-outlined text-[18px]">palette</span><span class="font-body-sm text-body-sm">Reference Studio</span></a></div><div class="space-y-1"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-1">AI &amp; Growth</span><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">neurology</span><span class="font-body-sm text-body-sm">AI Assistant</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span class="font-body-sm text-body-sm">Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-sm text-body-sm">Campaigns</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">handshake</span><span class="font-body-sm text-body-sm">Affiliates</span></a></div><div class="space-y-1"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-1">Distribution &amp; Business</span><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span class="font-body-sm text-body-sm">Calendar &amp; Publish</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">hub</span><span class="font-body-sm text-body-sm">Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-sm text-body-sm">Analytics</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span class="font-body-sm text-body-sm">Finance &amp; Budgets</span></a></div><div class="space-y-1"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-1">System &amp; Learning</span><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">reorder</span><span class="font-body-sm text-body-sm">Background Jobs</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-sm text-body-sm">Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-sm text-body-sm">Settings</span></a></div></nav><div class="p-space-sm border-t border-outline-variant/30 bg-surface-container-low"><div class="flex items-center gap-space-xs p-1.5 rounded-xl hover:bg-surface-container transition-colors cursor-pointer"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-title-md text-body-sm font-semibold text-on-surface truncate leading-tight">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline truncate leading-tight">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline text-[18px]">more_vert</span></div></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/40 z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant"><span class="hover:text-on-surface transition-colors cursor-pointer">Dashboard</span><span class="text-outline">/</span><span class="hover:text-on-surface transition-colors cursor-pointer">Finance</span><span class="text-outline">/</span><span class="text-on-surface font-semibold">Approvals &amp; Reconciliation</span></div><div class="h-4 w-px bg-outline-variant/60 mx-1"></div><button class="flex items-center gap-space-xs bg-surface-container-high hover:bg-surface-bright text-on-surface px-2.5 py-1 rounded-lg border border-outline-variant/40 text-label-sm font-label-sm transition-colors"><span class="material-symbols-outlined text-[16px] text-primary">auto_fix_high</span><span>Creator Studio</span><span class="material-symbols-outlined text-[14px] text-outline">unfold_more</span></button></div><div class="flex items-center gap-space-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-2.5 text-outline text-[18px]">search</span><input class="bg-surface-container-low border border-outline-variant/40 rounded-lg pl-8 pr-12 py-1.5 text-body-sm font-body-sm text-on-surface placeholder-outline focus:outline-none focus:border-primary w-64 transition-all" placeholder="Search studio, assets, jobs..." type="text"/><kbd class="absolute right-2 px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant/40 text-[10px] font-code-timecode text-outline">⌘K</kbd></div><a class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/40 hover:border-primary/50 transition-colors" data-path="background-jobs" href="#"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-label-sm text-label-sm tabular-nums text-on-surface font-medium">2 Active Jobs</span></a><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<div class="px-space-lg py-space-xl max-w-[1600px] w-full mx-auto space-y-space-lg">
+<!-- Page Header & Global Toolbar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Paid Operation Approvals &amp; Cost Reconciliation</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
+          Audit high-cost AI generative pipelines, unlock atomic pre-flight reservations, and reconcile realized API provider telemetry against double-entry billing logs.
+        </p>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<button class="inline-flex items-center gap-space-2xs bg-surface-container-high hover:bg-surface-bright text-on-surface px-space-md h-10 rounded-lg text-title-md font-title-md transition-colors shadow-sm active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">tune</span>
+<span>Reconciliation Rules &amp; Webhooks</span>
+</button>
+<button class="inline-flex items-center gap-space-2xs bg-primary-container text-on-primary-container hover:bg-primary-container/90 px-space-md h-10 rounded-lg text-title-md font-title-md font-medium transition-colors shadow-sm active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Export Reconciliation Report</span>
+</button>
+</div>
+</div>
+<!-- 4 KPI Metrics Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Pending Approval Volume</span>
+<div class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight tabular-nums">$168.40</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-error-container/20 flex items-center justify-center text-error flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">lock_clock</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">4 operations held at gateway</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container/25 text-error font-label-sm text-label-sm font-semibold tracking-wide">
+            2 Urgent Cap Breaches
+          </span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Atomic Reservation Hold</span>
+<div class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight tabular-nums">$42.80</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">6 active worker locks in mutex</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold tracking-wide">
+            100% Capital Covered
+          </span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Reconciled MTD Variance</span>
+<div class="font-headline-xl text-headline-xl text-tertiary font-bold tracking-tight tabular-nums">-$3.14 <span class="text-headline-md font-medium text-tertiary/90">(-0.8%)</span></div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">savings</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Realized spend below pre-flight cap</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold tracking-wide">
+            Surplus Saved
+          </span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Autonomous Safety Barrier</span>
+<div class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">Strict 95%</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Automatic failover to Flash &amp; BYOK</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Guard Active
+          </span>
+</div>
+</div>
+</div>
+<!-- Tab Strip & Global Table Controls -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-2xs bg-surface-container-lowest p-1 rounded-lg">
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded-md bg-surface-container-high text-on-surface font-title-md text-body-sm font-medium transition-colors" type="button">
+<span>Spending Approvals</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm font-semibold tabular-nums">4 Pending</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-title-md text-body-sm transition-colors" type="button">
+<span>Cost Reconciliation &amp; Variance</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tabular-nums">54 Reconciled</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="relative flex items-center min-w-[220px]">
+<span class="material-symbols-outlined absolute left-2.5 text-outline text-[18px]">filter_list</span>
+<input class="w-full bg-surface-container-lowest rounded-lg pl-8 pr-3 py-1.5 text-body-sm font-body-sm text-on-surface placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Filter pipeline or ID..." type="text"/>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-body-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">workspaces</span>
+<span>All Workspaces (4)</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-body-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">date_range</span>
+<span>Cycle: Nov 2026</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-1.5 rounded-lg bg-tertiary-container/20 text-tertiary hover:bg-tertiary-container/30 text-title-md font-title-md font-semibold transition-colors shadow-sm active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+<span>Batch Approve Selected (4)</span>
+</button>
+</div>
+</div>
+<!-- Section 1: Gate Approvals Card -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm flex flex-col">
+<!-- Warning Banner Header -->
+<div class="bg-surface-container px-space-lg py-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight">Autonomous Policy Gate Engaged</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error-container/25 text-error font-label-sm text-label-sm font-semibold uppercase tracking-wider">
+                Pre-Flight Hold Active
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              4 operations exceeded either the single-run limit ($10.00) or the 90% workspace budget threshold. Requires explicit creator sign-off before dispatch.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-outline font-code-timecode text-code-timecode">
+<span class="material-symbols-outlined text-[16px]">sync_saved_locally</span>
+<span>Gateway Latency: 14ms</span>
+</div>
+</div>
+<!-- Table Section -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md w-10">
+<input checked="" class="rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-3 px-space-md font-medium">Operation &amp; Pipeline</th>
+<th class="py-3 px-space-md font-medium">Workspace &amp; Node</th>
+<th class="py-3 px-space-md font-medium">Project Target</th>
+<th class="py-3 px-space-md font-medium">Estimated Cost</th>
+<th class="py-3 px-space-md font-medium">Threshold Breach Reason</th>
+<th class="py-3 px-space-md font-medium">Requested</th>
+<th class="py-3 px-space-md font-medium text-right">Gate Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm text-on-surface">
+<!-- Row 1 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<input checked="" class="rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">auto_videocam</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">SDXL + LTX Video Latents Synthesis</span>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>OP-9410-LATENT</span>
+<span>•</span>
+<span>48 frames @ 60fps</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[10px]">v2.4-fp16</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">HyperViral AI Labs</span>
+<span class="text-outline text-label-sm font-label-sm font-code-timecode">NVMM-02 (2x H100 SXM5)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface truncate max-w-[180px]">PRJ-2024-AIV08</span>
+<span class="text-outline text-label-sm font-label-sm truncate max-w-[180px]">Cyber Stunt Cutscene</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col tabular-nums">
+<span class="text-on-surface font-semibold text-title-md">$48.50</span>
+<span class="text-outline text-label-sm font-label-sm">~485 Credits (2.4 GPU hrs)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error-container/20 text-error font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Exceeds $10.00 single-op cap
+                </span>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-outline">8m ago</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="inline-flex items-center gap-1 bg-tertiary-container/20 hover:bg-tertiary-container/30 text-tertiary px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-semibold transition-colors active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[15px]">check</span>
+<span>Approve</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-surface-container-high hover:bg-error-container/20 text-error px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-medium transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">close</span>
+<span>Reject</span>
+</button>
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Inspect Trajectory" type="button">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<input checked="" class="rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">record_voice_over</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">ElevenLabs Hyper-Expressive Voice Clone</span>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>OP-3188-AUDIO</span>
+<span>•</span>
+<span>14.2k tokens generated</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[10px]">eleven_multilingual_v2</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Glow &amp; Co. Beauty</span>
+<span class="text-outline text-label-sm font-label-sm font-code-timecode">API Direct (High Concurrency)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface truncate max-w-[180px]">PRJ-2024-UGC04</span>
+<span class="text-outline text-label-sm font-label-sm truncate max-w-[180px]">Serum Review Cut-downs</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col tabular-nums">
+<span class="text-on-surface font-semibold text-title-md">$66.80</span>
+<span class="text-outline text-label-sm font-label-sm">~668 Credits</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error-container/20 text-error font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Workspace at 96% monthly allocation
+                </span>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-outline">24m ago</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="inline-flex items-center gap-1 bg-tertiary-container/20 hover:bg-tertiary-container/30 text-tertiary px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-semibold transition-colors active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[15px]">check</span>
+<span>Approve</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-surface-container-high hover:bg-error-container/20 text-error px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-medium transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">close</span>
+<span>Reject</span>
+</button>
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Inspect Trajectory" type="button">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<input checked="" class="rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-fixed-dim flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Whisper Large-v3 4K Demux &amp; Transcribe</span>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>OP-1104-AUDIO</span>
+<span>•</span>
+<span>1h 42m Raw Stems</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[10px]">large-v3-onnx</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Nexus Gaming Studio</span>
+<span class="text-outline text-label-sm font-label-sm font-code-timecode">RunPod Serverless-A40</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface truncate max-w-[180px]">PRJ-2024-GTA01</span>
+<span class="text-outline text-label-sm font-label-sm truncate max-w-[180px]">Stream Highlights Master</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col tabular-nums">
+<span class="text-on-surface font-semibold text-title-md">$34.20</span>
+<span class="text-outline text-label-sm font-label-sm">~342 Credits (1.7 GPU hrs)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                  High GPU hour estimate (2.4h)
+                </span>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-outline">1h ago</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="inline-flex items-center gap-1 bg-tertiary-container/20 hover:bg-tertiary-container/30 text-tertiary px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-semibold transition-colors active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[15px]">check</span>
+<span>Approve</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-surface-container-high hover:bg-error-container/20 text-error px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-medium transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">close</span>
+<span>Reject</span>
+</button>
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Inspect Trajectory" type="button">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<input checked="" class="rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Gemini 1.5 Pro 50-Scene Script Ingestion</span>
+<div class="flex items-center gap-2 font-code-timecode text-code-timecode text-outline">
+<span>OP-8012-LLM</span>
+<span>•</span>
+<span>420k Context Window</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[10px]">gemini-1.5-pro-002</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Aura Editorial &amp; Fashion</span>
+<span class="text-outline text-label-sm font-label-sm font-code-timecode">Google Vertex API Hub</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface truncate max-w-[180px]">PRJ-2024-AIV09</span>
+<span class="text-outline text-label-sm font-label-sm truncate max-w-[180px]">Runway Seasonal Recap</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col tabular-nums">
+<span class="text-on-surface font-semibold text-title-md">$18.90</span>
+<span class="text-outline text-label-sm font-label-sm">~189 Credits</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error-container/20 text-error font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Exceeds $10.00 single-op cap
+                </span>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-outline">2h ago</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="inline-flex items-center gap-1 bg-tertiary-container/20 hover:bg-tertiary-container/30 text-tertiary px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-semibold transition-colors active:translate-y-px" type="button">
+<span class="material-symbols-outlined text-[15px]">check</span>
+<span>Approve</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-surface-container-high hover:bg-error-container/20 text-error px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-medium transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">close</span>
+<span>Reject</span>
+</button>
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Inspect Trajectory" type="button">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section 2: Realized vs Reserved Cost Reconciliation Ledger -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm flex flex-col">
+<!-- Ledger Header -->
+<div class="bg-surface-container px-space-lg py-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight">Realized vs Reserved Cost Reconciliation Ledger</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Live Sync Plaid/Stripe Active
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Double-entry comparison between pre-authorized holding allocations and exact downstream compute vendor invoices.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface px-3 py-1.5 rounded-lg text-label-sm font-label-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">sim_card_download</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface px-3 py-1.5 rounded-lg text-label-sm font-label-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span>Audit Logs</span>
+</button>
+</div>
+</div>
+<!-- Ledger Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md font-medium">Execution Run ID</th>
+<th class="py-3 px-space-md font-medium">Provider &amp; Endpoint</th>
+<th class="py-3 px-space-md font-medium text-right">Reserved (Hold)</th>
+<th class="py-3 px-space-md font-medium text-right">Actual Realized</th>
+<th class="py-3 px-space-md font-medium text-right">Variance</th>
+<th class="py-3 px-space-md font-medium">Ledger Status</th>
+<th class="py-3 px-space-md font-medium">Cryptographic Hash</th>
+<th class="py-3 px-space-md font-medium text-right">Detail</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm text-on-surface">
+<!-- Row 1 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-code-timecode text-code-timecode text-on-surface font-semibold">RUN-9102-SDXL</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">RunPod Cluster</span>
+<span class="text-on-surface truncate">ComfyUI Remote SDXL</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-outline">
+                $15.00
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-on-surface font-semibold">
+                $12.45
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-tertiary font-semibold">
+                -$2.55 (-17.0%)
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-medium">
+                  Reconciled &amp; Released
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-code-timecode text-outline truncate max-w-[130px]">
+                #a4f208...9c01
+              </td>
+<td class="py-3.5 px-space-md text-right">
+<button class="text-primary hover:text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  View Slip
+                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-code-timecode text-code-timecode text-on-surface font-semibold">RUN-9098-VTX</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Google Vertex</span>
+<span class="text-on-surface truncate">Gemini 1.5 Flash Embedding</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-outline">
+                $6.50
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-on-surface font-semibold">
+                $4.18
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-tertiary font-semibold">
+                -$2.32 (-35.7%)
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-medium">
+                  Reconciled &amp; Released
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-code-timecode text-outline truncate max-w-[130px]">
+                #d38101...441e
+              </td>
+<td class="py-3.5 px-space-md text-right">
+<button class="text-primary hover:text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  View Slip
+                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="font-code-timecode text-code-timecode text-on-surface font-semibold">RUN-9076-ELV</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">ElevenLabs</span>
+<span class="text-on-surface truncate">Custom Voice Cloning Multi-take</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-outline">
+                $22.00
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-on-surface font-semibold">
+                $22.84
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-amber-400 font-semibold">
+                +$0.84 (+3.8%)
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-label-sm text-label-sm font-medium">
+                  Overrun Absorbed
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-code-timecode text-outline truncate max-w-[130px]">
+                #f0a178...bb09
+              </td>
+<td class="py-3.5 px-space-md text-right">
+<button class="text-primary hover:text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  View Slip
+                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-code-timecode text-code-timecode text-on-surface font-semibold">RUN-9045-LOC</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">CoreML Engine</span>
+<span class="text-on-surface truncate">Apple Silicon Neural Demux</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-outline">
+                $0.00
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-on-surface font-semibold">
+                $0.00
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-outline font-semibold">
+                $0.00 (0.0%)
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium">
+                  Zero-Cost Local
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-code-timecode text-outline truncate max-w-[130px]">
+                #99c351...00ae
+              </td>
+<td class="py-3.5 px-space-md text-right">
+<button class="text-primary hover:text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  View Slip
+                </button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-code-timecode text-code-timecode text-on-surface font-semibold">RUN-9011-FLX</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Fal.ai Gateway</span>
+<span class="text-on-surface truncate">FLUX.1 Schnell Keyframe Interpolation</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-outline">
+                $44.00
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-on-surface font-semibold">
+                $40.80
+              </td>
+<td class="py-3.5 px-space-md text-right font-code-timecode text-code-timecode tabular-nums text-tertiary font-semibold">
+                -$3.20 (-7.3%)
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-medium">
+                  Reconciled &amp; Released
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-code-timecode text-outline truncate max-w-[130px]">
+                #64ef29...120f
+              </td>
+<td class="py-3.5 px-space-md text-right">
+<button class="text-primary hover:text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  View Slip
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Ledger Summary Footer Ribbon -->
+<div class="bg-surface-container-lowest px-space-lg py-3 flex flex-col md:flex-row md:items-center justify-between gap-2 text-label-sm font-label-sm">
+<div class="flex flex-wrap items-center gap-4 text-on-surface-variant">
+<span>Total Pre-Flight Hold: <strong class="text-on-surface font-code-timecode tabular-nums">$87.50</strong></span>
+<span class="text-outline-variant">/</span>
+<span>Realized Actual: <strong class="text-on-surface font-code-timecode tabular-nums">$80.27</strong></span>
+<span class="text-outline-variant">/</span>
+<span class="text-tertiary font-semibold">Net Credit Surplus: <strong class="font-code-timecode tabular-nums">+$7.23 (8.2%)</strong></span>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>All ledger lines cryptographically signed with SHA-256 Workspace Private Key</span>
+</div>
+</div>
+</div>
+<!-- Telemetry Allocation & Spend Trajectory Breakdown -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Chart / Visual 1: Realized Compute Breakdown -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">Compute Vendor Allocation</h3>
+<span class="font-label-sm text-label-sm text-outline tabular-nums">Current Billing Cycle</span>
+</div>
+<div class="flex items-center gap-space-md my-space-sm">
+<!-- Inline Mini Donut Chart SVG -->
+<div class="relative w-24 h-24 flex-shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<!-- Background track -->
+<circle class="stroke-surface-container-high" cx="18" cy="18" fill="none" r="14" stroke-width="4"></circle>
+<!-- Segment 1: RunPod (50%) -->
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="14" stroke-dasharray="44 100" stroke-dashoffset="0" stroke-width="4"></circle>
+<!-- Segment 2: Fal.ai (30%) -->
+<circle class="stroke-secondary" cx="18" cy="18" fill="none" r="14" stroke-dasharray="26 100" stroke-dashoffset="-44" stroke-width="4"></circle>
+<!-- Segment 3: ElevenLabs (20%) -->
+<circle class="stroke-tertiary" cx="18" cy="18" fill="none" r="14" stroke-dasharray="18 100" stroke-dashoffset="-70" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="font-title-md text-title-md font-bold text-on-surface tabular-nums">82%</span>
+<span class="text-[9px] uppercase tracking-wider text-outline font-label-sm">Cap Used</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>
+<span class="text-on-surface">RunPod Clusters</span>
+</div>
+<span class="font-code-timecode tabular-nums text-on-surface font-semibold">$348.10</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>
+<span class="text-on-surface">Fal.ai Fast Pipeline</span>
+</div>
+<span class="font-code-timecode tabular-nums text-on-surface font-semibold">$212.50</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>
+<span class="text-on-surface">ElevenLabs &amp; OpenAI</span>
+</div>
+<span class="font-code-timecode tabular-nums text-on-surface font-semibold">$141.20</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-xs text-outline font-label-sm text-label-sm flex items-center justify-between">
+<span>Soft-Cap threshold: $1,000.00</span>
+<span class="text-tertiary font-semibold tabular-nums">$298.20 remaining</span>
+</div>
+</div>
+<!-- Card 2: Automatic Gate Policy Status -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">Gate Policy Config</h3>
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold">Active Engine</span>
+</div>
+<div class="space-y-space-xs my-space-sm">
+<div class="p-2.5 rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface">Single Operation Hard Ceiling</span>
+</div>
+<span class="font-code-timecode text-code-timecode font-semibold text-on-surface tabular-nums">$10.00</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">timelapse</span>
+<span class="font-body-sm text-body-sm text-on-surface">Max Unattended GPU Reservation</span>
+</div>
+<span class="font-code-timecode text-code-timecode font-semibold text-on-surface tabular-nums">2.0 hrs</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">lock_reset</span>
+<span class="font-body-sm text-body-sm text-on-surface">Pre-Flight Hold Release Window</span>
+</div>
+<span class="font-code-timecode text-code-timecode font-semibold text-on-surface tabular-nums">15 mins</span>
+</div>
+</div>
+</div>
+<button class="w-full text-center py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-md text-body-sm transition-colors" type="button">
+          Configure Policy Rulesets
+        </button>
+</div>
+<!-- Card 3: Double-Entry Cryptographic Health -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">Ledger Cryptographic Audit</h3>
+<span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+            Every generation run is hashed with the model seed, precision weights, and real provider telemetry latency before entry.
+          </p>
+<div class="bg-surface-container-lowest p-3 rounded-lg space-y-1.5 font-code-timecode text-[11px] text-outline">
+<div class="flex items-center justify-between">
+<span>CHAIN ROOT:</span>
+<span class="text-on-surface">sha256:88e0b...33f9</span>
+</div>
+<div class="flex items-center justify-between">
+<span>ACTIVE MUTEX LOCKS:</span>
+<span class="text-tertiary tabular-nums">6 WORKERS</span>
+</div>
+<div class="flex items-center justify-between">
+<span>UNRECONCILED DELTA:</span>
+<span class="text-on-surface tabular-nums">$0.00</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Last external sync:</span>
+<span class="text-on-surface font-code-timecode tabular-nums">2m 14s ago</span>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

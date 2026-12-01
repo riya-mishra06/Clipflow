@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-09",
+  "stitchScreenId": "9f17d252553a4d68934b52bc16319dc3",
+  "module": "03_projects_and_workspaces",
+  "title": "Clipflow - Creator Studio Create New Project (Studio Obsidian)",
+  "specTitle": "Clipflow - Creator Studio Create New Project",
+  "route": "/projects/new",
+  "parentScreen": "SCR-08 (`/projects`)",
+  "width": "2560",
+  "height": "5824",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/c2dd4e0567c74f6c863a3e529c4740a6",
+  "screenshotResource": "projects/7193177268084455593/files/7cb903ee5e6b4364a141d54d4e378ae8",
+  "localDir": "03_projects_and_workspaces/SCR-09_create_new_project"
+}

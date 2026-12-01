@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-28",
+  "stitchScreenId": "a63e5fb0d29c4f65b185ced9934e5f22",
+  "module": "06_clipping_studio",
+  "title": "Clipflow - Creator Studio Clipping Studio: Review & Export (Studio Obsidian)",
+  "specTitle": "Clipping Studio \u2014 Clip Review & Bulk Export",
+  "route": "/studio/clipping/[projectId]/review",
+  "parentScreen": "SCR-24 (`/studio/clipping/[projectId]`)",
+  "width": "2560",
+  "height": "4420",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/f192f074d27147609ed8335bade06edb",
+  "screenshotResource": "projects/7193177268084455593/files/cdb23cbd0d334b3880830d0e56e684cd",
+  "localDir": "06_clipping_studio/SCR-28_clipping_studio_clip_review_bulk_export"
+}

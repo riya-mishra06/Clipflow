@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-04",
+  "stitchScreenId": "2fa1b5460730489f8f9284c358b0fcd0",
+  "module": "02_dashboard_and_workspaces",
+  "title": "Clipflow - Creator Studio Dashboard (Redesigned)",
+  "specTitle": "Clipflow - Creator Studio Dashboard",
+  "route": "/dashboard",
+  "parentScreen": "None (App Home)",
+  "width": "2560",
+  "height": "3842",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/e7b904277e5a4bc59ae57aa31f9e9b40",
+  "screenshotResource": "projects/7193177268084455593/files/aba8fcbe631d42a0a12d13eafbcbc32f",
+  "localDir": "02_dashboard_and_workspaces/SCR-04_creator_studio_dashboard"
+}

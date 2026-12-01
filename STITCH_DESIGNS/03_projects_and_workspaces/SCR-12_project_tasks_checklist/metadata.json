@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-12",
+  "stitchScreenId": "7e76e526abc149bdb4e0652be8774811",
+  "module": "03_projects_and_workspaces",
+  "title": "Clipflow - Creator Studio Project Tasks & Checklist",
+  "specTitle": "Clipflow - Creator Studio Project Tasks & Checklist",
+  "route": "/projects/[id]/tasks",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "2560",
+  "height": "4476",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/7e76e526abc149bdb4e0652be8774811/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/7e76e526abc149bdb4e0652be8774811/fileEntries/screenshot",
+  "localDir": "03_projects_and_workspaces/SCR-12_project_tasks_checklist"
+}

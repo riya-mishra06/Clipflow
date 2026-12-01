@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-59",
+  "stitchScreenId": "a1a101cbe88541e6930799541a7c9ff8",
+  "module": "13_campaign_discovery_and_submissions",
+  "title": "Clipflow - Creator Studio Campaign Updates & Source Status",
+  "specTitle": "Clipflow - Creator Studio Campaign Updates & Source Status",
+  "route": "/campaigns/sources",
+  "parentScreen": "SCR-55 (`/campaigns`)",
+  "width": "3584",
+  "height": "4292",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/a1a101cbe88541e6930799541a7c9ff8/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/a1a101cbe88541e6930799541a7c9ff8/fileEntries/screenshot",
+  "localDir": "13_campaign_discovery_and_submissions/SCR-59_campaign_updates_source_status"
+}

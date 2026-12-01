@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"inverse-on-surface":"#2e3036","surface-container-low":"#1a1b21","primary-fixed":"#e9ddff","on-primary-container":"#340080","surface-tint":"#d0bcff","on-secondary":"#381385","outline":"#958ea0","on-error-container":"#ffdad6","on-surface-variant":"#cbc3d7","primary-fixed-dim":"#d0bcff","tertiary-fixed-dim":"#4edea3","on-surface":"#e2e2e9","surface-container-highest":"#33353a","surface":"#111318","on-tertiary-fixed-variant":"#005236","primary-container":"#a078ff","primary":"#d0bcff","on-secondary-fixed-variant":"#4f319c","tertiary-container":"#00a572","on-tertiary":"#003824","error":"#ffb4ab","surface-bright":"#37393f","inverse-primary":"#6d3bd7","secondary":"#cebdff","on-error":"#690005","surface-container-high":"#282a2f","inverse-surface":"#e2e2e9","on-primary-fixed-variant":"#5516be","on-background":"#e2e2e9","surface-variant":"#33353a","surface-container-lowest":"#0c0e13","on-primary-fixed":"#23005c","secondary-fixed":"#e8ddff","error-container":"#93000a","secondary-fixed-dim":"#cebdff","on-secondary-container":"#bea8ff","secondary-container":"#4f319c","tertiary-fixed":"#6ffbbe","on-primary":"#3c0091","on-secondary-fixed":"#21005e","on-tertiary-fixed":"#002113","background":"#111318","on-tertiary-container":"#00311f","outline-variant":"#494454","tertiary":"#4edea3","surface-container":"#1e1f25","surface-dim":"#111318"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.5rem","space-sm":"0.75rem","space-2xl":"3rem","space-md":"1rem","space-xs":"0.5rem","margin-mobile":"1rem","space-xl":"2rem",gutter:"1.5rem",margin:"2rem","gutter-mobile":"1rem","space-2xs":"0.25rem"},fontFamily:{"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"headline-xl":["Plus Jakarta Sans"],"title-lg":["Inter"],"body-md":["Inter"],"display-lg":["Plus Jakarta Sans"],"title-md":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"label-md":["Inter"],"code-timecode":["Inter"],"label-sm":["Inter"],"body-sm":["Inter"]},fontSize:{"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-xl-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"title-lg":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.03em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"500"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"code-timecode":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"body-sm":["12px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}]}}}}</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low flex flex-col z-50"><div class="h-16 px-space-md flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[20px]">movie_edit</span></div><div class="flex flex-col"><span class="font-headline-md text-body-md font-bold text-on-surface tracking-tight">Clipflow</span><span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Studio OS</span></div></div><div class="w-2 h-2 rounded-full bg-tertiary"></div></div><div class="flex-1 overflow-y-auto px-space-xs py-space-xs space-y-space-md"><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">Core</span><nav class="flex flex-col space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-sm text-body-sm">Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="font-body-sm text-body-sm">Workspaces</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">folder</span><span class="font-body-sm text-body-sm">Projects</span></a></nav></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">Production &amp; Studios</span><nav class="flex flex-col space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-body-sm text-body-sm">Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">mic</span><span class="font-body-sm text-body-sm">Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">animation</span><span class="font-body-sm text-body-sm">Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span><span class="font-body-sm text-body-sm">Templates &amp; Exports</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">bookmark</span><span class="font-body-sm text-body-sm">Reference Library</span></a></nav></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">AI &amp; Growth</span><nav class="flex flex-col space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ai-production-assistant" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span class="font-body-sm text-body-sm">AI Assistant</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span class="font-body-sm text-body-sm">Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-sm text-body-sm">Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">handshake</span><span class="font-body-sm text-body-sm">Affiliates</span></a></nav></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">Distribution &amp; Business</span><nav class="flex flex-col space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span class="font-body-sm text-body-sm">Calendar &amp; Publish</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span class="font-body-sm text-body-sm">Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg bg-primary-container text-on-primary-container font-semibold" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-sm text-body-sm">Analytics</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span class="font-body-sm text-body-sm">Finance &amp; Budgets</span></a></nav></div><div class="space-y-space-2xs"><span class="px-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">System &amp; Learning</span><nav class="flex flex-col space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">schedule</span><span class="font-body-sm text-body-sm">Background Jobs</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-sm text-body-sm">Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-sm text-body-sm">Settings</span></a></nav></div></div><div class="p-space-xs bg-surface-container"><div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-high"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline truncate">@marcus.ugc</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span></div></div></aside><div class="pl-60 min-h-screen flex flex-col bg-surface-container-lowest"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl z-40 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">home</span><span class="font-body-sm text-body-sm">Dashboard</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="font-body-sm text-body-sm text-on-surface font-semibold">Analytics</span></div><div class="h-4 w-px bg-outline-variant/40"></div><button class="flex items-center gap-space-xs px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-container-highest transition-colors"><span class="material-symbols-outlined text-primary text-[16px]">video_settings</span><span class="font-label-md text-label-md text-on-surface">Creator Studio</span><span class="material-symbols-outlined text-[16px] text-outline">unfold_more</span></button></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-outline">search</span><span class="font-body-sm text-body-sm text-outline">Search workflows, assets...</span><kbd class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline font-code-timecode text-label-sm">⌘K</kbd></div><a class="flex items-center gap-space-xs px-space-xs py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest transition-colors" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-tertiary text-[18px]">sync</span><span class="font-label-sm text-label-sm text-on-surface">2 Active Jobs</span></a><button class="relative p-space-xs rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface-container-lowest flex-1"><div class="flex flex-col w-full min-h-screen text-on-surface bg-surface-container-lowest">
+<!-- Top Bar Controls & Navigation Tabs -->
+<div class="sticky top-16 z-30 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant/30 px-gutter py-space-sm flex flex-col gap-space-sm">
+<!-- Sync Status & Filters Row -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<!-- Sync Status -->
+<div class="flex items-center gap-space-xs text-body-sm text-on-surface-variant font-body-sm">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>Synced with YouTube, TikTok &amp; Instagram Analytics</span>
+<span class="text-outline">•</span>
+<span class="text-outline">2m ago</span>
+</div>
+<!-- Filters & Actions -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<!-- Date Range -->
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors text-on-surface text-body-md font-body-md">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+<span>Last 30 Days</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</button>
+<!-- Platform Filter -->
+<div class="flex items-center bg-surface-container-low rounded-lg p-0.5">
+<button class="px-space-xs py-1 rounded-md bg-primary-container text-on-primary-container font-label-md text-label-md">All Platforms</button>
+<button class="px-space-xs py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">YouTube</button>
+<button class="px-space-xs py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">TikTok</button>
+<button class="px-space-xs py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">Instagram</button>
+</div>
+<!-- Workspace Filter -->
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors text-on-surface text-body-md font-body-md">
+<span class="material-symbols-outlined text-[18px] text-outline">space_dashboard</span>
+<span>Workspace: Creator Studio Pro</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</button>
+<!-- Export Report -->
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md active:translate-y-px" onclick="alert('Exporting Analytics Report (.csv/.json)...')">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Report</span>
+</button>
+</div>
+</div>
+<!-- Subpage Navigation Tabs -->
+<div class="flex items-center gap-space-md border-t border-outline-variant/20 pt-space-xs">
+<a class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-surface-container text-on-surface font-semibold text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary">grid_view</span>
+        Overview
+      </a>
+<a class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+        Workspace Comparison
+      </a>
+<a class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+        Project Comparison
+      </a>
+<a class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+        AI Recommendations
+      </a>
+</div>
+</div>
+<!-- Main Content Layout -->
+<div class="p-gutter flex flex-col gap-space-xl max-w-[1600px] w-full mx-auto">
+<!-- KPI Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between border border-outline-variant/30 hover:border-primary/50 transition-all">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-md text-label-md uppercase tracking-wider">Total Views</span>
+<span class="material-symbols-outlined text-[18px] text-primary">visibility</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-xl text-headline-xl font-bold tabular-nums text-on-surface">48.2M</div>
+<div class="flex items-center gap-space-2xs mt-1">
+<span class="text-tertiary font-code-timecode text-body-sm flex items-center font-bold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+14.2%
+            </span>
+<span class="text-outline text-body-sm">vs last mo</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between border border-outline-variant/30 hover:border-primary/50 transition-all">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-md text-label-md uppercase tracking-wider">Watch Time Hours</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">schedule</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-xl text-headline-xl font-bold tabular-nums text-on-surface">1.42M hrs</div>
+<div class="flex items-center gap-space-2xs mt-1">
+<span class="text-tertiary font-code-timecode text-body-sm flex items-center font-bold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+8.4%
+            </span>
+<span class="text-outline text-body-sm">vs last mo</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[72%] rounded-full"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between border border-outline-variant/30 hover:border-primary/50 transition-all">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-md text-label-md uppercase tracking-wider">Avg CTR</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">bolt</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-xl text-headline-xl font-bold tabular-nums text-on-surface">8.42%</div>
+<div class="flex items-center gap-space-2xs mt-1">
+<span class="text-tertiary font-code-timecode text-body-sm flex items-center font-bold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+1.2%
+            </span>
+<span class="text-outline text-body-sm">vs benchmark</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between border border-outline-variant/30 hover:border-primary/50 transition-all">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-md text-label-md uppercase tracking-wider">Avg Engagement Rate</span>
+<span class="material-symbols-outlined text-[18px] text-primary-fixed-dim">favorite</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-xl text-headline-xl font-bold tabular-nums text-on-surface">14.2%</div>
+<div class="flex items-center gap-space-2xs mt-1">
+<span class="text-tertiary font-code-timecode text-body-sm flex items-center font-semibold">Optimal</span>
+<span class="text-outline text-body-sm">Top 5% creator</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[90%] rounded-full"></div>
+</div>
+</div>
+<!-- KPI 5 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between border border-outline-variant/30 hover:border-primary/50 transition-all sm:col-span-2 lg:col-span-1">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-md text-label-md uppercase tracking-wider">Verified Revenue</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">payments</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-xl text-headline-xl font-bold tabular-nums text-on-surface">$28,450.00</div>
+<div class="flex items-center gap-space-2xs mt-1">
+<span class="text-tertiary font-code-timecode text-body-sm flex items-center font-semibold">100% Cleared</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-full rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Per-Video Stats Section -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden flex flex-col">
+<!-- Table Header Bar -->
+<div class="p-space-md bg-surface-container/50 border-b border-outline-variant/30 flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">video_library</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Per-Video Analytics Performance</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-code-timecode text-body-sm">124 items</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex items-center px-space-xs py-1.5 rounded-lg bg-surface-container text-on-surface-variant gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">filter_list</span>
+<span class="font-body-sm text-body-sm">Sort: Views (High to Low)</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container/20 text-outline font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-sm px-space-md">Platform</th>
+<th class="py-space-sm px-space-md">Video Title &amp; Duration</th>
+<th class="py-space-sm px-space-md">Workspace</th>
+<th class="py-space-sm px-space-md">Published At</th>
+<th class="py-space-sm px-space-md text-right">Views</th>
+<th class="py-space-sm px-space-md text-right">Likes</th>
+<th class="py-space-sm px-space-md text-right">Comments</th>
+<th class="py-space-sm px-space-md text-right">Watch Time</th>
+<th class="py-space-sm px-space-md text-right">CTR</th>
+<th class="py-space-sm px-space-md text-right">Revenue</th>
+<th class="py-space-sm px-space-md text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 font-body-md text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer group" onclick="toggleDrawer('Cyberpunk 2077 Stunt Reel')">
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400" title="YouTube">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-7 rounded bg-surface-container-high bg-cover bg-center shrink-0" data-alt="A detailed futuristic cyberpunk motorcycle stunt scene blazing through a neon-lit urban alleyway at night, cinematic lighting, purple and electric blue palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBrgwiYqL-S__UAgtcYRUENKla98Ew1hEwbi9oBbi-vB0EcMJcbQFgOim5ScxmGIgSB3yAvYNXHlpzeqoMk3EJ5p9bS07KY6yVRcPMkSFW3wJh_r18S66s_OSL0tDbziRtjduxY_K1xMdm-YZceRHQvQTnJf-yA-TsfyoPXEB0VkQzW7Wn4T_e1crMwH4dq88LIyh5vX483OGcXXacNWxr6Y1XIePa0gUtefT9cfcOCb-MpaDuhx4ZzZO_axQ-W5g')"></div>
+<div>
+<div class="font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-1">Cyberpunk 2077 Stunt Reel (Director's Cut)</div>
+<div class="font-code-timecode text-body-sm text-outline">12:45 • UGC Gaming Master</div>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Gaming Studio</td>
+<td class="py-space-sm px-space-md text-code-timecode text-outline">2025-02-18 14:30</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-on-surface">3.4M</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">248.5K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">14.2K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">182.4K hrs</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-tertiary font-semibold">12.4%</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-tertiary">$4,280.00</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" onclick="event.stopPropagation(); toggleDrawer('Cyberpunk 2077 Stunt Reel');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer group" onclick="toggleDrawer('Minimalist Desk Setup 2025')">
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400" title="TikTok">
+<span class="material-symbols-outlined text-[18px]">music_note</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-7 rounded bg-surface-container-high bg-cover bg-center shrink-0" data-alt="An aesthetic minimalist desk setup with ambient warm LED lighting, mechanical keyboard, clean dual monitor stand, obsidian dark tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDslLAXYSwq2ntSe4ifJYrocYgbDraMEsrAeTLMmrGYT1mugNnFKZnkTGBvQ-4hUusfxiP8-rS9GKnz642JjSr6cSCCZJrd3nbo48pIu5fEiYS7miRTXg5XyYN9EI17nS7lpK_QV-aHf2vxa90tsdcE0ZMjAaCa56KjZnQEIlm32_AY_Si-CefUfI7rdTxNHedxOXdvP3yxQ9CDWNkYNxRfnrhIu4vfF-YO241kKWxkTGmWgVJO1h6T2-EPXqylIQ')"></div>
+<div>
+<div class="font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-1">Minimalist Desk Setup 2025 (ASMR Edition)</div>
+<div class="font-code-timecode text-body-sm text-outline">00:58 • Tech &amp; Vibe</div>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Lifestyle Studio</td>
+<td class="py-space-sm px-space-md text-code-timecode text-outline">2025-02-20 09:15</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-on-surface">8.1M</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">912.0K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">48.6K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">114.2K hrs</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-tertiary font-semibold">15.8%</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-tertiary">$6,120.00</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" onclick="event.stopPropagation(); toggleDrawer('Minimalist Desk Setup 2025');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer group" onclick="toggleDrawer('NovaEnergy Skincare Routine')">
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400" title="Instagram">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-7 rounded bg-surface-container-high bg-cover bg-center shrink-0" data-alt="A sleek glass skincare serum bottle resting on a wet slate stone with soft morning sunbeams and green leaf shadows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDIb5vuTwEylE8mb7VJMeH-vKusBGM8Gzg2_yBeHYdX9GIEamXrUKzv2DnYTAQIUpLI9j2dioKVXCoOwr8kBRFREVo30DFhbWUChn1Tsf1BYDISS3yYu8YtOWpUrwDDfZzmbBkazLdmciWu7oDxqwtjlZkipSEQapy5B3AmLr5A6oMDmGOzEEfCpdVqghzi5BepFJeBNc42G6Rf_ejJfhmnaB7fRk3AXG410N-3ZqklT-ypwkpmEgrqc5N_u5LKew')"></div>
+<div>
+<div class="font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-1">NovaEnergy Skincare Routine &amp; Glow Up</div>
+<div class="font-code-timecode text-body-sm text-outline">01:30 • Brand Collab</div>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">UGC Brand Collabs</td>
+<td class="py-space-sm px-space-md text-code-timecode text-outline">2025-02-21 18:00</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-on-surface">1.9M</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">142.1K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">6.8K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">42.1K hrs</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-tertiary font-semibold">9.1%</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-tertiary">$3,850.00</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" onclick="event.stopPropagation(); toggleDrawer('NovaEnergy Skincare Routine');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer group" onclick="toggleDrawer('Apex Legends Movement Guide')">
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400" title="YouTube">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-7 rounded bg-surface-container-high bg-cover bg-center shrink-0" data-alt="First-person shooter action game screenshot with high-speed wall-running and kinetic particle effects in violet and amber." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCY50yJyQpTvIORjLiS5T31mYs14dLZdjGw8rXiWINZQT-M9iibnLotbIOc-DTfFsKCsL4r7cQJyPszV8b00vyGH0zEaXMXNiNDm_LUtMd4-A1kJS7amjFh5CcoIrcCW9WXka4ECtqhRLbWQtWJYJrgZTgLRmp6-eS2lJlaWnE8KGQyPPWZXwo5iYZWhAtN1fuD9pabSoPei9hpSvy7KyIKsOs2po0tdcrUnDKtcuGqsh20UjH7ZecHZ679NgyBNA')"></div>
+<div>
+<div class="font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-1">Apex Legends Tap-Strafing &amp; Movement Masterclass</div>
+<div class="font-code-timecode text-body-sm text-outline">15:20 • UGC Gaming Master</div>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Gaming Studio</td>
+<td class="py-space-sm px-space-md text-code-timecode text-outline">2025-02-15 16:45</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-on-surface">5.2M</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">380.2K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">21.4K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">310.8K hrs</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-tertiary font-semibold">11.2%</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-tertiary">$5,900.00</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" onclick="event.stopPropagation(); toggleDrawer('Apex Legends Movement Guide');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container/60 transition-colors cursor-pointer group" onclick="toggleDrawer('Lo-Fi Coding Beats Session')">
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400" title="YouTube">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-7 rounded bg-surface-container-high bg-cover bg-center shrink-0" data-alt="Cozy rainy night room illuminated by soft purple desk lamps, laptop displaying code, warm lo-fi aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqwUf0-y3XKysD2iCPgFVN3dJ_-qo00u32CBIoL8tWq3Z6fO1jMOYK7WX5iy92VSQnwEZqluvTfE9YLTEvHM28s36K0GHwgW_L3uyDWzawYI2fGNA7IiHb5SfAUs-xlptXhiUTxPOCEKHyTs2SRvkfDsFfwsBf74Elh1GY-BKSLAv4hDQL4EabO6fp-tcUt4sBcKfJjmyWnQ6hnSWSjR5ZaKz-uI99ERfpRiOdBHguKYZSmwxqWGMMfzDouEZ27Q')"></div>
+<div>
+<div class="font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-1">Lo-Fi Coding Beats To Focus &amp; Edit To (24/7 Stream Archive)</div>
+<div class="font-code-timecode text-body-sm text-outline">03:45:10 • Tech &amp; Vibe</div>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Lifestyle Studio</td>
+<td class="py-space-sm px-space-md text-code-timecode text-outline">2025-02-10 20:00</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-on-surface">14.8M</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">1.4M</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">89.2K</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-on-surface-variant">920.5K hrs</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode text-tertiary font-semibold">14.5%</td>
+<td class="py-space-sm px-space-md text-right tabular-nums font-code-timecode font-semibold text-tertiary">$8,300.00</td>
+<td class="py-space-sm px-space-md text-center">
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" onclick="event.stopPropagation(); toggleDrawer('Lo-Fi Coding Beats Session');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="p-space-md bg-surface-container/30 border-t border-outline-variant/30 flex items-center justify-between text-on-surface-variant text-body-sm">
+<div>Showing <span class="text-on-surface font-semibold">1-5</span> of <span class="text-on-surface font-semibold">124</span> videos</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-xs py-1 rounded bg-surface-container-high text-outline cursor-not-allowed">Previous</button>
+<button class="px-space-xs py-1 rounded bg-primary text-on-primary font-semibold">1</button>
+<button class="px-space-xs py-1 rounded hover:bg-surface-container-high text-on-surface">2</button>
+<button class="px-space-xs py-1 rounded hover:bg-surface-container-high text-on-surface">3</button>
+<button class="px-space-xs py-1 rounded hover:bg-surface-container-high text-on-surface">Next</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Post Analytics Drawer (Slide-over panel) -->
+<div class="fixed inset-0 z-50 pointer-events-none flex justify-end transition-opacity duration-300 opacity-0" id="analyticsDrawer">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-sm pointer-events-none transition-opacity" id="drawerBackdrop" onclick="toggleDrawer()"></div>
+<!-- Drawer Content -->
+<div class="relative w-full max-w-xl h-full bg-surface-container-low border-l border-outline-variant/30 shadow-2xl flex flex-col pointer-events-auto transform translate-x-full transition-transform duration-300 ease-out" id="drawerPanel">
+<!-- Drawer Header -->
+<div class="p-space-md bg-surface-container flex items-center justify-between border-b border-outline-variant/30">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+<span class="font-headline-md text-headline-md text-on-surface">Post Deep Dive Analytics</span>
+</div>
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" onclick="toggleDrawer()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Scrollable Body -->
+<div class="flex-1 overflow-y-auto p-space-lg space-y-space-lg">
+<!-- Post Title & Thumbnail Card -->
+<div class="flex gap-space-md items-start bg-surface-container/50 p-space-md rounded-xl border border-outline-variant/20">
+<div class="w-28 h-16 rounded-lg bg-surface-container-high bg-cover bg-center shrink-0" data-alt="Cinematic cyberpunk stunt scene with high contrast neon purple lighting." id="drawerThumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCydaZw_tgwToQQdyLULN8qO7Lg66GkMytQPz-eruVIAqB0mhw-Pa5isEBPmx1-0aZTKPAfeTRKGqhecW6GydzeTLFclt7Xx8DkuvLxmgp1VBhfTSxeWGBH0qN7XOLEYG-rWCvmIwbPBuI0AIvpurEHMgzBkIudQ3bBQ0W4e3DXC62B_T9UvoiUDlDp1m6wAffUx3ScOIMheDt4V34hJImMWerE-6_1oery1xHCaEIWJ4Gfh2BUWgtE56J-sDhpUQ')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-space-2xs mb-1">
+<span class="px-2 py-0.5 rounded bg-red-500/10 text-red-400 font-label-sm text-label-sm" id="drawerPlatformBadge">YouTube</span>
+<span class="text-outline text-body-sm">•</span>
+<span class="text-outline text-body-sm">Gaming Studio</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface truncate" id="drawerTitle">Cyberpunk 2077 Stunt Reel (Director's Cut)</h4>
+<div class="font-code-timecode text-body-sm text-outline mt-1">Published Feb 18, 2025 • 12:45 Duration</div>
+</div>
+</div>
+<!-- Retention Curve Sparkline Section -->
+<div class="bg-surface-container/50 p-space-md rounded-xl border border-outline-variant/20 space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Audience Retention Curve</span>
+<span class="text-tertiary font-code-timecode text-body-sm font-semibold">68.4% at 30s</span>
+</div>
+<div class="h-32 w-full flex items-end gap-1 pt-4 pb-2 px-2 bg-surface-container-lowest rounded-lg relative overflow-hidden">
+<!-- Simulated Retention Bars -->
+<div class="flex-1 bg-primary h-[95%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[78%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[72%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[69%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[68%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[65%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[64%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[62%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[58%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[55%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[52%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[48%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[42%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[38%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between text-outline font-code-timecode text-body-sm">
+<span>00:00</span>
+<span>06:22</span>
+<span>12:45</span>
+</div>
+</div>
+<!-- Traffic Sources Breakdown -->
+<div class="bg-surface-container/50 p-space-md rounded-xl border border-outline-variant/20 space-y-space-md">
+<span class="font-title-md text-title-md text-on-surface">Traffic Sources Breakdown</span>
+<div class="space-y-space-xs">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">For You / Suggested Feed</span>
+<span class="font-code-timecode text-on-surface font-semibold">54.2%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[54.2%] rounded-full"></div>
+</div>
+</div>
+<div class="space-y-space-xs">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">External Search &amp; Discovery</span>
+<span class="font-code-timecode text-on-surface font-semibold">28.6%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[28.6%] rounded-full"></div>
+</div>
+</div>
+<div class="space-y-space-xs">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Channel Direct &amp; Subscribers</span>
+<span class="font-code-timecode text-on-surface font-semibold">12.4%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[12.4%] rounded-full"></div>
+</div>
+</div>
+<div class="space-y-space-xs">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Playlists &amp; End Screens</span>
+<span class="font-code-timecode text-on-surface font-semibold">4.8%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-outline h-full w-[4.8%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Audience Demographics -->
+<div class="bg-surface-container/50 p-space-md rounded-xl border border-outline-variant/20 space-y-space-sm">
+<span class="font-title-md text-title-md text-on-surface">Audience Demographics</span>
+<div class="grid grid-cols-2 gap-space-md pt-2">
+<div class="bg-surface-container-lowest p-space-sm rounded-lg">
+<div class="text-outline font-label-sm text-label-sm uppercase">Top Age Group</div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold mt-1">18 - 24 yrs</div>
+<div class="text-tertiary font-code-timecode text-body-sm mt-0.5">44.8% of total audience</div>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg">
+<div class="text-outline font-label-sm text-label-sm uppercase">Primary Region</div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold mt-1">United States</div>
+<div class="text-tertiary font-code-timecode text-body-sm mt-0.5">38.2% share</div>
+</div>
+</div>
+</div>
+<!-- Cryptographic Verification Hash & Export -->
+<div class="bg-surface-container/50 p-space-md rounded-xl border border-outline-variant/20 space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Cryptographic Verification Hash</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">verified</span>
+</div>
+<div class="px-space-xs py-2 bg-surface-container-lowest rounded font-code-timecode text-body-sm text-on-surface-variant break-all select-all">
+            sha256:8f4b9a2e11c760d34e921d78fc90e4f1a238b76c54e0192df83a12bf987102e3
+          </div>
+<div class="pt-space-xs">
+<button class="w-full py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors flex items-center justify-center gap-space-xs font-label-md text-label-md active:translate-y-px" onclick="alert('Generating Certified PDF Report...')">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Export PDF Analytics Report</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Interactive Script -->
+<script>
+    function toggleDrawer(title) {
+      const drawer = document.getElementById('analyticsDrawer');
+      const panel = document.getElementById('drawerPanel');
+      const backdrop = document.getElementById('drawerBackdrop');
+      
+      if (title) {
+        document.getElementById('drawerTitle').innerText = title;
+      }
+
+      if (drawer.classList.contains('opacity-0')) {
+        // Open drawer
+        drawer.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.remove('pointer-events-none');
+        panel.classList.remove('translate-x-full');
+      } else {
+        // Close drawer
+        drawer.classList.add('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('pointer-events-none');
+        panel.classList.add('translate-x-full');
+      }
+    }
+  </script>
+</div></main></div></body></html>

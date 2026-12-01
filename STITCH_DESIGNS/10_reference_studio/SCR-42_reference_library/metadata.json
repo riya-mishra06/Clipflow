@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-42",
+  "stitchScreenId": "fdefddeee30f4ef0a67c3893dbabdb3e",
+  "module": "10_reference_studio",
+  "title": "Clipflow - Creator Studio Reference Library",
+  "specTitle": "Clipflow - Creator Studio Reference Library",
+  "route": "/reference-library",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "4654",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/fdefddeee30f4ef0a67c3893dbabdb3e/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/fdefddeee30f4ef0a67c3893dbabdb3e/fileEntries/screenshot",
+  "localDir": "10_reference_studio/SCR-42_reference_library"
+}

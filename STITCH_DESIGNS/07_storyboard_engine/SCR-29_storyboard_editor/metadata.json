@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-29",
+  "stitchScreenId": "e5757005a6bd4760a467a91badb35313",
+  "module": "07_storyboard_engine",
+  "title": "Clipflow - Creator Studio Storyboard Editor (Studio Obsidian)",
+  "specTitle": "Storyboard Editor",
+  "route": "/projects/[id]/storyboard",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "2560",
+  "height": "6174",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/8c307489d3d44399b530731d0d921e36",
+  "screenshotResource": "projects/7193177268084455593/files/91fe193259b94ddfa61b19a30ac511b6",
+  "localDir": "07_storyboard_engine/SCR-29_storyboard_editor"
+}

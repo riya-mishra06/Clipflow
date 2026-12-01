@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-02",
+  "stitchScreenId": "50c1d58ae74e4f668002cf158a287ca7",
+  "module": "01_auth_and_account",
+  "title": "Clipflow - Creator Studio Register",
+  "specTitle": "Clipflow - Creator Studio Register",
+  "route": "/register",
+  "parentScreen": "SCR-01 (`/login`)",
+  "width": "2560",
+  "height": "2052",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/50c1d58ae74e4f668002cf158a287ca7/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/50c1d58ae74e4f668002cf158a287ca7/fileEntries/screenshot",
+  "localDir": "01_auth_and_account/SCR-02_creator_studio_register"
+}

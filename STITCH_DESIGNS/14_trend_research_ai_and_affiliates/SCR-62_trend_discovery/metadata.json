@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-62",
+  "stitchScreenId": "76603076aaa14619ac9b1c2f9439e2a4",
+  "module": "14_trend_research_ai_and_affiliates",
+  "title": "Clipflow - Creator Studio Trend Discovery",
+  "specTitle": "Clipflow - Creator Studio Trend Discovery",
+  "route": "/trends",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "7290",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/76603076aaa14619ac9b1c2f9439e2a4/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/76603076aaa14619ac9b1c2f9439e2a4/fileEntries/screenshot",
+  "localDir": "14_trend_research_ai_and_affiliates/SCR-62_trend_discovery"
+}

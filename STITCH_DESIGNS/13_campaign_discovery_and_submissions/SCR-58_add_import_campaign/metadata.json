@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-58",
+  "stitchScreenId": "ea6ead83993f48609d680fcd51f23920",
+  "module": "13_campaign_discovery_and_submissions",
+  "title": "Clipflow - Creator Studio Add & Import Campaign",
+  "specTitle": "Clipflow - Creator Studio Add & Import Campaign",
+  "route": "/campaigns/new",
+  "parentScreen": "SCR-55 (`/campaigns`)",
+  "width": "2560",
+  "height": "2836",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/ea6ead83993f48609d680fcd51f23920/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/ea6ead83993f48609d680fcd51f23920/fileEntries/screenshot",
+  "localDir": "13_campaign_discovery_and_submissions/SCR-58_add_import_campaign"
+}

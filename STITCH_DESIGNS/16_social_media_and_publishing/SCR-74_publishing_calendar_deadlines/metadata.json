@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-74",
+  "stitchScreenId": "df3b14c138ba4181b61471837a91f0bf",
+  "module": "16_social_media_and_publishing",
+  "title": "Clipflow - Creator Studio Calendar & Publish (Studio Obsidian)",
+  "specTitle": "Clipflow - Creator Studio Calendar & Deadlines",
+  "route": "/calendar",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "2700",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/1a63208eb5904b0c9ed1aa16b70a61a6",
+  "screenshotResource": "projects/7193177268084455593/files/ace49694365a477aa416778ce1f25365",
+  "localDir": "16_social_media_and_publishing/SCR-74_publishing_calendar_deadlines"
+}

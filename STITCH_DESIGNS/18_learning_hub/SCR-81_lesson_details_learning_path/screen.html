@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-container":"#00311f","inverse-surface":"#e2e2e9","primary":"#d0bcff","on-surface-variant":"#cbc3d7","on-secondary-fixed-variant":"#4f319c","on-primary-fixed":"#23005c","surface-container-high":"#282a2f","surface-variant":"#33353a","on-error-container":"#ffdad6","error":"#ffb4ab","on-tertiary-fixed-variant":"#005236","outline":"#958ea0","on-secondary":"#381385","tertiary-fixed-dim":"#4edea3","on-secondary-container":"#bea8ff","on-secondary-fixed":"#21005e","surface-bright":"#37393f","surface-dim":"#111318","surface":"#111318","error-container":"#93000a","secondary":"#cebdff","surface-container":"#1e1f25","inverse-on-surface":"#2e3036","inverse-primary":"#6d3bd7","secondary-container":"#4f319c","outline-variant":"#494454","on-background":"#e2e2e9","on-primary":"#3c0091","tertiary":"#4edea3","on-tertiary-fixed":"#002113","on-error":"#690005","primary-fixed":"#e9ddff","on-primary-container":"#340080","primary-fixed-dim":"#d0bcff","surface-container-low":"#1a1b21","on-primary-fixed-variant":"#5516be","surface-container-lowest":"#0c0e13","on-tertiary":"#003824","surface-tint":"#d0bcff","tertiary-fixed":"#6ffbbe","surface-container-highest":"#33353a","secondary-fixed-dim":"#cebdff","primary-container":"#a078ff","on-surface":"#e2e2e9","secondary-fixed":"#e8ddff","background":"#111318","tertiary-container":"#00a572"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-2xl":"3rem","space-sm":"0.75rem","space-xl":"2rem","gutter":"1.5rem","margin-mobile":"1rem","space-2xs":"0.25rem","margin":"2rem","gutter-mobile":"1rem","space-lg":"1.5rem","space-xs":"0.5rem","space-md":"1rem"},fontFamily:{"headline-xl-mobile":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"title-md":["Inter"],"headline-xl":["Plus Jakarta Sans"],"body-sm":["Inter"],"display-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"code-timecode":["Inter"],"headline-md":["Plus Jakarta Sans"],"title-lg":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"]},fontSize:{"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"500"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"700"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"code-timecode":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}]}}}};</script></head><body class="bg-background text-on-surface font-body-md text-body-md"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="px-space-md py-space-lg flex items-center gap-space-xs"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md text-headline-md"><span class="material-symbols-outlined text-[20px]">movie_edit</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md text-on-surface leading-none tracking-tight">Clipflow</span><span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Creator Studio</span></div></div><div class="px-space-xs py-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase text-outline tracking-wider block mb-space-2xs">Workspace</span><nav class="flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_16px_rgba(160,120,255,0.25)]"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-md text-body-md">Dashboard</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="discover-campaigns" href="#"><span class="material-symbols-outlined text-[18px]">explore</span><span class="font-body-md text-body-md">Discover Campaigns</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="saved-campaigns" href="#"><span class="material-symbols-outlined text-[18px]">bookmark</span><span class="font-body-md text-body-md">Saved Campaigns</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">video_library</span><span class="font-body-md text-body-md">Projects</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">folder_special</span><span class="font-body-md text-body-md">Asset Library</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="submissions" href="#"><span class="material-symbols-outlined text-[18px]">send</span><span class="font-body-md text-body-md">Submissions</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="earnings" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span class="font-body-md text-body-md">Earnings</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="calendar" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span class="font-body-md text-body-md">Calendar</span></a></nav></div><div class="px-space-xs py-space-xs mt-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase text-outline tracking-wider block mb-space-2xs">Creator Resources</span><nav class="flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_16px_rgba(160,120,255,0.25)]"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="editing-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">build</span><span class="font-body-md text-body-md">Editing Toolkit</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-xs transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_16px_rgba(160,120,255,0.25)]" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-md text-body-md">Learning Hub</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span><span class="font-body-md text-body-md">Reference Library</span></a></nav></div><div class="px-space-xs py-space-xs mt-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase text-outline tracking-wider block mb-space-2xs">System</span><nav class="flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_16px_rgba(160,120,255,0.25)]"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="notifications" href="#"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="font-body-md text-body-md">Notifications</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Settings</span></a></nav></div></div><div class="p-space-xs m-space-xs bg-surface-container rounded-xl flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs overflow-hidden"><div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col truncate"><span class="font-title-md text-title-md text-on-surface truncate leading-tight">Marcus Vance</span><span class="font-body-sm text-body-sm text-outline truncate">@marcus.ugc</span></div></div><button class="text-on-surface-variant hover:text-on-surface p-space-2xs rounded-lg hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-outline truncate"><span class="hover:text-on-surface transition-colors cursor-pointer">Dashboard</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface transition-colors cursor-pointer">Learning Hub</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface transition-colors cursor-pointer">Gaming Clips Editing</span><span class="text-outline-variant">/</span><span class="text-primary font-medium truncate">Lesson 03</span></div><div class="flex items-center gap-space-md"><div class="relative flex items-center"><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-body-sm text-body-sm text-outline pr-space-md">Search assets, briefs...</span><kbd class="bg-surface-container-high text-outline px-space-2xs py-0.5 rounded font-label-sm text-label-sm">⌘K</kbd></div></div><div class="flex items-center gap-space-xs text-on-surface-variant bg-surface-container-low px-space-sm py-space-xs rounded-lg"><span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span><span class="font-code-timecode text-code-timecode text-on-surface font-medium">02:44:18 UTC</span></div><button class="relative p-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 w-full px-gutter bg-surface min-h-screen"><div class="flex flex-col w-full pb-space-2xl">
+<!-- Interactive Prototype State Bar -->
+<div class="w-full bg-surface-container-lowest px-gutter py-space-xs rounded-xl flex items-center justify-between shadow-sm mb-space-lg overflow-x-auto">
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline mr-space-2xs">Prototype State:</span>
+<button class="proto-btn px-space-sm py-1 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container shadow-sm flex items-center gap-1.5 transition-all" onclick="setProtoState(this, 'active')">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+        Active Lesson (Lesson 03)
+      </button>
+<button class="proto-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" onclick="toggleModal('modal-path-overview')">
+        Learning Path Overview Modal
+      </button>
+<button class="proto-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" onclick="toggleModal('modal-practice-proj')">
+        Practice Project Modal
+      </button>
+<button class="proto-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" id="btn-toggle-complete" onclick="toggleCompletedState()">
+        Lesson Completed State
+      </button>
+<button class="proto-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1" onclick="toggleDrawer('drawer-resources')">
+<span class="material-symbols-outlined text-[14px]">attachment</span>
+        Resource Drawer View
+      </button>
+</div>
+<div class="hidden xl:flex items-center gap-space-xs shrink-0 pl-space-md">
+<span class="font-code-timecode text-code-timecode text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+        Studio 60 FPS Sync
+      </span>
+</div>
+</div>
+<!-- Page Header & Learning Path Meta Strip -->
+<div class="flex flex-col gap-space-md mb-space-xl">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<a class="inline-flex items-center gap-space-2xs text-on-surface-variant hover:text-primary transition-colors font-title-md text-title-md group" href="#">
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span>Back to Learning Hub</span>
+</a>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-title-md flex items-center gap-space-xs transition-colors" id="bookmark-btn" onclick="toggleBookmark(this)">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span>Bookmarked</span>
+</button>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-title-md flex items-center gap-space-xs transition-colors" onclick="copyShareLink()">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share Course</span>
+</button>
+</div>
+</div>
+<!-- Meta Information Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex flex-wrap items-center gap-space-sm min-w-0">
+<div class="px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sports_esports</span>
+          GAMING CLIPS EDITING • PATH 03
+        </div>
+<span class="text-outline-variant hidden sm:inline">•</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">tune</span>
+          Beginner to Intermediate
+        </div>
+<span class="text-outline-variant hidden sm:inline">•</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+          1h 45m Total (8 Lessons)
+        </div>
+</div>
+<!-- Quick Progress Bar Inline -->
+<div class="flex items-center gap-space-md min-w-[260px] max-w-sm">
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Recorded Progress</span>
+<span class="text-primary font-semibold" id="header-progress-text">3 of 8 Completed (38%)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container via-primary to-secondary transition-all duration-500 rounded-full" id="header-progress-bar" style="width: 38%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Workspace Grid: Two-Column (~70% / ~30%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- LEFT COLUMN (~70% on lg: col-span-8) -->
+<div class="lg:col-span-8 flex flex-col gap-space-xl min-w-0">
+<!-- 1. Large 16:9 Lesson Video Player -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-xl flex flex-col group/player">
+<!-- Video Source Info Bar -->
+<div class="px-space-md py-space-xs bg-surface-container-high/60 backdrop-blur-md flex items-center justify-between text-on-surface-variant font-code-timecode text-code-timecode">
+<div class="flex items-center gap-space-xs truncate">
+<span class="material-symbols-outlined text-[16px] text-primary">play_circle</span>
+<span class="truncate text-on-surface font-medium">GTA_Funny_Chase_Source_VOD_Cut.mp4</span>
+<span class="text-outline">•</span>
+<span>1080p60</span>
+<span class="text-outline">•</span>
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">Clipflow Original Lesson</span>
+</div>
+<span class="hidden sm:inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            Hardware Accelerated
+          </span>
+</div>
+<!-- Video Viewport Canvas with Overlays -->
+<div class="relative w-full aspect-video bg-surface-container-lowest flex items-center justify-center overflow-hidden">
+<!-- Simulated High-Impact Gameplay Backdrop Image -->
+<img class="w-full h-full object-cover select-none" data-alt="Dynamic dramatic nighttime Los Santos GTA V vehicle high-speed police chase cutdown, cinematic lens flare, high contrast neon city lights, sports car drifting through intersection with dramatic motion blur and volumetric fog, professional color grading with violet and deep obsidian tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJgCKtdcrTG4BOW0jk_L2nbapyFAjl7kd_IWIbUtyd8VOopiuoU-LcuGZZhwmpKajFJak06bg2f_FQcjNzX102y5N5itSoa1R1wPUibxaWjWXL24Jxjw81-TajR9FX_6wleKObotetfF8XTx-ILwRpp1-ROsgNrYE3TbQCT9qkbTzmoKAX62Ofyk7QO5MZOFll4Ng_NnoRoZ9FC6FqFk93jf5D_1gHmFUKA9tcEZw"/>
+<!-- Subtle Dark Scrim Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-surface-container-lowest/40 pointer-events-none"></div>
+<!-- 9:16 Vertical Safe Area Crop Guide (Dashed Guide for Shorts Framing) -->
+<div class="absolute inset-y-0 w-[31.6%] border-x-2 border-dashed border-primary/50 pointer-events-none flex flex-col justify-between p-space-xs bg-primary/5">
+<div class="flex justify-between items-center text-primary font-label-sm text-label-sm bg-surface-container-lowest/80 px-1 rounded">
+<span>9:16 Crop</span>
+<span class="material-symbols-outlined text-[12px]">crop</span>
+</div>
+<div class="text-center font-label-sm text-label-sm text-primary/70 tracking-widest uppercase">
+              TikTok / Shorts Safe Zone
+            </div>
+<div class="flex justify-between items-center text-primary/60 font-code-timecode text-[10px]">
+<span>Center Focal</span>
+<span>1080x1920</span>
+</div>
+</div>
+<!-- Audio Waveform Monitor Graphic Overlay (Bottom Right of Preview) -->
+<div class="absolute bottom-16 right-4 w-44 h-12 bg-surface-container-high/85 backdrop-blur-md rounded-lg p-space-2xs flex flex-col justify-between pointer-events-none">
+<div class="flex items-center justify-between text-outline font-label-sm text-[10px] px-1">
+<span>MIC SPIKE (LAUGHTER)</span>
+<span class="text-tertiary font-code-timecode">-2.1 dB</span>
+</div>
+<div class="flex items-end gap-[2px] h-6 px-1">
+<span class="w-1 bg-tertiary/60 rounded-t h-2"></span>
+<span class="w-1 bg-tertiary/70 rounded-t h-3"></span>
+<span class="w-1 bg-tertiary/60 rounded-t h-2"></span>
+<span class="w-1 bg-primary rounded-t h-5"></span>
+<span class="w-1 bg-primary rounded-t h-6 animate-pulse"></span>
+<span class="w-1 bg-primary rounded-t h-4"></span>
+<span class="w-1 bg-tertiary rounded-t h-3"></span>
+<span class="w-1 bg-tertiary/50 rounded-t h-1.5"></span>
+<span class="w-1 bg-tertiary/40 rounded-t h-2"></span>
+<span class="w-1 bg-primary rounded-t h-5"></span>
+<span class="w-1 bg-primary rounded-t h-6"></span>
+<span class="w-1 bg-tertiary rounded-t h-3"></span>
+<span class="w-1 bg-tertiary/40 rounded-t h-1"></span>
+<span class="w-1 bg-tertiary/30 rounded-t h-2"></span>
+</div>
+</div>
+<!-- Center Big Play Button (Tactile / Glassy) -->
+<button class="w-16 h-16 rounded-full bg-primary/90 text-on-primary flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all z-10 hover:bg-primary" id="main-play-btn" onclick="togglePlayState()">
+<span class="material-symbols-outlined text-[32px] ml-1" id="main-play-icon">play_arrow</span>
+</button>
+</div>
+<!-- Custom Studio Player Control Deck -->
+<div class="bg-surface-container-low px-space-md py-space-sm flex flex-col gap-space-xs">
+<!-- Scrubber Timeline with Hover Markers -->
+<div class="relative w-full h-3 flex items-center cursor-pointer group/scrub" onclick="handleScrub(event)">
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden relative">
+<!-- Buffered Track -->
+<div class="absolute left-0 top-0 h-full bg-surface-variant rounded-full" style="width: 72%;"></div>
+<!-- Active Progress Track -->
+<div class="absolute left-0 top-0 h-full bg-primary rounded-full transition-all" id="video-progress" style="width: 37.5%;"></div>
+</div>
+<!-- Playhead Handle -->
+<div class="absolute w-3.5 h-3.5 rounded-full bg-on-surface shadow-md -translate-x-1/2 transition-transform group-hover/scrub:scale-125" id="video-playhead" style="left: 37.5%;"></div>
+<!-- Bookmark markers along scrubber -->
+<div class="absolute w-1 h-2 bg-tertiary rounded-full top-0.5" style="left: 12%;" title="Audio Spike Marker"></div>
+<div class="absolute w-1 h-2 bg-secondary rounded-full top-0.5" style="left: 45%;" title="Pan-and-scan cut"></div>
+<div class="absolute w-1 h-2 bg-tertiary rounded-full top-0.5" style="left: 78%;" title="Export Keyframe"></div>
+</div>
+<!-- Bottom Control Strip -->
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-space-sm">
+<button class="text-on-surface hover:text-primary transition-colors flex items-center" onclick="togglePlayState()">
+<span class="material-symbols-outlined text-[24px]" id="deck-play-icon">play_arrow</span>
+</button>
+<div class="flex items-center gap-1 font-code-timecode text-code-timecode text-on-surface">
+<span id="time-current">04:15</span>
+<span class="text-outline">/</span>
+<span class="text-outline" id="time-total">11:20</span>
+</div>
+<!-- Volume Control -->
+<div class="hidden sm:flex items-center gap-1.5 ml-space-xs group/vol">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover/vol:text-on-surface">volume_up</span>
+<div class="w-16 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-4/5 h-full bg-outline group-hover/vol:bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Player Auxiliary Toggles -->
+<div class="flex items-center gap-space-xs">
+<!-- Playback Speed Pill -->
+<button class="px-space-xs py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-code-timecode text-[11px] transition-colors" onclick="cycleSpeed(this)">
+<span id="speed-label">1.0x</span>
+</button>
+<!-- Captions Pill -->
+<button class="px-space-xs py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center gap-1 transition-colors" id="cc-btn" onclick="toggleCC(this)">
+<span class="material-symbols-outlined text-[14px]">closed_caption</span>
+<span>CC Active</span>
+</button>
+<!-- Fullscreen Button -->
+<button class="p-1 rounded text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Verification Studio Subtext -->
+<div class="px-space-md py-space-2xs bg-surface-container text-outline font-body-sm text-body-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-tertiary">verified</span>
+<span>Clipflow Native Studio Lesson. Recorded in Premiere Pro 2024 &amp; CapCut Pro Desktop.</span>
+</div>
+</div>
+<!-- 2. Current Lesson Header & Fast Actions -->
+<div class="flex flex-col gap-space-md bg-surface-container rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs min-w-0">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-semibold">MODULE 01 • LESSON 03</span>
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-semibold tracking-tight">How to Find Funny and Engaging GTA Moments</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mt-1">
+              Master the art of scanning long gameplay streams, spotting high-energy comedic timing, detecting audio spikes, and cutting out dead air before viewer attention drops.
+            </p>
+</div>
+<!-- Quick Action Buttons on Right -->
+<div class="flex flex-wrap items-center gap-space-xs shrink-0">
+<button class="p-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" onclick="toggleLessonSave(this)" title="Save Lesson">
+<span class="material-symbols-outlined text-[20px]" id="lesson-bookmark-icon">bookmark_border</span>
+</button>
+<button class="p-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" onclick="copyShareLink()" title="Copy Lesson Link">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</button>
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold flex items-center gap-space-xs hover:shadow-[0_0_16px_rgba(160,120,255,0.35)] transition-all" id="btn-main-complete" onclick="toggleCompletedState()">
+<span class="material-symbols-outlined text-[20px]" id="complete-icon">check_circle</span>
+<span id="complete-label">Mark as Complete</span>
+</button>
+</div>
+</div>
+<!-- Metadata Tag Cloud -->
+<div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+<span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 11m 20s Duration
+          </span>
+<span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sports_esports</span> GTA V &amp; Sandbox Games
+          </span>
+<span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">content_cut</span> Pacing &amp; Hook Theory
+          </span>
+<span class="px-space-sm py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md flex items-center gap-1" id="lesson-status-chip">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Status: In Progress (Paused at 04:15)
+          </span>
+</div>
+</div>
+<!-- 3. What You'll Learn (Learning Objectives Bento) -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">lightbulb</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">What You'll Learn in This Lesson</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container shrink-0 flex items-center justify-center font-label-md text-label-md font-bold mt-0.5">
+              1
+            </div>
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+              Identify high-engagement comedic spikes in 3+ hour stream VODs without watching the full video in real time.
+            </p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container shrink-0 flex items-center justify-center font-label-md text-label-md font-bold mt-0.5">
+              2
+            </div>
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+              Recognize the 3-second hook trigger: sudden vehicle crashes, unexpected NPC dialogue glitches, and voice reactions.
+            </p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container shrink-0 flex items-center justify-center font-label-md text-label-md font-bold mt-0.5">
+              3
+            </div>
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+              Understand cut pacing: eliminating 80% of travel dead air while keeping total narrative continuity intact.
+            </p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container shrink-0 flex items-center justify-center font-label-md text-label-md font-bold mt-0.5">
+              4
+            </div>
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+              Frame horizontal 16:9 gameplay for high-retention 9:16 vertical shorts with essential pan-and-scan techniques.
+            </p>
+</div>
+</div>
+</div>
+<!-- 4. Lesson Notes & Step-by-Step Breakdown (Editorial) -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">menu_book</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Lesson Notes &amp; Step-by-Step Breakdown</h2>
+</div>
+<span class="font-body-sm text-body-sm text-outline">Read Time: ~4 mins</span>
+</div>
+<div class="flex flex-col gap-space-md text-on-surface-variant font-body-md text-body-md leading-relaxed">
+<!-- Step 1 -->
+<div class="flex flex-col gap-1.5">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold flex items-center gap-2">
+<span class="text-primary font-code-timecode">01.</span>
+              Ingest &amp; Scan Audio Waveforms First
+            </h3>
+<p>
+              When handling raw streamer archives that span 3 to 6 hours, never hit play from second zero. Drop the master file onto your timeline and expand your audio track height. Visual waveforms give away the punchlines before you hear them. Creators instinctively yell, laugh, or silence themselves right after unexpected in-game physics anomalies. Look for dynamic range transitions jumping from -18dB up to -4dB over an interval of 1.5 seconds.
+            </p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold flex items-center gap-2">
+<span class="text-primary font-code-timecode">02.</span>
+              Constructing the 3-Second Hook
+            </h3>
+<p>
+              Do not start with the car driving slowly down Vinewood Boulevard. Lead with the instant 0.8-second scream, the bumper collision, or the dialogue quote before cutting back to the setup. This inverted narrative structure immediately satisfies the modern viewer's scroll threshold while priming them to watch the rest of the clip for the context.
+            </p>
+</div>
+<!-- Pro Clipper Tip Callout Box -->
+<div class="bg-surface-container-high rounded-xl p-space-md flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">tips_and_updates</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Pro Clipper Tip</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Always inspect Twitch chat replays alongside the video timeline. When the chat log surges with <em>"KEKW"</em>, <em>"OMEGALUL"</em>, or question marks in rapid succession, you've located a mathematically verified virality peak.
+              </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold flex items-center gap-2">
+<span class="text-primary font-code-timecode">03.</span>
+              Trimming Dead Air (J-Cuts &amp; L-Cuts)
+            </h3>
+<p>
+              In short-form UGC, natural conversational pauses that feel fine on live stream will cause a 40% viewer drop-off. Trim every silent gap exceeding 0.35 seconds. Smooth these aggressive micro-cuts with audio crossfades (2 to 4 frames) to prevent harsh digital audio pops.
+            </p>
+</div>
+</div>
+</div>
+<!-- 5. Practice Exercise Card (High Priority Challenge) -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md shadow-md relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+            HANDS-ON PRACTICE • CHALLENGE 03
+          </div>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">military_tech</span> +150 XP towards Path Certification
+          </span>
+</div>
+<div class="flex flex-col gap-space-2xs">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Exercise: Cut a 30-Second GTA Viral Stunt Clip</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Download the provided raw gameplay VOD stem, isolate one comedic car chase or stunt fail, apply a 3-second hook, crop to 9:16 vertical, and export with synced subtitles.
+          </p>
+</div>
+<!-- Task Checklist -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-1">Checklist Requirements</span>
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded accent-primary bg-surface-container-high" onchange="updateChecklistProgress()" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Download raw lesson footage stem (<code class="text-primary font-code-timecode text-code-timecode">gta_stunt_raw_1080p.mp4</code>)</span>
+</label>
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded accent-primary bg-surface-container-high" onchange="updateChecklistProgress()" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Identify the comedic climax within first 20 seconds of footage</span>
+</label>
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input class="w-4 h-4 rounded accent-primary bg-surface-container-high" onchange="updateChecklistProgress()" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Apply 9:16 vertical crop with facecam or car focus tracker</span>
+</label>
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input class="w-4 h-4 rounded accent-primary bg-surface-container-high" onchange="updateChecklistProgress()" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Export final 30-second cutdown for TikTok/Shorts (H.264, 15 Mbps)</span>
+</label>
+</div>
+<!-- Exercise CTAs -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold flex items-center gap-space-xs hover:shadow-[0_0_16px_rgba(160,120,255,0.4)] transition-all" onclick="toggleModal('modal-practice-proj')">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+<span>Start Practice Project</span>
+</button>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-high text-on-surface font-title-md text-title-md hover:bg-surface-bright transition-colors">
+              Link Existing Project
+            </button>
+</div>
+<a class="font-body-sm text-body-sm text-primary hover:underline flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">download</span>
+            Download Raw Footage (420 MB .mp4)
+          </a>
+</div>
+</div>
+<!-- 6. Lesson Resources & Downloads Grid -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">folder_zip</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Lesson Resources &amp; Assets</h2>
+</div>
+<button class="font-body-sm text-body-sm text-primary hover:underline flex items-center gap-1" onclick="toggleDrawer('drawer-resources')">
+<span>View All in Drawer</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Asset 1 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md group hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col gap-1">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[20px]">movie</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate">gta_stunt_raw_1080p.mp4</span>
+<span class="font-body-sm text-body-sm text-outline">Raw Gameplay Asset • 420 MB</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Licensed for Practice</span>
+<button class="p-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Asset 2 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md group hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col gap-1">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate">Viral_Zoom_In_Preset.prfpset</span>
+<span class="font-body-sm text-body-sm text-outline">Premiere Preset • 1.2 MB</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-secondary">Free Commercial</span>
+<button class="p-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Asset 3 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md group hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col gap-1">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold truncate">VOD_Scrubbing_Cheatsheet.pdf</span>
+<span class="font-body-sm text-body-sm text-outline">PDF Guide • 2 Pages</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Instant Download</span>
+<button class="p-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 7. My Personal Notes Card -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">edit_note</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">My Personal Notes</h2>
+</div>
+<span class="font-body-sm text-body-sm text-outline" id="notes-status">Autosaved today at 14:18 EST</span>
+</div>
+<!-- Editor Toolbar -->
+<div class="bg-surface-container-low rounded-lg p-space-2xs flex items-center gap-space-xs">
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">format_bold</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">format_italic</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">code</span>
+</button>
+<span class="w-px h-4 bg-outline-variant mx-1"></span>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">add_link</span>
+</button>
+</div>
+<textarea class="w-full bg-surface-container-low text-on-surface p-space-md rounded-xl font-body-md text-body-md resize-y min-h-[120px] focus:outline-none focus:ring-1 focus:ring-primary placeholder-outline" id="creator-notes" placeholder="Type your personal insights and keyboard shortcuts here...">Remember to mute in-game radio music to prevent DMCA strikes on TikTok! Use 115% scale on funny NPC facial closeups to mask the 1080p stretch when punching in.</textarea>
+<div class="flex justify-end">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-md text-title-md flex items-center gap-1 transition-colors" onclick="saveUserNotes()">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Notes</span>
+</button>
+</div>
+</div>
+<!-- 8. Bottom Lesson Navigation -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-sm">
+<a class="flex items-center gap-space-2xs text-on-surface-variant hover:text-primary transition-colors text-left group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:-translate-x-1 transition-transform">chevron_left</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Previous</span>
+<span class="font-title-md text-title-md text-on-surface">Lesson 02 (Understanding Retention)</span>
+</div>
+</a>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-title-md flex items-center gap-1 transition-colors" onclick="toggleCompletedState()">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check</span>
+<span>Mark Complete</span>
+</button>
+<a class="flex items-center gap-space-2xs text-on-surface-variant hover:text-primary transition-colors text-right group" href="#">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Next</span>
+<span class="font-title-md text-title-md text-on-surface">Lesson 04 (Trimming Dead Air)</span>
+</div>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- RIGHT COLUMN (~30% on lg: col-span-4) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-20">
+<!-- 1. Overall Course Progress Card -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Path Progress</h3>
+<span class="font-title-lg text-title-lg text-primary font-bold" id="side-progress-pct">38%</span>
+</div>
+<!-- Custom Graphical Progress Ring + Info -->
+<div class="flex items-center gap-space-md">
+<div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3.5"></path>
+<path class="text-primary stroke-current transition-all duration-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" id="svg-ring-path" stroke-dasharray="38, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-code-timecode text-code-timecode text-on-surface font-semibold" id="ring-lessons-done">3/8</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Gaming Clips Master</span>
+<span class="font-body-sm text-body-sm text-outline">8 Lessons • 1h 45m Total</span>
+<span class="font-label-sm text-label-sm text-tertiary">Current: Lesson 03 of 08</span>
+</div>
+</div>
+<button class="w-full py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-md text-title-md transition-colors text-center" onclick="toggleModal('modal-path-overview')">
+          Open Full Path Map
+        </button>
+</div>
+<!-- 2. Sticky Course Curriculum Module List -->
+<div class="bg-surface-container rounded-xl p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex items-center justify-between px-space-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Curriculum</h3>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">3 Modules</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- MODULE 01: SOURCING (Active) -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-high transition-colors" onclick="toggleAccordion('mod-01-content')">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Module 01</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Sourcing &amp; Content Curation</span>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform" id="mod-01-icon">expand_less</span>
+</button>
+<!-- Module 01 Lessons -->
+<div class="flex flex-col divide-y-0 pb-space-xs" id="mod-01-content">
+<!-- Lesson 1 -->
+<a class="px-space-md py-space-xs flex items-center justify-between hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<div class="flex flex-col truncate">
+<span class="font-body-md text-body-md text-on-surface truncate group-hover:text-primary">01. Intro to Gaming Clipping</span>
+<span class="font-body-sm text-body-sm text-outline">Completed</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline shrink-0">08:15</span>
+</a>
+<!-- Lesson 2 -->
+<a class="px-space-md py-space-xs flex items-center justify-between hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<div class="flex flex-col truncate">
+<span class="font-body-md text-body-md text-on-surface truncate group-hover:text-primary">02. Understanding Retention</span>
+<span class="font-body-sm text-body-sm text-outline">Completed</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline shrink-0">12:40</span>
+</a>
+<!-- Lesson 3 (ACTIVE LESSON) -->
+<div class="px-space-md py-space-xs flex items-center justify-between bg-primary-container/20 relative shadow-[inset_3px_0_0_#d0bcff]" id="side-lesson-03">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-primary text-[18px]" id="side-lesson-03-icon">play_arrow</span>
+<div class="flex flex-col truncate">
+<span class="font-body-md text-body-md text-primary font-semibold truncate">03. Finding Funny Moments</span>
+<span class="font-body-sm text-body-sm text-primary/80" id="side-lesson-03-sub">Now Playing • 04:15</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-primary font-semibold shrink-0">11:20</span>
+</div>
+</div>
+</div>
+<!-- MODULE 02: PRECISION EDITING -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-high transition-colors" onclick="toggleAccordion('mod-02-content')">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold tracking-wider">Module 02</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Precision Editing &amp; Pacing</span>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform" id="mod-02-icon">expand_more</span>
+</button>
+<!-- Module 02 Lessons (Initially collapsed) -->
+<div class="hidden flex flex-col pb-space-xs" id="mod-02-content">
+<a class="px-space-md py-space-xs flex items-center justify-between hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-outline text-[18px]">radio_button_unchecked</span>
+<div class="flex flex-col truncate">
+<span class="font-body-md text-body-md text-on-surface truncate group-hover:text-primary">04. Trimming Dead Air &amp; Zooms</span>
+<span class="font-body-sm text-body-sm text-outline">Up Next</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline shrink-0">09:45</span>
+</a>
+<a class="px-space-md py-space-xs flex items-center justify-between hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-outline text-[18px]">radio_button_unchecked</span>
+<div class="flex flex-col truncate">
+<span class="font-body-md text-body-md text-on-surface truncate group-hover:text-primary">05. Adding SFX Hits</span>
+<span class="font-body-sm text-body-sm text-outline">Asset Pack Included</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline shrink-0">14:10</span>
+</a>
+<a class="px-space-md py-space-xs flex items-center justify-between hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-outline text-[18px]">radio_button_unchecked</span>
+<div class="flex flex-col truncate">
+<span class="font-body-md text-body-md text-on-surface truncate group-hover:text-primary">06. Animated Captions</span>
+<span class="font-body-sm text-body-sm text-outline">Preset Template</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline shrink-0">16:30</span>
+</a>
+</div>
+</div>
+<!-- MODULE 03: DELIVERY & PUBLISHING -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-high transition-colors" onclick="toggleAccordion('mod-03-content')">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold tracking-wider">Module 03</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Delivery &amp; Platform Publishing</span>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform" id="mod-03-icon">expand_more</span>
+</button>
+<!-- Module 03 Lessons (Initially collapsed) -->
+<div class="hidden flex flex-col pb-space-xs" id="mod-03-content">
+<a class="px-space-md py-space-xs flex items-center justify-between hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-outline text-[18px]">radio_button_unchecked</span>
+<div class="flex flex-col truncate">
+<span class="font-body-md text-body-md text-on-surface truncate group-hover:text-primary">07. 9:16 Reframe &amp; Bitrates</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline shrink-0">10:15</span>
+</a>
+<a class="px-space-md py-space-xs flex items-center justify-between hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-outline text-[18px]">lock</span>
+<div class="flex flex-col truncate">
+<span class="font-body-md text-body-md text-on-surface truncate group-hover:text-primary">08. Capstone Practice Review</span>
+<span class="font-body-sm text-body-sm text-outline">Path Milestone</span>
+</div>
+</div>
+<span class="font-code-timecode text-code-timecode text-outline shrink-0">22:00</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Related Practice Challenges & Next Steps -->
+<div class="bg-surface-container rounded-xl p-space-md flex flex-col gap-space-sm shadow-sm">
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Connected Workspace Hubs</h4>
+<a class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors flex items-center gap-space-sm group" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+</div>
+<div class="flex flex-col truncate">
+<span class="font-title-md text-title-md text-on-surface group-hover:text-primary truncate font-medium">GTA Comedy Challenge</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Linked to Project: 'GTA Funny Moments'</span>
+</div>
+</a>
+<a class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors flex items-center gap-space-sm group" href="#">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">build</span>
+</div>
+<div class="flex flex-col truncate">
+<span class="font-title-md text-title-md text-on-surface group-hover:text-primary truncate font-medium">Explore Editing Toolkit Presets</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Open Preset Library (Screen 24)</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- MODAL 1: Learning Path Overview Modal -->
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md hidden items-center justify-center p-space-md" id="modal-path-overview">
+<div class="bg-surface-container rounded-xl max-w-2xl w-full p-space-xl flex flex-col gap-space-lg shadow-2xl relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">map</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Mastery Roadmap</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Gaming Clips Editing Path</h3>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface p-1" onclick="toggleModal('modal-path-overview')">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        This comprehensive curriculum prepares creators for high-paying UGC gaming campaigns, Twitch clip sponsorships, and short-form algorithmic scaling.
+      </p>
+<div class="flex flex-col gap-space-sm max-h-[360px] overflow-y-auto pr-space-xs">
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between">
+<div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Module 01: Sourcing &amp; Hook Theory</span>
+<div class="text-tertiary font-body-sm text-body-sm">2 of 3 Completed • 1 In Progress</div>
+</div>
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between">
+<div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Module 02: Pacing, Dead Air &amp; Sound FX</span>
+<div class="text-outline font-body-sm text-body-sm">3 Lessons • 40m Total</div>
+</div>
+<span class="material-symbols-outlined text-outline">pending</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between">
+<div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Module 03: 9:16 Mastering &amp; Capstone Project</span>
+<div class="text-outline font-body-sm text-body-sm">2 Lessons • Certificate Eligible</div>
+</div>
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-high text-on-surface font-title-md text-title-md" onclick="toggleModal('modal-path-overview')">
+          Close Overview
+        </button>
+</div>
+</div>
+</div>
+<!-- MODAL 2: Practice Project Modal (Pre-populated) -->
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md hidden items-center justify-center p-space-md" id="modal-practice-proj">
+<div class="bg-surface-container rounded-xl max-w-lg w-full p-space-xl flex flex-col gap-space-md shadow-2xl relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">rocket_launch</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Clipflow Studio Engine</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Configure Practice Project</h3>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface p-1" onclick="toggleModal('modal-practice-proj')">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        This action automatically spins up a dedicated workspace folder with your downloaded lesson assets and timeline markers.
+      </p>
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-xl">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Project Name</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">GTA 30s Viral Stunt Cutdown — Practice</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Pre-linked Lesson</span>
+<span class="font-body-sm text-body-sm text-primary">Lesson 03: Finding Funny Moments</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Initial Workspace Assets</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">gta_stunt_raw_1080p.mp4 (420 MB), Viral_Zoom_In_Preset.prfpset</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-high text-on-surface font-title-md text-title-md" onclick="toggleModal('modal-practice-proj')">
+          Cancel
+        </button>
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold flex items-center gap-1 shadow-sm hover:shadow-[0_0_16px_rgba(160,120,255,0.4)] transition-all" onclick="confirmPracticeLaunch()">
+<span class="material-symbols-outlined text-[18px]">launch</span>
+          Open Studio Workspace
+        </button>
+</div>
+</div>
+</div>
+<!-- DRAWER: Resource Drawer View (Slide-over) -->
+<div class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface-container-low shadow-2xl p-space-xl flex flex-col justify-between transform translate-x-full transition-transform duration-300" id="drawer-resources">
+<div class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">folder_open</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Resource Drawer</h3>
+</div>
+<button class="text-outline hover:text-on-surface p-1" onclick="toggleDrawer('drawer-resources')">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">
+        Files and editing assets associated with <strong>Lesson 03 &amp; Module 01</strong>.
+      </span>
+<div class="flex flex-col gap-space-sm">
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary">video_file</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">gta_stunt_raw_1080p.mp4</span>
+<span class="font-body-sm text-body-sm text-outline">420 MB • Video Source</span>
+</div>
+</div>
+<button class="p-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary">tune</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Viral_Zoom_In_Preset.prfpset</span>
+<span class="font-body-sm text-body-sm text-outline">1.2 MB • Effect Preset</span>
+</div>
+</div>
+<button class="p-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary">picture_as_pdf</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Twitch_VOD_Cheatsheet.pdf</span>
+<span class="font-body-sm text-body-sm text-outline">148 KB • Guide</span>
+</div>
+</div>
+<button class="p-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<button class="w-full py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-md text-title-md" onclick="toggleDrawer('drawer-resources')">
+      Done
+    </button>
+</div>
+<!-- Notification Toast Container -->
+<div class="fixed bottom-6 right-6 z-50 bg-surface-container-highest text-on-surface px-space-md py-space-sm rounded-xl shadow-xl flex items-center gap-space-xs opacity-0 pointer-events-none transition-opacity duration-300" id="toast-msg">
+<span class="material-symbols-outlined text-tertiary text-[20px]" id="toast-icon">check_circle</span>
+<span class="font-body-md text-body-md" id="toast-text">Notification text</span>
+</div>
+</div>
+<script>
+  let isPlaying = false;
+  let isCompleted = false;
+  let isBookmarked = true;
+  let playbackSpeed = 1.0;
+  let isCCActive = true;
+
+  function showToast(message, icon = 'check_circle') {
+    const toast = document.getElementById('toast-msg');
+    const toastText = document.getElementById('toast-text');
+    const toastIcon = document.getElementById('toast-icon');
+    if (!toast || !toastText) return;
+    toastText.textContent = message;
+    toastIcon.textContent = icon;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2800);
+  }
+
+  function setProtoState(btn, state) {
+    document.querySelectorAll('.proto-btn').forEach(b => {
+      b.className = 'proto-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all';
+    });
+    btn.className = 'proto-btn px-space-sm py-1 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container shadow-sm flex items-center gap-1.5 transition-all';
+    
+    if (state === 'active') {
+      if (isCompleted) toggleCompletedState();
+      showToast('Switched to Active Lesson state');
+    }
+  }
+
+  function togglePlayState() {
+    isPlaying = !isPlaying;
+    const mainIcon = document.getElementById('main-play-icon');
+    const deckIcon = document.getElementById('deck-play-icon');
+    if (isPlaying) {
+      if (mainIcon) mainIcon.textContent = 'pause';
+      if (deckIcon) deckIcon.textContent = 'pause';
+      showToast('Playback started', 'play_arrow');
+    } else {
+      if (mainIcon) mainIcon.textContent = 'play_arrow';
+      if (deckIcon) deckIcon.textContent = 'play_arrow';
+      showToast('Playback paused', 'pause');
+    }
+  }
+
+  function toggleCompletedState() {
+    isCompleted = !isCompleted;
+    const completeIcon = document.getElementById('complete-icon');
+    const completeLabel = document.getElementById('complete-label');
+    const btnMain = document.getElementById('btn-main-complete');
+    const statusChip = document.getElementById('lesson-status-chip');
+    const sideIcon = document.getElementById('side-lesson-03-icon');
+    const sideSub = document.getElementById('side-lesson-03-sub');
+    const headerBar = document.getElementById('header-progress-bar');
+    const headerText = document.getElementById('header-progress-text');
+    const sidePct = document.getElementById('side-progress-pct');
+    const ringPath = document.getElementById('svg-ring-path');
+    const ringCount = document.getElementById('ring-lessons-done');
+
+    if (isCompleted) {
+      if (completeIcon) completeIcon.textContent = 'check_circle';
+      if (completeLabel) completeLabel.textContent = 'Completed';
+      if (btnMain) {
+        btnMain.classList.remove('bg-primary-container', 'text-on-primary-container');
+        btnMain.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+      }
+      if (statusChip) {
+        statusChip.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Status: Completed';
+        statusChip.className = 'px-space-sm py-1 rounded-full bg-tertiary/10 text-tertiary font-label-md text-label-md flex items-center gap-1';
+      }
+      if (sideIcon) {
+        sideIcon.textContent = 'check_circle';
+        sideIcon.className = 'material-symbols-outlined text-tertiary text-[18px]';
+      }
+      if (sideSub) sideSub.textContent = 'Lesson Completed ✓';
+
+      if (headerBar) headerBar.style.width = '50%';
+      if (headerText) headerText.textContent = '4 of 8 Completed (50%)';
+      if (sidePct) sidePct.textContent = '50%';
+      if (ringPath) ringPath.setAttribute('stroke-dasharray', '50, 100');
+      if (ringCount) ringCount.textContent = '4/8';
+
+      showToast('Lesson marked complete! +150 XP gained', 'military_tech');
+    } else {
+      if (completeIcon) completeIcon.textContent = 'check_circle';
+      if (completeLabel) completeLabel.textContent = 'Mark as Complete';
+      if (btnMain) {
+        btnMain.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+        btnMain.classList.add('bg-primary-container', 'text-on-primary-container');
+      }
+      if (statusChip) {
+        statusChip.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Status: In Progress (Paused at 04:15)';
+        statusChip.className = 'px-space-sm py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md flex items-center gap-1';
+      }
+      if (sideIcon) {
+        sideIcon.textContent = 'play_arrow';
+        sideIcon.className = 'material-symbols-outlined text-primary text-[18px]';
+      }
+      if (sideSub) sideSub.textContent = 'Now Playing • 04:15';
+
+      if (headerBar) headerBar.style.width = '38%';
+      if (headerText) headerText.textContent = '3 of 8 Completed (38%)';
+      if (sidePct) sidePct.textContent = '38%';
+      if (ringPath) ringPath.setAttribute('stroke-dasharray', '38, 100');
+      if (ringCount) ringCount.textContent = '3/8';
+
+      showToast('Lesson marked as in-progress');
+    }
+  }
+
+  function toggleLessonSave(btn) {
+    const icon = document.getElementById('lesson-bookmark-icon');
+    if (!icon) return;
+    if (icon.textContent === 'bookmark_border') {
+      icon.textContent = 'bookmark';
+      icon.classList.add('text-primary');
+      icon.style.fontVariationSettings = "'FILL' 1";
+      showToast('Lesson saved to bookmarks');
+    } else {
+      icon.textContent = 'bookmark_border';
+      icon.classList.remove('text-primary');
+      icon.style.fontVariationSettings = "'FILL' 0";
+      showToast('Removed from saved lessons');
+    }
+  }
+
+  function toggleBookmark(btn) {
+    isBookmarked = !isBookmarked;
+    const span = btn.querySelector('span:last-child');
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (isBookmarked) {
+      if (span) span.textContent = 'Bookmarked';
+      if (icon) {
+        icon.textContent = 'bookmark';
+        icon.classList.add('text-primary');
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+      showToast('Learning Path saved');
+    } else {
+      if (span) span.textContent = 'Bookmark Path';
+      if (icon) {
+        icon.textContent = 'bookmark_border';
+        icon.classList.remove('text-primary');
+        icon.style.fontVariationSettings = "'FILL' 0";
+      }
+      showToast('Path bookmark removed');
+    }
+  }
+
+  function cycleSpeed(btn) {
+    const speeds = [1.0, 1.25, 1.5, 2.0];
+    const currentIndex = speeds.indexOf(playbackSpeed);
+    playbackSpeed = speeds[(currentIndex + 1) % speeds.length];
+    const label = document.getElementById('speed-label');
+    if (label) label.textContent = playbackSpeed.toFixed(1) + 'x';
+    showToast(`Speed set to ${playbackSpeed.toFixed(1)}x`, 'speed');
+  }
+
+  function toggleCC(btn) {
+    isCCActive = !isCCActive;
+    if (isCCActive) {
+      btn.className = 'px-space-xs py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center gap-1 transition-colors';
+      btn.querySelector('span:last-child').textContent = 'CC Active';
+      showToast('Captions turned ON');
+    } else {
+      btn.className = 'px-space-xs py-0.5 rounded bg-surface-container text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors';
+      btn.querySelector('span:last-child').textContent = 'CC Off';
+      showToast('Captions turned OFF');
+    }
+  }
+
+  function handleScrub(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const pct = (pos * 100).toFixed(1) + '%';
+    const progressEl = document.getElementById('video-progress');
+    const playheadEl = document.getElementById('video-playhead');
+    if (progressEl) progressEl.style.width = pct;
+    if (playheadEl) playheadEl.style.left = pct;
+
+    const totalSeconds = 11 * 60 + 20;
+    const currentSeconds = Math.floor(pos * totalSeconds);
+    const m = Math.floor(currentSeconds / 60);
+    const s = currentSeconds % 60;
+    const timeCurrent = document.getElementById('time-current');
+    if (timeCurrent) timeCurrent.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }
+
+  function toggleAccordion(id) {
+    const el = document.getElementById(id);
+    const iconId = id.replace('-content', '-icon');
+    const icon = document.getElementById(iconId);
+    if (!el) return;
+    if (el.classList.contains('hidden')) {
+      el.classList.remove('hidden');
+      if (icon) icon.textContent = 'expand_less';
+    } else {
+      el.classList.add('hidden');
+      if (icon) icon.textContent = 'expand_more';
+    }
+  }
+
+  function toggleModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    if (modal.classList.contains('hidden')) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    } else {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function toggleDrawer(id) {
+    const drawer = document.getElementById(id);
+    if (!drawer) return;
+    if (drawer.classList.contains('translate-x-full')) {
+      drawer.classList.remove('translate-x-full');
+    } else {
+      drawer.classList.add('translate-x-full');
+    }
+  }
+
+  function confirmPracticeLaunch() {
+    toggleModal('modal-practice-proj');
+    showToast('Practice project created in Workspace!', 'folder_special');
+  }
+
+  function copyShareLink() {
+    navigator.clipboard?.writeText(window.location.href);
+    showToast('Lesson link copied to clipboard', 'content_copy');
+  }
+
+  function saveUserNotes() {
+    const status = document.getElementById('notes-status');
+    if (status) {
+      status.textContent = 'Saved just now';
+      setTimeout(() => {
+        status.textContent = 'Autosaved today at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }, 3000);
+    }
+    showToast('Notes saved successfully');
+  }
+
+  function updateChecklistProgress() {
+    showToast('Practice checklist updated', 'playlist_add_check');
+  }
+</script></main></div></body></html>

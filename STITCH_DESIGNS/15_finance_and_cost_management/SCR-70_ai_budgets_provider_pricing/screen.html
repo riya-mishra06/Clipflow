@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed":"#002113","primary":"#d0bcff","on-surface-variant":"#cbc3d7","on-error":"#690005","tertiary-fixed":"#6ffbbe","on-error-container":"#ffdad6","inverse-on-surface":"#2e3036","surface-container-high":"#282a2f","surface-container-low":"#1a1b21","secondary-fixed":"#e8ddff","on-tertiary-container":"#00311f","on-tertiary":"#003824","surface":"#111318","error":"#ffb4ab","surface-variant":"#33353a","surface-tint":"#d0bcff","surface-dim":"#111318","tertiary":"#4edea3","on-surface":"#e2e2e9","outline-variant":"#494454","inverse-primary":"#6d3bd7","inverse-surface":"#e2e2e9","surface-bright":"#37393f","on-secondary-container":"#bea8ff","on-tertiary-fixed-variant":"#005236","primary-fixed":"#e9ddff","on-secondary-fixed-variant":"#4f319c","secondary":"#cebdff","background":"#111318","surface-container":"#1e1f25","secondary-fixed-dim":"#cebdff","outline":"#958ea0","error-container":"#93000a","on-primary-fixed-variant":"#5516be","on-secondary-fixed":"#21005e","primary-container":"#a078ff","tertiary-container":"#00a572","primary-fixed-dim":"#d0bcff","tertiary-fixed-dim":"#4edea3","on-primary-fixed":"#23005c","surface-container-lowest":"#0c0e13","on-primary":"#3c0091","on-background":"#e2e2e9","surface-container-highest":"#33353a","on-secondary":"#381385","secondary-container":"#4f319c","on-primary-container":"#340080"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.5rem",gutter:"1.5rem","space-2xs":"0.25rem","gutter-mobile":"1rem","margin-mobile":"1rem","space-md":"1rem",margin:"2rem","space-xs":"0.5rem","space-2xl":"3rem","space-sm":"0.75rem","space-xl":"2rem"},fontFamily:{"headline-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"label-sm":["Inter"],"code-timecode":["Inter"],"headline-md":["Plus Jakarta Sans"],"title-md":["Inter"],"display-lg":["Plus Jakarta Sans"],"title-lg":["Inter"],"body-md":["Inter"],"body-sm":["Inter"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"headline-xl-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"code-timecode":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"500"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.03em",fontWeight:"700"}],"title-lg":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low border-r border-outline-variant/40 z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center gap-space-sm border-b border-outline-variant/40"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[20px]">movie_edit</span></div><div class="flex flex-col min-w-0"><span class="font-headline-md text-headline-md tracking-tight text-on-surface truncate">Clipflow</span><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider truncate">Studio v2.4</span></div></div><nav class="flex flex-col gap-space-md px-space-sm py-space-md" data-active-classes="bg-primary-container text-on-primary-container font-medium rounded-lg"><div class="flex flex-col gap-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline uppercase tracking-wider">Core</div><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-md text-body-md truncate">Dashboard</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">corporate_fare</span><span class="font-body-md text-body-md truncate">Workspaces</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">folder_open</span><span class="font-body-md text-body-md truncate">Projects</span></a></div><div class="flex flex-col gap-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline uppercase tracking-wider">Production &amp; Studios</div><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="clipping-studio" href="#"><span class="material-symbols-outlined text-[18px]">content_cut</span><span class="font-body-md text-body-md truncate">Clipping Studio</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="native-video-editor" href="#"><span class="material-symbols-outlined text-[18px]">video_settings</span><span class="font-body-md text-body-md truncate">Native Video Editor</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-body-md text-body-md truncate">Asset Library</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="storage-and-backups" href="#"><span class="material-symbols-outlined text-[18px]">cloud_done</span><span class="font-body-md text-body-md truncate">Storage &amp; Backups</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="font-body-md text-body-md truncate">Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome_motion</span><span class="font-body-md text-body-md truncate">Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">file_export</span><span class="font-body-md text-body-md truncate">Templates &amp; Exports</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reference-studio" href="#"><span class="material-symbols-outlined text-[18px]">style</span><span class="font-body-md text-body-md truncate">Reference Studio</span></a></div><div class="flex flex-col gap-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline uppercase tracking-wider">AI &amp; Growth</div><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">neurology</span><span class="font-body-md text-body-md truncate">AI Assistant</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span class="font-body-md text-body-md truncate">Trend Discovery</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-md text-body-md truncate">Campaigns</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">monetization_on</span><span class="font-body-md text-body-md truncate">Affiliates</span></a></div><div class="flex flex-col gap-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline uppercase tracking-wider">Distribution &amp; Business</div><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span class="font-body-md text-body-md truncate">Calendar &amp; Publish</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span class="font-body-md text-body-md truncate">Social Accounts</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">query_stats</span><span class="font-body-md text-body-md truncate">Analytics</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-xs py-space-2xs transition-colors bg-primary-container text-on-primary-container font-medium rounded-lg" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span class="font-body-md text-body-md truncate">Finance &amp; Budgets</span></a></div><div class="flex flex-col gap-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline uppercase tracking-wider">System &amp; Learning</div><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">task</span><span class="font-body-md text-body-md truncate">Background Jobs</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-md text-body-md truncate">Learning Hub</span></a><a class="flex items-center gap-space-sm px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md truncate">Settings</span></a></div></nav></div><div class="p-space-sm border-t border-outline-variant/40"><div class="flex items-center justify-between p-space-xs rounded-lg bg-surface-container"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Render Node 01</span></div><span class="font-code-timecode text-code-timecode text-outline">42ms</span></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/40 z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-space-2xs rounded-lg bg-surface-container border border-outline-variant/40"><span class="material-symbols-outlined text-primary text-[18px]">layers</span><span class="font-label-md text-label-md text-on-surface font-semibold">Creator Studio</span><span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span></div><div class="h-4 w-px bg-outline-variant/40"></div><nav class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md"><span class="text-outline hover:text-on-surface cursor-pointer transition-colors">Dashboard</span><span class="text-outline">/</span><span class="text-outline hover:text-on-surface cursor-pointer transition-colors">Finance</span><span class="text-outline">/</span><span class="text-on-surface font-semibold">AI Budgets</span></nav></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-md px-space-sm py-1.5 rounded-lg bg-surface-container border border-outline-variant/40 text-outline hover:border-outline hover:text-on-surface transition-all" type="button"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-body-sm text-body-sm">Search assets, timeline, presets...</span></div><kbd class="px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 font-code-timecode text-[10px] text-on-surface-variant">⌘K</kbd></button><a class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/40 hover:bg-surface-container transition-colors" data-path="background-jobs" href="#"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-label-sm text-label-sm text-on-surface font-medium tabular-nums">2 Active Jobs</span></a><button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary"></span></button><div class="h-6 w-px bg-outline-variant/40"></div><div class="flex items-center gap-space-sm pl-space-2xs"><div class="flex flex-col items-end"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Marcus Vance</span><span class="font-label-sm text-label-sm text-outline leading-tight">@marcus.ugc</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 w-full min-h-screen bg-surface-container-lowest"><div class="flex flex-col w-full">
+<div class="max-w-[1600px] w-full mx-auto p-space-lg space-y-space-lg">
+<!-- Screen Title & Top Control Strip -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-space-2xs min-w-0">
+<div class="flex items-center gap-space-xs text-outline font-label-sm uppercase tracking-wider">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Telemetry Protocol 8.4</span>
+<span class="text-outline-variant">/</span>
+<span>Multi-Tenant Ledger</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">AI Budgets &amp; Provider Pricing</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-4xl">Autonomous token burn governance, multi-tenant workspace credit allocations, atomic in-flight reservations, and upstream API unit rate monitoring.</p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="h-10 px-space-md rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Ledger (.csv / .json)</span>
+</button>
+<button class="h-10 px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container hover:text-on-primary-container transition-all active:translate-y-px shadow-sm flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Edit Budget Limits</span>
+</button>
+</div>
+</div>
+<!-- Segmented Navigation Tabs -->
+<div class="flex items-center justify-between bg-surface-container-low p-1.5 rounded-xl">
+<div class="flex items-center gap-1">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-all shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Budget Caps</span>
+<span class="ml-1 px-1.5 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] tabular-nums font-semibold">4 Workspaces</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-all font-label-md text-label-md" type="button">
+<span>AI Usage &amp; Credits</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-all font-label-md text-label-md" type="button">
+<span>Provider Pricing Registry</span>
+</button>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs pr-2 font-code-timecode text-[11px] text-outline tabular-nums">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+<span>Synced with Vertex &amp; OpenAI: 42s ago</span>
+</div>
+</div>
+<!-- Section 1: Global Governance Overview Ribbon -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Global Cap -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Global Studio Cap</span>
+<span class="material-symbols-outlined text-outline text-[18px]">account_balance</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface tabular-nums tracking-tight font-bold">$1,000.00</span>
+<span class="font-label-sm text-label-sm text-outline">/ month</span>
+</div>
+<div class="flex flex-col gap-1 pt-1">
+<div class="flex justify-between font-label-sm text-label-sm tabular-nums">
+<span class="text-on-surface-variant">$698.50 Allocated (5 spaces)</span>
+<span class="text-tertiary font-medium">$301.50 Reserve</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 69.85%;"></div>
+</div>
+</div>
+</div>
+<!-- Realized MTD Burn -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Realized MTD Burn</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">trending_up</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-primary tabular-nums tracking-tight font-bold">$285.10</span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium tabular-nums">28.51% consumed</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-1 tabular-nums">
+<span>Target Run-Rate: $32.25/day</span>
+<span class="text-tertiary font-semibold">On Track</span>
+</div>
+</div>
+<!-- Atomic In-Flight Reservations -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">In-Flight Lock (Atomic)</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">lock_clock</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface tabular-nums tracking-tight font-bold">$42.80</span>
+<span class="font-label-sm text-label-sm text-outline">encumbered</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-1">
+<span>6 Active Generation Jobs</span>
+<span class="font-code-timecode text-outline text-[11px] tabular-nums">Comfy / 11Labs / Flash</span>
+</div>
+</div>
+<!-- Circuit-Breaker Policy -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Halt Safety Barrier</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold tracking-tight">Strict 95% Halt</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary text-label-sm font-semibold uppercase">Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1 leading-tight">
+          Overrun guard active. Automatic failover to local node or manual BYOK Google Flow bypass.
+        </p>
+</div>
+</div>
+<!-- Section 2: Multi-Segmented Budget & Atomic Reservation Visualizer -->
+<div class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Global Allocation Distribution &amp; Pipeline Hold</h2>
+<p class="font-body-sm text-body-sm text-outline">Real-time aggregate capital commitment across cloud API endpoints and active job renders.</p>
+</div>
+<div class="flex items-center gap-space-md font-label-sm text-label-sm tabular-nums">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-primary"></span>
+<span class="text-on-surface">Spent: $285.10 (28.5%)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-secondary"></span>
+<span class="text-on-surface">Reserved: $42.80 (4.3%)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-surface-container-high"></span>
+<span class="text-on-surface-variant">Available: $672.10 (67.2%)</span>
+</div>
+</div>
+</div>
+<!-- Segmented Bar -->
+<div class="w-full h-4 rounded-lg bg-surface-container-high flex overflow-hidden p-0.5">
+<div class="h-full bg-primary rounded-l-md transition-all duration-500" style="width: 28.51%;" title="Realized Spent: $285.10"></div>
+<div class="h-full bg-secondary transition-all duration-500" style="width: 4.28%;" title="In-Flight Reserved: $42.80"></div>
+<div class="h-full bg-transparent flex-1" title="Available Headroom: $672.10"></div>
+</div>
+<!-- Explanatory Callout Banner -->
+<div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">lock_reset</span>
+<div class="space-y-0.5">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Atomic Reservation Lock Architecture</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            In-flight video rendering, diarization, and multimodal storyboard tasks hold worst-case token allowances via an atomic mutex lock. Upon pipeline dispatch resolution or task termination, unburned credits release back to the workspace pool instantly.
+          </p>
+</div>
+</div>
+</div>
+<!-- Section 3: Workspace Budget Allocation Cards (4 Grid) -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Workspace Quota Management</h2>
+<p class="font-body-sm text-body-sm text-outline">Dedicated credit envelopes per production team with hard autonomous throttling boundaries.</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider tabular-nums">4 Active Containers</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Nexus Gaming Studio -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase">Gaming &amp; Esports</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Nexus Gaming Studio</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold tabular-nums">
+                Healthy
+              </span>
+</div>
+<div class="pt-2 flex items-baseline justify-between tabular-nums">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">$184.50</span>
+<span class="font-label-sm text-label-sm text-outline">Cap: $250.00 / mo</span>
+</div>
+<!-- Segmented progress bar -->
+<div class="space-y-1">
+<div class="w-full h-2 rounded-full bg-surface-container-high flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 73.8%;"></div>
+<div class="h-full bg-secondary" style="width: 5.68%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline tabular-nums">
+<span>Burn: 73.8%</span>
+<span>Avail: $51.30</span>
+</div>
+</div>
+<div class="pt-2 space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Primary Active Workflows:</span>
+<ul class="font-body-sm text-body-sm text-outline space-y-1">
+<li class="flex items-center gap-1.5 truncate">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="truncate">Stunt Clip Hook Analysis (Gemini 1.5 Pro)</span>
+</li>
+<li class="flex items-center gap-1.5 truncate">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="truncate">Remotion Kinetic Audio VFX</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-code-timecode text-[11px] text-outline tabular-nums">Hold: $14.20 (3 jobs)</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-xs py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" type="button">
+                View Log
+              </button>
+<button class="px-space-xs py-1 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                Adjust Cap
+              </button>
+</div>
+</div>
+</div>
+<!-- Card 2: Aura Editorial & Fashion -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase">Editorial &amp; Commercial</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Aura Editorial &amp; Fashion</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold tabular-nums">
+                Normal
+              </span>
+</div>
+<div class="pt-2 flex items-baseline justify-between tabular-nums">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">$64.20</span>
+<span class="font-label-sm text-label-sm text-outline">Cap: $150.00 / mo</span>
+</div>
+<div class="space-y-1">
+<div class="w-full h-2 rounded-full bg-surface-container-high flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 42.8%;"></div>
+<div class="h-full bg-secondary" style="width: 4.33%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline tabular-nums">
+<span>Burn: 42.8%</span>
+<span>Avail: $79.30</span>
+</div>
+</div>
+<div class="pt-2 space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Primary Active Workflows:</span>
+<ul class="font-body-sm text-body-sm text-outline space-y-1">
+<li class="flex items-center gap-1.5 truncate">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="truncate">Runway B-roll Multimodal Ingest</span>
+</li>
+<li class="flex items-center gap-1.5 truncate">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="truncate">Color LUT Automated Profiling</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-code-timecode text-[11px] text-outline tabular-nums">Hold: $6.50 (1 job)</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-xs py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" type="button">
+                View Log
+              </button>
+<button class="px-space-xs py-1 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                Adjust Cap
+              </button>
+</div>
+</div>
+</div>
+<!-- Card 3: Glow & Co. Beauty -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase">UGC &amp; Skincare</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Glow &amp; Co. Beauty</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold tabular-nums">
+                Normal
+              </span>
+</div>
+<div class="pt-2 flex items-baseline justify-between tabular-nums">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">$122.80</span>
+<span class="font-label-sm text-label-sm text-outline">Cap: $200.00 / mo</span>
+</div>
+<div class="space-y-1">
+<div class="w-full h-2 rounded-full bg-surface-container-high flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 61.4%;"></div>
+<div class="h-full bg-secondary" style="width: 6.05%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline tabular-nums">
+<span>Burn: 61.4%</span>
+<span>Avail: $65.10</span>
+</div>
+</div>
+<div class="pt-2 space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Primary Active Workflows:</span>
+<ul class="font-body-sm text-body-sm text-outline space-y-1">
+<li class="flex items-center gap-1.5 truncate">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="truncate">Whisper Diarization Transcription</span>
+</li>
+<li class="flex items-center gap-1.5 truncate">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="truncate">ElevenLabs ASMR Voice Model</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-code-timecode text-[11px] text-outline tabular-nums">Hold: $12.10 (2 jobs)</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-xs py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" type="button">
+                View Log
+              </button>
+<button class="px-space-xs py-1 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                Adjust Cap
+              </button>
+</div>
+</div>
+</div>
+<!-- Card 4: HyperViral AI Labs (Warning State) -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between space-y-space-md relative overflow-hidden">
+<div class="space-y-space-xs">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase">Synthetic Media</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">HyperViral AI Labs</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm font-semibold tabular-nums flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                95.0% Throttle
+              </span>
+</div>
+<div class="pt-2 flex items-baseline justify-between tabular-nums">
+<span class="font-headline-lg text-headline-lg text-error font-bold">$285.10</span>
+<span class="font-label-sm text-label-sm text-outline">Cap: $300.00 / mo</span>
+</div>
+<div class="space-y-1">
+<div class="w-full h-2 rounded-full bg-surface-container-high flex overflow-hidden">
+<div class="h-full bg-error" style="width: 95.03%;"></div>
+<div class="h-full bg-secondary" style="width: 3.33%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline tabular-nums">
+<span class="text-error font-semibold">Burn: 95.0%</span>
+<span class="text-error">Avail: $4.90</span>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-container text-body-sm text-on-surface-variant space-y-1">
+<div class="flex items-center gap-1 text-primary font-semibold text-label-sm">
+<span class="material-symbols-outlined text-[16px]">alt_route</span>
+<span>Auto-routing to Google Flow bridge</span>
+</div>
+<p class="text-[11px] text-outline">Cloud token caps restricted. Zero-compute local dispatch enforced.</p>
+</div>
+<div class="pt-1 space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Primary Active Workflows:</span>
+<ul class="font-body-sm text-body-sm text-outline space-y-1">
+<li class="flex items-center gap-1.5 truncate">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="truncate">Automated Faceless Video Engine</span>
+</li>
+<li class="flex items-center gap-1.5 truncate">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="truncate">SDXL LTX Video Neural Seeds</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-code-timecode text-[11px] text-outline tabular-nums">Hold: $10.00</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-xs py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-primary-container hover:text-on-primary-container transition-all" type="button">
+                Urgent Top-Up
+              </button>
+<button class="px-space-xs py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" type="button">
+                Adjust Cap
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Provider Pricing Registry & Cost Benchmarks Table -->
+<div class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Provider Pricing Registry &amp; Cost Benchmarks</h2>
+<p class="font-body-sm text-body-sm text-outline">Configured upstream model unit rates with actual Clipflow Studio task telemetry benchmarks.</p>
+</div>
+<!-- Table Filters & Search -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container text-outline">
+<span class="material-symbols-outlined text-[16px]">search</span>
+<input class="bg-transparent border-0 outline-none text-body-sm text-on-surface placeholder-outline w-44 font-body-sm" placeholder="Filter models or providers..." type="text"/>
+</div>
+<div class="flex items-center bg-surface-container p-0.5 rounded-lg text-label-sm">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-medium" type="button">All Modalities</button>
+<button class="px-2.5 py-1 text-outline hover:text-on-surface transition-colors" type="button">LLM Text</button>
+<button class="px-2.5 py-1 text-outline hover:text-on-surface transition-colors" type="button">Vision</button>
+<button class="px-2.5 py-1 text-outline hover:text-on-surface transition-colors" type="button">Voice/Audio</button>
+<button class="px-2.5 py-1 text-outline hover:text-on-surface transition-colors" type="button">Video Latent</button>
+</div>
+<button class="p-2 rounded-lg bg-surface-container text-outline hover:text-on-surface transition-colors" title="Export Pricing Spec (.json)" type="button">
+<span class="material-symbols-outlined text-[18px]">data_object</span>
+</button>
+</div>
+</div>
+<!-- Enterprise Rate Card Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md rounded-l-lg">Provider &amp; Engine</th>
+<th class="py-3 px-space-md">Model / Endpoint</th>
+<th class="py-3 px-space-md">Modality &amp; Studio Task</th>
+<th class="py-3 px-space-md">Upstream Per-Unit Rate</th>
+<th class="py-3 px-space-md">Clipflow Task Cost (Avg)</th>
+<th class="py-3 px-space-md">Billing Architecture</th>
+<th class="py-3 px-space-md rounded-r-lg text-right">Route Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-surface-container-high">
+<!-- Row 1: Gemini 1.5 Pro -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md font-medium text-on-surface flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Google Gemini</span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-[13px] text-primary tabular-nums">gemini-1.5-pro</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface">Multimodal Video &amp; Scripting</span>
+<span class="font-label-sm text-label-sm text-outline">Hook gen, B-roll timing sync</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface-variant font-code-timecode text-[12px]">
+                $1.25 / 1M in • $5.00 / 1M out
+              </td>
+<td class="py-3.5 px-space-md tabular-nums font-semibold text-on-surface font-code-timecode text-[13px]">
+                ~$0.0035 <span class="font-normal text-outline text-[11px]">/ 60s hook</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline font-label-sm text-label-sm">Vertex Direct API</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Active
+                </span>
+</td>
+</tr>
+<!-- Row 2: Gemini 1.5 Flash -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md font-medium text-on-surface flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Google Gemini</span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-[13px] text-primary tabular-nums">gemini-1.5-flash</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface">VOD Keyframe Breakdown</span>
+<span class="font-label-sm text-label-sm text-outline">Forensic Demux &amp; scene indexing</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface-variant font-code-timecode text-[12px]">
+                $0.075 / 1M in • $0.30 / 1M out
+              </td>
+<td class="py-3.5 px-space-md tabular-nums font-semibold text-on-surface font-code-timecode text-[13px]">
+                ~$0.00021 <span class="font-normal text-outline text-[11px]">/ full demux</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline font-label-sm text-label-sm">Google AI Direct</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Active
+                </span>
+</td>
+</tr>
+<!-- Row 3: GPT-4o -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md font-medium text-on-surface flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>OpenAI</span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-[13px] text-secondary tabular-nums">gpt-4o-2024-08-06</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface">Structured Script &amp; JSON Engine</span>
+<span class="font-label-sm text-label-sm text-outline">JSON timeline EDL generation</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface-variant font-code-timecode text-[12px]">
+                $2.50 / 1M in • $10.00 / 1M out
+              </td>
+<td class="py-3.5 px-space-md tabular-nums font-semibold text-on-surface font-code-timecode text-[13px]">
+                ~$0.0142 <span class="font-normal text-outline text-[11px]">/ script package</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline font-label-sm text-label-sm">OpenAI Platform</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Active (Failover)
+                </span>
+</td>
+</tr>
+<!-- Row 4: Whisper-v3 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md font-medium text-on-surface flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>OpenAI / CoreML</span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-[13px] text-tertiary tabular-nums">whisper-v3-metal-fp16</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface">Transcription &amp; Speaker Diarization</span>
+<span class="font-label-sm text-label-sm text-outline">Word-level kinetic timestamping</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-tertiary font-code-timecode text-[12px]">
+                $0.00 / local Metal run
+              </td>
+<td class="py-3.5 px-space-md tabular-nums font-semibold text-tertiary font-code-timecode text-[13px]">
+                $0.0000 <span class="font-normal text-outline text-[11px]">/ zero cloud cost</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold">Local Node Free</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Local Host
+                </span>
+</td>
+</tr>
+<!-- Row 5: ElevenLabs -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md font-medium text-on-surface flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>ElevenLabs</span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-[13px] text-primary tabular-nums">eleven_multilingual_v2</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface">Creator Voice Clone &amp; ASMR Stems</span>
+<span class="font-label-sm text-label-sm text-outline">Hyper-expressive speech synthesis</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface-variant font-code-timecode text-[12px]">
+                $0.30 / 1,000 characters
+              </td>
+<td class="py-3.5 px-space-md tabular-nums font-semibold text-on-surface font-code-timecode text-[13px]">
+                ~$0.0450 <span class="font-normal text-outline text-[11px]">/ 30s voiceover</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline font-label-sm text-label-sm">Enterprise Tier Block</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Active
+                </span>
+</td>
+</tr>
+<!-- Row 6: SDXL + LTX Video RunPod -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md font-medium text-on-surface flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>RunPod NVMM</span>
+</td>
+<td class="py-3.5 px-space-md font-code-timecode text-[13px] text-secondary tabular-nums">ltx-video-cluster-02</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface">Neural Video Latents Synthesis</span>
+<span class="font-label-sm text-label-sm text-outline">B-roll motion diffusion generation</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md tabular-nums text-on-surface-variant font-code-timecode text-[12px]">
+                $0.44 / GPU Hr (RTX 4090)
+              </td>
+<td class="py-3.5 px-space-md tabular-nums font-semibold text-on-surface font-code-timecode text-[13px]">
+                ~$0.0910 <span class="font-normal text-outline text-[11px]">/ 5s visual cut</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline font-label-sm text-label-sm">On-Demand Spot Pod</span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Active
+                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section 5: Budget Governance & Hard Enforcement Safeguards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Safeguard 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">lock</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold pt-1">Atomic Reservation Engine</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Prevents simultaneous generation double-spend across parallel workspaces via distributed Redis mutex locks with 15-minute lease TTLs.
+        </p>
+<div class="pt-2 font-code-timecode text-[11px] text-outline tabular-nums">
+          TTL: 900s • Auto-Reversion: Guaranteed
+        </div>
+</div>
+<!-- Safeguard 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">swap_calls</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold pt-1">Auto-Fallback Cascade</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Pipelines automatically downscale from expensive foundation models to ultra-efficient tiers (GPT-4o → Gemini Flash) when workspace spend exceeds 90%.
+        </p>
+<div class="pt-2 font-code-timecode text-[11px] text-outline tabular-nums">
+          Tier 1: GPT-4o • Cascade: Gemini 1.5 Flash
+        </div>
+</div>
+<!-- Safeguard 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">terminal</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold pt-1">Manual BYOK &amp; Google Flow Bridge</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          If workspace caps are strictly locked, creators retain instant zero-cost dispatch via manual copy-paste bridges to external web sessions.
+        </p>
+<div class="pt-2 font-code-timecode text-[11px] text-outline tabular-nums">
+          Zero Token Cost • Manual Bridge Ready
+        </div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-11",
+  "stitchScreenId": "ed9b29f831b54f29912d44419e8fc3dc",
+  "module": "03_projects_and_workspaces",
+  "title": "Clipflow - Creator Studio Content Planning",
+  "specTitle": "Clipflow - Creator Studio Content Planning",
+  "route": "/projects/[id]/planning",
+  "parentScreen": "SCR-10 (`/projects/[id]`)",
+  "width": "3584",
+  "height": "2376",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/ed9b29f831b54f29912d44419e8fc3dc/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/ed9b29f831b54f29912d44419e8fc3dc/fileEntries/screenshot",
+  "localDir": "03_projects_and_workspaces/SCR-11_content_planning"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-36",
+  "stitchScreenId": "1aafd8e8a9fb4d3a86bbb1eb37f3bd37",
+  "module": "08_ugc_studio",
+  "title": "Clipflow - Creator Studio UGC Studio: Scene Review, Voiceover & Captions (Studio Obsidian)",
+  "specTitle": "UGC Studio \u2014 Scene Review, Voiceover & Captions",
+  "route": "/studio/ugc/[projectId]/review",
+  "parentScreen": "SCR-33 (`/studio/ugc/[projectId]`)",
+  "width": "2560",
+  "height": "2674",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/0abc87334388433fa7d9ba53b506d58e",
+  "screenshotResource": "projects/7193177268084455593/files/178ef326622246b0be7d00b6b8984583",
+  "localDir": "08_ugc_studio/SCR-36_ugc_studio_scene_review_voiceover_captions"
+}

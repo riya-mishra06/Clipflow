@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-72",
+  "stitchScreenId": "d8787f822ff34a11a95f44534a6a764b",
+  "module": "16_social_media_and_publishing",
+  "title": "Clipflow - Creator Studio Social Accounts & Channels (Studio Obsidian)",
+  "specTitle": "Social Accounts & Channels",
+  "route": "/social-accounts",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "2618",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/ef9336680a92490fbe2f1390992759c6",
+  "screenshotResource": "projects/7193177268084455593/files/a6b235bd057b4102848dc40b127af5c7",
+  "localDir": "16_social_media_and_publishing/SCR-72_social_accounts_channels"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-20",
+  "stitchScreenId": "8dc01a6ca5534e928eb2810fc1169975",
+  "module": "05_background_jobs_and_operations",
+  "title": "Clipflow - Creator Studio Background Jobs (Studio Obsidian)",
+  "specTitle": "Background Jobs Queue",
+  "route": "/jobs",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "3276",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/3c2968aee727496283da40d2d7f5fb56",
+  "screenshotResource": "projects/7193177268084455593/files/b13894c6867f41a8a7fab3a0349a2215",
+  "localDir": "05_background_jobs_and_operations/SCR-20_background_jobs_queue"
+}

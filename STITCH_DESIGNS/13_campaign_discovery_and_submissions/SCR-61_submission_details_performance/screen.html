@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary": "#4edea3",
+          "primary-fixed": "#e9ddff",
+          "on-primary-fixed": "#23005c",
+          "primary-container": "#a078ff",
+          "on-error-container": "#ffdad6",
+          "error": "#ffb4ab",
+          "tertiary-fixed": "#6ffbbe",
+          "secondary": "#cebdff",
+          "surface-bright": "#37393f",
+          "surface-container-lowest": "#0c0e13",
+          "inverse-primary": "#6d3bd7",
+          "on-surface": "#e2e2e9",
+          "surface-container-low": "#1a1b21",
+          "on-secondary-fixed": "#21005e",
+          "error-container": "#93000a",
+          "surface-tint": "#d0bcff",
+          "secondary-fixed-dim": "#cebdff",
+          "on-secondary-fixed-variant": "#4f319c",
+          "surface-dim": "#111318",
+          "primary": "#d0bcff",
+          "on-tertiary-fixed": "#002113",
+          "secondary-container": "#4f319c",
+          "on-primary-container": "#340080",
+          "on-secondary-container": "#bea8ff",
+          "surface-container": "#1e1f25",
+          "inverse-surface": "#e2e2e9",
+          "surface-variant": "#33353a",
+          "on-error": "#690005",
+          "secondary-fixed": "#e8ddff",
+          "on-tertiary-fixed-variant": "#005236",
+          "surface-container-high": "#282a2f",
+          "on-background": "#e2e2e9",
+          "tertiary-container": "#00a572",
+          "on-tertiary": "#003824",
+          "surface": "#111318",
+          "tertiary-fixed-dim": "#4edea3",
+          "on-tertiary-container": "#00311f",
+          "inverse-on-surface": "#2e3036",
+          "on-primary": "#3c0091",
+          "outline-variant": "#494454",
+          "background": "#111318",
+          "primary-fixed-dim": "#d0bcff",
+          "surface-container-highest": "#33353a",
+          "on-primary-fixed-variant": "#5516be",
+          "outline": "#958ea0",
+          "on-surface-variant": "#cbc3d7",
+          "on-secondary": "#381385"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-2xs": "0.25rem",
+          "space-xl": "2rem",
+          "margin-mobile": "1rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.75rem",
+          "space-xs": "0.5rem",
+          "gutter-mobile": "1rem",
+          "space-2xl": "3rem",
+          "gutter": "1.5rem",
+          "margin": "2rem",
+          "space-md": "1rem"
+        },
+        "fontFamily": {
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "title-md": [
+            "Inter"
+          ],
+          "title-lg": [
+            "Inter"
+          ],
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "display-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "code-timecode": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "500"
+            }
+          ],
+          "title-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "500"
+            }
+          ],
+          "title-lg": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-lg-mobile": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "code-timecode": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl-mobile": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      }
+    }
+  }</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-16 px-space-md flex items-center gap-space-xs"><div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-secondary-container text-[20px]">movie_edit</span></div><div class="flex flex-col"><span class="font-headline-md text-title-md font-bold tracking-tight text-on-surface leading-none">Clipflow</span><span class="font-label-sm text-label-sm tracking-wider uppercase text-primary font-semibold mt-0.5">Creator Studio</span></div></div><nav class="flex-1 px-space-xs space-y-space-md py-space-xs" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold shadow-[0_0_16px_rgba(160,120,255,0.2)]"><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Workspace</div><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-md text-body-md">Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="discover-campaigns" href="#"><span class="material-symbols-outlined text-[18px]">explore</span><span class="font-body-md text-body-md">Discover Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="saved-campaigns" href="#"><span class="material-symbols-outlined text-[18px]">bookmark</span><span class="font-body-md text-body-md">Saved Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">video_library</span><span class="font-body-md text-body-md">Projects</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">folder_special</span><span class="font-body-md text-body-md">Asset Library</span></a><a aria-current="page" class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg transition-colors bg-secondary-container text-on-secondary-container font-semibold shadow-[0_0_16px_rgba(160,120,255,0.2)]" data-path="submission-details" href="#"><span class="material-symbols-outlined text-[18px]">send</span><span class="font-body-md text-body-md">Submissions</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="earnings" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span class="font-body-md text-body-md">Earnings</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="calendar" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span class="font-body-md text-body-md">Calendar</span></a></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Creator Resources</div><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="editing-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">construction</span><span class="font-body-md text-body-md">Editing Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-md text-body-md">Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">auto_stories</span><span class="font-body-md text-body-md">Reference Library</span></a></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">System</div><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="font-body-md text-body-md">Notifications</span></a><a class="flex items-center gap-space-xs px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Settings</span></a></div></nav></div><div class="p-space-xs bg-surface-container"><div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="font-label-md text-label-md text-on-primary font-bold">MV</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-title-md text-body-md font-semibold text-on-surface truncate">Marcus Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline text-[18px]">unfold_more</span></div></div></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Dashboard</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="hover:text-on-surface cursor-pointer">Submissions</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="text-on-surface font-semibold">Submission Details</span></div><div class="flex items-center gap-space-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-xs text-outline text-[18px]">search</span><input class="w-64 pl-8 pr-12 py-1.5 rounded-lg bg-surface-container text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search clips, campaigns, tags..." type="text"/><kbd class="absolute right-space-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-code-timecode text-label-sm">⌘K</kbd></div><div class="flex items-center gap-space-xs"><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Sandbox & Prototype State Switcher -->
+<aside class="sticky top-0 z-30 w-full bg-surface-container-low/95 backdrop-blur-md px-gutter py-2 shadow-sm">
+<div class="flex items-center justify-between gap-space-sm flex-wrap max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Interactive Prototype State</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary-container shadow-sm" id="btn-state-active" onclick="switchState('active')">
+          Active Details
+        </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm font-medium transition-all bg-surface-container-high text-on-surface hover:text-primary" id="btn-state-status-modal" onclick="switchState('status-modal')">
+          Update Status Modal
+        </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm font-medium transition-all bg-surface-container-high text-on-surface hover:text-primary" id="btn-state-perf-modal" onclick="switchState('perf-modal')">
+          Record Performance Modal
+        </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm font-medium transition-all bg-surface-container-high text-on-surface hover:text-primary" id="btn-state-empty" onclick="switchState('empty')">
+          Empty Performance
+        </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm font-medium transition-all bg-surface-container-high text-on-surface hover:text-primary" id="btn-state-unlinked" onclick="switchState('unlinked')">
+          Unlinked View
+        </button>
+</div>
+</div>
+</aside>
+<!-- Page Header -->
+<header class="w-full px-gutter py-space-lg bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm group" data-path="submission-details" href="#">
+<span class="material-symbols-outlined text-[16px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span>Back to Submissions</span>
+</a>
+<div class="flex items-center gap-space-xs">
+<a class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high hover:text-primary transition-all font-label-md text-label-md shadow-sm" href="https://www.tiktok.com/@marcus.ugc/video/729482019481" rel="noopener noreferrer" target="_blank">
+<span>Open Published Video</span>
+<span class="material-symbols-outlined text-[15px]">north_east</span>
+</a>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high hover:text-primary transition-all font-label-md text-label-md shadow-sm" onclick="toggleModal('modal-status', true)">
+<span class="material-symbols-outlined text-[16px]">edit_square</span>
+<span>Edit Submission</span>
+</button>
+<div class="relative">
+<button class="p-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" id="action-menu-btn" onclick="toggleDropdown('action-dropdown')">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-surface-container-high shadow-xl p-1.5 z-40" id="action-dropdown">
+<button class="w-full flex items-center gap-2 px-3 py-2 text-left rounded-lg text-on-surface hover:bg-surface-container text-body-sm font-body-sm" onclick="copyToClipboard('https://www.tiktok.com/@marcus.ugc/video/729482019481'); toggleDropdown('action-dropdown')">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy Published Link</span>
+</button>
+<button class="w-full flex items-center gap-2 px-3 py-2 text-left rounded-lg text-on-surface hover:bg-surface-container text-body-sm font-body-sm" onclick="toggleModal('modal-status', true); toggleDropdown('action-dropdown')">
+<span class="material-symbols-outlined text-[16px]">published_with_changes</span>
+<span>Update Status</span>
+</button>
+<button class="w-full flex items-center gap-2 px-3 py-2 text-left rounded-lg text-on-surface hover:bg-surface-container text-body-sm font-body-sm" onclick="alert('Submission metadata exported to JSON.'); toggleDropdown('action-dropdown')">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Export Submission Details</span>
+</button>
+<div class="my-1 border-t border-surface-container-highest"></div>
+<button class="w-full flex items-center gap-2 px-3 py-2 text-left rounded-lg text-error hover:bg-error-container/20 text-body-sm font-body-sm" onclick="alert('Deletion modal prompt.'); toggleDropdown('action-dropdown')">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Delete Record</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pt-1">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-space-xs flex-wrap">
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-semibold tracking-tight" id="page-title">
+              GTA Police Chase — Funny Ending
+            </h1>
+<div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-secondary-container/60 text-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold" id="status-pill-header">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span id="header-status-text">Under Review</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-wrap text-on-surface-variant font-body-sm text-body-sm">
+<div class="inline-flex items-center gap-1.5 bg-surface-container-low px-2 py-0.5 rounded-md text-on-surface">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path>
+</svg>
+<span class="font-medium">TikTok</span>
+</div>
+<span class="text-outline">/</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+<span>Submitted: Oct 24, 2024 • 16:45 EST</span>
+</span>
+<span class="text-outline">/</span>
+<a class="inline-flex items-center gap-1 text-primary hover:underline" href="#" id="meta-project-link">
+<span class="material-symbols-outlined text-[15px]">video_library</span>
+<span>GTA Funny Moments — Episode 01</span>
+</a>
+<span class="text-outline">/</span>
+<a class="inline-flex items-center gap-1 text-tertiary hover:underline" href="#" id="meta-campaign-link">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>Whop • Patch 3.2 Viral Highlights Cutdown</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Layout (68% / 32%) -->
+<main class="w-full px-gutter py-space-md">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column (approx 68% -> lg:col-span-8) -->
+<section class="lg:col-span-8 flex flex-col gap-space-lg min-w-0">
+<!-- Video Preview Player -->
+<article class="bg-surface-container rounded-xl overflow-hidden shadow-xl flex flex-col">
+<div class="relative w-full aspect-video bg-surface-container-lowest overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="High-contrast dynamic Grand Theft Auto video game scene at dusk on a neon-lit city highway, police cruisers with glowing red and blue sirens chasing a sports car, subtle game minimap radar overlay in the corner, cinematic volumetric motion blur, dark moody atmosphere with vivid violet and cyan lens flares" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD2sAVF-YkgNs5kQZi9G08lmh9cZRunfzqptXMt-4YmFEnmaCPnhF_txVc7D707MCtqlyl2DaeB9LiCRHtaog5lPa6QNZDs3zQvxoNIUEICuoChp5Rthfn5xa83pGyJrqTGVladm7l4OQk8KLHwoY7bVb9XQt49ZfCpddGKvtoMAYLJWttY6abFJMXNTF9steIlBZKC6TGL0km1Eg2gXdwebfiKMw5RLBsJwE791w4')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/95 via-surface-container-lowest/30 to-surface-container-lowest/80"></div>
+<!-- Top Overlay Bar -->
+<div class="absolute top-0 inset-x-0 p-3 sm:p-4 flex items-center justify-between gap-2 flex-wrap text-on-surface">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-surface-container-low/90 backdrop-blur-md text-label-sm font-label-sm font-code-timecode text-on-surface shadow-sm">
+                  Linked Master: gta_raw_footage_01.mp4 (1080p60)
+                </span>
+<span class="px-2 py-0.5 rounded bg-secondary-container/70 backdrop-blur-md text-on-secondary-container text-label-sm font-label-sm font-semibold">
+                  TikTok Short • 00:42
+                </span>
+</div>
+<a class="px-2.5 py-1 rounded bg-surface-container-highest/80 backdrop-blur-md text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://www.tiktok.com/@marcus.ugc/video/729482019481" target="_blank">
+<span>tiktok.com/@marcus.ugc/...</span>
+<span class="material-symbols-outlined text-[13px]">north_east</span>
+</a>
+</div>
+<!-- Centered Playhead Trigger -->
+<button class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_0_30px_rgba(160,120,255,0.45)] hover:scale-110 active:scale-95 transition-all" onclick="toggleVideoPlayback(this)">
+<span class="material-symbols-outlined text-[36px] play-icon" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<!-- Bottom Custom Player Scrubber Controls -->
+<div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-surface-container-lowest to-transparent flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="font-code-timecode text-label-sm text-on-surface font-semibold">00:24</span>
+<div class="relative flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 bg-primary-container rounded-full w-[57%] shadow-[0_0_12px_rgba(160,120,255,0.6)]"></div>
+<div class="absolute left-[57%] top-1/2 -translate-y-1/2 -ml-1.5 w-3 h-3 rounded-full bg-primary ring-2 ring-primary-container"></div>
+</div>
+<span class="font-code-timecode text-label-sm text-on-surface-variant">00:42</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<div class="flex items-center gap-3">
+<button class="hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">volume_up</span></button>
+<span class="text-outline">|</span>
+<button class="hover:text-on-surface font-semibold">1.0x</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="hidden sm:inline text-label-sm text-outline">High Definition H.264</span>
+<button class="hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">fullscreen</span></button>
+</div>
+</div>
+</div>
+</div>
+<footer class="p-3 bg-surface-container-low flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">info</span>
+<span>Video preview rendered from linked draft version <strong class="text-on-surface font-medium">‘Unexpected NPC Moments (v3 Final)’</strong></span>
+</footer>
+</article>
+<!-- Performance Overview (4 KPI Cards) -->
+<section class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Performance Overview</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Latest sync snapshot</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="perf-kpi-grid">
+<!-- Card 1: Views -->
+<div class="bg-surface-container rounded-xl p-space-sm flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Views</span>
+<span class="material-symbols-outlined text-[18px] text-primary">visibility</span>
+</div>
+<div class="font-display-lg text-headline-xl text-on-surface font-bold tracking-tight kpi-val" data-val="148.5K">148.5K</div>
+<div class="font-body-sm text-body-sm text-tertiary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+32.4K recorded</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-0.5">Recorded Oct 25</span>
+</div>
+<!-- Card 2: Likes -->
+<div class="bg-surface-container rounded-xl p-space-sm flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Likes</span>
+<span class="material-symbols-outlined text-[18px] text-error">favorite</span>
+</div>
+<div class="font-display-lg text-headline-xl text-on-surface font-bold tracking-tight kpi-val" data-val="12.8K">12.8K</div>
+<div class="font-body-sm text-body-sm text-secondary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">donut_large</span>
+<span>8.6% engagement</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-0.5">Recorded Oct 25</span>
+</div>
+<!-- Card 3: Comments -->
+<div class="bg-surface-container rounded-xl p-space-sm flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Comments</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">chat_bubble</span>
+</div>
+<div class="font-display-lg text-headline-xl text-on-surface font-bold tracking-tight kpi-val" data-val="642">642</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">sentiment_very_satisfied</span>
+<span>94% positive</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-0.5">Recorded Oct 25</span>
+</div>
+<!-- Card 4: Shares -->
+<div class="bg-surface-container rounded-xl p-space-sm flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Shares</span>
+<span class="material-symbols-outlined text-[18px] text-primary">share</span>
+</div>
+<div class="font-display-lg text-headline-xl text-on-surface font-bold tracking-tight kpi-val" data-val="1.9K">1.9K</div>
+<div class="font-body-sm text-body-sm text-tertiary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>Viral loop active</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-0.5">Recorded Oct 25</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-outline font-label-sm text-label-sm px-1">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+<span>All metrics manually recorded from creator analytics dashboard. No automatic API synchronization.</span>
+</div>
+</section>
+<!-- Performance Over Time (Interactive Chart) -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Performance Over Time</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Historical velocity across manual audit checkpoints</p>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-2.5 py-1 rounded text-label-sm font-label-sm font-semibold transition-colors bg-secondary-container text-on-secondary-container" id="tab-metric-views" onclick="setChartMetric('views')">Views</button>
+<button class="px-2.5 py-1 rounded text-label-sm font-label-sm font-medium transition-colors text-on-surface-variant hover:text-on-surface" id="tab-metric-likes" onclick="setChartMetric('likes')">Likes</button>
+<button class="px-2.5 py-1 rounded text-label-sm font-label-sm font-medium transition-colors text-on-surface-variant hover:text-on-surface" id="tab-metric-comments" onclick="setChartMetric('comments')">Comments</button>
+<button class="px-2.5 py-1 rounded text-label-sm font-label-sm font-medium transition-colors text-on-surface-variant hover:text-on-surface" id="tab-metric-shares" onclick="setChartMetric('shares')">Shares</button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary-container/40 text-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-all font-label-md text-label-md" onclick="toggleModal('modal-perf', true)">
+<span class="material-symbols-outlined text-[16px]">add_chart</span>
+<span>+ Add Performance Update</span>
+</button>
+</div>
+</div>
+<!-- Empty State Container (Hidden by default, shown in empty state) -->
+<div class="hidden flex-col items-center justify-center p-12 bg-surface-container-lowest rounded-xl text-center" id="chart-empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-3">
+<span class="material-symbols-outlined text-[24px]">query_stats</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">No Performance Records Yet</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm mt-1">This submission has not logged any performance metrics. Record your first snapshot to start tracking views and virality.</p>
+<button class="mt-4 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:bg-primary-container/80 transition-all" onclick="toggleModal('modal-perf', true)">
+              Record First Snapshot
+            </button>
+</div>
+<!-- SVG Chart Area -->
+<div class="relative w-full h-64 bg-surface-container-lowest rounded-xl p-4 flex flex-col justify-between overflow-hidden" id="chart-data-container">
+<!-- Peak Data Tooltip Callout -->
+<div class="absolute right-8 top-6 bg-surface-container-high/95 backdrop-blur-md px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-2 pointer-events-none z-10 animate-pulse">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-code-timecode text-label-sm text-on-surface font-medium" id="chart-tooltip-text">Oct 25, 18:00 — 148,500 Views</span>
+</div>
+<!-- Vector Line Graph -->
+<svg class="w-full h-44 overflow-visible" preserveaspectratio="none" viewbox="0 0 700 200">
+<defs>
+<lineargradient id="violetGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#a078ff" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#a078ff" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Grid Guidelines -->
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" x1="0" x2="700" y1="20" y2="20"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" x1="0" x2="700" y1="70" y2="70"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" x1="0" x2="700" y1="120" y2="120"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" x1="0" x2="700" y1="170" y2="170"></line>
+<!-- Area Fill Under Curve -->
+<path d="M 30 178 L 170 145 L 320 95 L 480 48 L 660 18 L 660 190 L 30 190 Z" fill="url(#violetGradient)" id="chart-area"></path>
+<!-- Glowing Main Stroke Line -->
+<path class="filter drop-shadow-[0_0_8px_rgba(160,120,255,0.7)]" d="M 30 178 L 170 145 L 320 95 L 480 48 L 660 18" fill="none" id="chart-path" stroke="#a078ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Data Node Circles -->
+<circle cx="30" cy="178" fill="#0c0e13" r="4" stroke="#a078ff" stroke-width="2"></circle>
+<circle cx="170" cy="145" fill="#0c0e13" r="4" stroke="#a078ff" stroke-width="2"></circle>
+<circle cx="320" cy="95" fill="#0c0e13" r="4" stroke="#a078ff" stroke-width="2"></circle>
+<circle cx="480" cy="48" fill="#0c0e13" r="4" stroke="#a078ff" stroke-width="2"></circle>
+<circle class="animate-pulse" cx="660" cy="18" fill="#a078ff" r="6" stroke="#ffffff" stroke-width="2"></circle>
+</svg>
+<!-- X-Axis Timestamps -->
+<div class="flex items-center justify-between text-outline font-code-timecode text-label-sm pt-2">
+<span>Oct 24 (18:00)</span>
+<span>Oct 24 (22:00)</span>
+<span>Oct 25 (04:00)</span>
+<span>Oct 25 (12:00)</span>
+<span class="text-primary font-semibold">Oct 25 (18:00)</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Based on 5 recorded manual performance updates.</span>
+<span>Self-reported by creator</span>
+</div>
+</section>
+<!-- Performance Records Table -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Performance Records Log</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-code-timecode">5 Total Snapshots</span>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm text-on-surface">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l-lg">Recorded At</th>
+<th class="py-2.5 px-3">Views</th>
+<th class="py-2.5 px-3">Likes</th>
+<th class="py-2.5 px-3">Comments</th>
+<th class="py-2.5 px-3">Shares</th>
+<th class="py-2.5 px-3">Source</th>
+<th class="py-2.5 px-3 text-right rounded-r-lg">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/40">
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-3 font-medium text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Oct 25, 2024 • 18:00</span>
+</td>
+<td class="py-3 px-3 font-code-timecode font-semibold text-primary">148,500</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">12,840</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">642</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">1,920</td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-surface-container-high text-label-sm text-on-surface-variant">Manual Entry</span></td>
+<td class="py-3 px-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-error ml-1"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-3 text-on-surface-variant">Oct 25, 2024 • 12:00</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">124,100</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">10,210</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">518</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">1,480</td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-surface-container-high text-label-sm text-on-surface-variant">Manual Entry</span></td>
+<td class="py-3 px-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-error ml-1"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-3 text-on-surface-variant">Oct 25, 2024 • 04:00</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">88,400</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">7,150</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">340</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">920</td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-surface-container-high text-label-sm text-on-surface-variant">Manual Entry</span></td>
+<td class="py-3 px-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-error ml-1"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-3 text-on-surface-variant">Oct 24, 2024 • 22:00</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">45,200</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">3,890</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">185</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">410</td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-surface-container-high text-label-sm text-on-surface-variant">Manual Entry</span></td>
+<td class="py-3 px-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-error ml-1"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-3 px-3 text-on-surface-variant">Oct 24, 2024 • 18:00</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">12,050</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">980</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">42</td>
+<td class="py-3 px-3 font-code-timecode text-on-surface">85</td>
+<td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-surface-container-high text-label-sm text-on-surface-variant">Initial Ingest</span></td>
+<td class="py-3 px-3 text-right">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-error ml-1"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Submission Information (Grid Specs) -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Submission Metadata &amp; Routing</h2>
+<span class="material-symbols-outlined text-outline text-[18px]">badge</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-space-lg gap-y-3 font-body-sm text-body-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Submission Title</span>
+<span class="text-on-surface font-medium">GTA Police Chase — Funny Ending</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Linked Project</span>
+<span class="text-primary font-medium flex items-center gap-1" id="sub-info-project">
+<span class="material-symbols-outlined text-[15px]">folder</span>
+<span>GTA Funny Moments — Episode 01</span>
+</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Linked Content Idea</span>
+<span class="text-on-surface font-medium" id="sub-info-idea">Highway NPC AI Glitch &amp; Police Stunt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Linked Draft / Final</span>
+<span class="text-on-surface font-medium">Unexpected NPC Moments (v3 Final)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Linked Campaign</span>
+<span class="text-tertiary font-medium" id="sub-info-campaign">Whop • Patch 3.2 Viral Highlights Cutdown</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Platform &amp; Account</span>
+<span class="text-on-surface font-medium">TikTok (@marcus.ugc)</span>
+</div>
+<div class="flex flex-col md:col-span-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Published Video URL</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-on-surface font-code-timecode bg-surface-container-low px-2 py-1 rounded select-all truncate">
+                  https://www.tiktok.com/@marcus.ugc/video/729482019481
+                </span>
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-primary" onclick="copyToClipboard('https://www.tiktok.com/@marcus.ugc/video/729482019481')" title="Copy URL">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Publishing Date</span>
+<span class="text-on-surface">Oct 24, 2024 • 16:30 EST</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Submission Date</span>
+<span class="text-on-surface">Oct 24, 2024 • 16:45 EST</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Submission Method</span>
+<span class="text-on-surface">Campaign Portal (Direct Form)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Confirmation Reference</span>
+<span class="text-primary font-code-timecode font-medium">SUB-WHOP-2024-98412</span>
+</div>
+</div>
+</section>
+<!-- Submission Review History Timeline -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Submission Review History</h2>
+<span class="font-label-sm text-label-sm text-outline">Audit Trail</span>
+</div>
+<div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container-highest">
+<!-- Event 1 (Active) -->
+<div class="relative flex flex-col gap-1">
+<div class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md text-secondary font-semibold">Under Review</span>
+<span class="text-outline text-label-sm">• Oct 25, 2024 • 09:30 EST</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+                Status modified by Brand Manager <span class="font-medium text-on-surface">Sarah K. (Whop Growth Team)</span>.
+              </p>
+<div class="mt-1 p-2.5 rounded-lg bg-surface-container-low text-body-sm font-body-sm text-on-surface-variant">
+                “Clip queued in brand review round #2. Audio levels and sponsor disclaimer verified.”
+              </div>
+</div>
+<!-- Event 2 -->
+<div class="relative flex flex-col gap-1">
+<div class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Video Submitted</span>
+<span class="text-outline text-label-sm">• Oct 24, 2024 • 16:45 EST</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Submitted to campaign portal by Marcus Vance. Confirmation Ref: <code class="font-code-timecode text-primary">SUB-WHOP-2024-98412</code>.
+              </p>
+</div>
+<!-- Event 3 -->
+<div class="relative flex flex-col gap-1">
+<div class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Video Published on TikTok</span>
+<span class="text-outline text-label-sm">• Oct 24, 2024 • 16:30 EST</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Live link registered: <a class="text-primary hover:underline font-code-timecode" href="https://www.tiktok.com/@marcus.ugc/video/729482019481" target="_blank">tiktok.com/@marcus.ugc/video/729482...</a>
+</p>
+</div>
+<!-- Event 4 -->
+<div class="relative flex flex-col gap-1">
+<div class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Submission Record Created</span>
+<span class="text-outline text-label-sm">• Oct 24, 2024 • 14:15 EST</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Draft submission initialized from Project ‘GTA Funny Moments — Episode 01’.
+              </p>
+</div>
+</div>
+</section>
+</section>
+<!-- Right Column (approx 32% -> lg:col-span-4) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-md min-w-0">
+<!-- Submission Status Card -->
+<article class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Current State</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary-container/70 text-secondary w-fit font-label-md text-label-md font-bold tracking-wide">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span id="aside-status-text">UNDER REVIEW</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              This submission is currently being reviewed by the Whop sponsor campaign team. Expected turnaround: <strong class="text-on-surface">24–48 hours</strong>.
+            </p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-2 font-body-sm text-body-sm">
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-outline">Last Updated:</span>
+<span class="text-on-surface font-medium">Oct 25, 2024 • 09:30 EST</span>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-outline">Source:</span>
+<span class="text-on-surface">Creator Studio Dashboard</span>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-outline">Review Stage:</span>
+<span class="text-secondary font-medium">Round 2 / Brand Compliance</span>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:bg-primary-container/90 transition-all flex items-center justify-center gap-2 shadow-sm" onclick="toggleModal('modal-status', true)">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span>Update Status</span>
+</button>
+</article>
+<!-- Campaign Deliverable Checklist Card -->
+<article class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Deliverable Checklist</h2>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/40 text-tertiary font-label-sm text-label-sm font-semibold">5 of 5 Verified</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Target Campaign</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Whop • Patch 3.2 Viral Highlights Cutdown</span>
+</div>
+<div class="space-y-2.5 font-body-sm text-body-sm pt-1">
+<label class="flex items-start gap-2.5 text-on-surface cursor-pointer">
+<input checked="" class="mt-0.5 rounded bg-surface-container-low border-none text-primary focus:ring-0 w-4 h-4 accent-primary" type="checkbox"/>
+<span>9:16 vertical video format (1080×1920)</span>
+</label>
+<label class="flex items-start gap-2.5 text-on-surface cursor-pointer">
+<input checked="" class="mt-0.5 rounded bg-surface-container-low border-none text-primary focus:ring-0 w-4 h-4 accent-primary" type="checkbox"/>
+<span>Whop logo watermark visible in first 3 seconds</span>
+</label>
+<label class="flex items-start gap-2.5 text-on-surface cursor-pointer">
+<input checked="" class="mt-0.5 rounded bg-surface-container-low border-none text-primary focus:ring-0 w-4 h-4 accent-primary" type="checkbox"/>
+<span><strong class="text-primary">#WhopCreator</strong> and <strong class="text-primary">#GamingHighlights</strong> in caption</span>
+</label>
+<label class="flex items-start gap-2.5 text-on-surface cursor-pointer">
+<input checked="" class="mt-0.5 rounded bg-surface-container-low border-none text-primary focus:ring-0 w-4 h-4 accent-primary" type="checkbox"/>
+<span>Direct link to Whop marketplace in bio/pinned comment</span>
+</label>
+<label class="flex items-start gap-2.5 text-on-surface cursor-pointer">
+<input checked="" class="mt-0.5 rounded bg-surface-container-low border-none text-primary focus:ring-0 w-4 h-4 accent-primary" type="checkbox"/>
+<span>Audio cleared for commercial broadcast</span>
+</label>
+</div>
+<a class="text-primary hover:underline font-label-md text-label-md inline-flex items-center gap-1 pt-1" data-path="discover-campaigns" href="#">
+<span>View Campaign Deliverables Brief</span>
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+</a>
+</article>
+<!-- Important Dates Card -->
+<article class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Important Dates</h2>
+<div class="space-y-3 font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">rocket_launch</span>
+<span>Published Date</span>
+</div>
+<span class="font-code-timecode text-on-surface">Oct 24 • 16:30 EST</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">assignment_turned_in</span>
+<span>Submitted Date</span>
+</div>
+<span class="font-code-timecode text-on-surface">Oct 24 • 16:45 EST</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-error">timer</span>
+<span>Campaign Cutoff</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-code-timecode text-on-surface">Oct 26 • 23:59</span>
+<span class="px-1.5 py-0.5 rounded bg-error-container/30 text-error font-label-sm text-label-sm font-semibold">1d left</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">history</span>
+<span>Last Status Edit</span>
+</div>
+<span class="font-code-timecode text-on-surface">Oct 25 • 09:30 EST</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">trending_up</span>
+<span>Last Metric Snapshot</span>
+</div>
+<span class="font-code-timecode text-primary">Oct 25 • 18:00 EST</span>
+</div>
+</div>
+</article>
+<!-- Related Workspace Items Card -->
+<article class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Connected Workspace</h2>
+<div class="space-y-2.5 font-body-sm text-body-sm">
+<a class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors group" href="#">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[18px] text-secondary">sports_esports</span>
+<div class="flex flex-col truncate">
+<span class="text-on-surface font-medium truncate">GTA Funny Moments • Ep. 01</span>
+<span class="font-label-sm text-label-sm text-outline">Project Workspace</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[15px] text-outline group-hover:text-primary">north_east</span>
+</a>
+<a class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors group" href="#">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[18px] text-tertiary">lightbulb</span>
+<div class="flex flex-col truncate">
+<span class="text-on-surface font-medium truncate">Highway NPC AI Glitch</span>
+<span class="font-label-sm text-label-sm text-outline">Content Idea Card</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[15px] text-outline group-hover:text-primary">north_east</span>
+</a>
+<a class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors group" href="#">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[18px] text-primary">movie</span>
+<div class="flex flex-col truncate">
+<span class="text-on-surface font-medium truncate">Unexpected NPC (v3 Final)</span>
+<span class="font-label-sm text-label-sm text-outline">Draft Export Asset</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[15px] text-outline group-hover:text-primary">north_east</span>
+</a>
+<a class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors group" href="#">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[18px] text-outline">folder</span>
+<div class="flex flex-col truncate">
+<span class="text-on-surface font-medium truncate">gta_raw_footage_01.mp4</span>
+<span class="font-label-sm text-label-sm text-outline">Raw Master Library</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[15px] text-outline group-hover:text-primary">north_east</span>
+</a>
+</div>
+</article>
+<!-- Earnings Relationship Card -->
+<article class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Compensation</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">monetization_on</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div class="font-display-lg text-headline-xl text-on-surface font-bold tracking-tight">$350.00 <span class="font-body-sm text-label-sm text-outline font-normal">USD</span></div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-label-sm text-on-surface-variant font-semibold">Pending Approval</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Campaign reward is calculated upon confirmed brand sign-off. Payout released within 5 business days post-cutoff.
+          </p>
+<a class="text-primary hover:underline font-label-md text-label-md inline-flex items-center gap-1" data-path="earnings" href="#">
+<span>View Earnings Workspace</span>
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+</a>
+</article>
+<!-- Submission Notes (Autosaved Notepad) -->
+<article class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Creator Notes &amp; Feedback</h2>
+<span class="material-symbols-outlined text-outline text-[18px]">edit_note</span>
+</div>
+<textarea class="w-full p-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary resize-none" id="creator-notes-area" rows="4">Exported with enhanced color saturation and custom subtitle font. The hook at 00:03 was trimmed to 1.8 seconds to improve retention. Whop promo code displayed in top-left overlay. Checked TikTok sounds library for trending audio overlay.</textarea>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-outline" id="notes-status-text">Autosaved today at 18:02</span>
+<button class="px-3 py-1 rounded-lg bg-surface-container-high text-on-surface hover:text-primary transition-colors font-label-md text-label-md" onclick="saveNotes()">
+              Save Notes
+            </button>
+</div>
+</article>
+</aside>
+</div>
+</main>
+<!-- MODAL 1: Update Submission Status -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-container-lowest/80 backdrop-blur-md hidden" id="modal-status">
+<div class="w-full max-w-lg bg-surface-container rounded-xl shadow-2xl p-space-lg flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">published_with_changes</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Update Submission Status</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="toggleModal('modal-status', false)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface">Select Workflow Status</label>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+<button class="status-opt px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md text-center hover:bg-surface-container-high" onclick="selectStatusOption(this, 'Draft')" type="button">Draft</button>
+<button class="status-opt px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md text-center hover:bg-surface-container-high" onclick="selectStatusOption(this, 'Submitted')" type="button">Submitted</button>
+<button class="status-opt px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-semibold font-label-md text-label-md text-center" onclick="selectStatusOption(this, 'Under Review')" type="button">Under Review</button>
+<button class="status-opt px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md text-center hover:bg-surface-container-high" onclick="selectStatusOption(this, 'Approved')" type="button">Approved</button>
+<button class="status-opt px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md text-center hover:bg-surface-container-high" onclick="selectStatusOption(this, 'Changes Requested')" type="button">Revision Req.</button>
+<button class="status-opt px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md text-center hover:bg-surface-container-high" onclick="selectStatusOption(this, 'Rejected')" type="button">Rejected</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Date &amp; Time of Change</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-code-timecode text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="2024-10-25 18:30"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Reviewer or Authority</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Self-Recorded / Marcus Vance"/>
+</div>
+</div>
+<div class="flex flex-col gap-1 pt-1">
+<label class="font-label-sm text-label-sm text-outline">Reviewer Notes / Feedback</label>
+<textarea class="p-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary resize-none" placeholder="Provide context regarding changes, approval notes, or campaign communications..." rows="3"></textarea>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Evidence URL or Portal Confirmation (Optional)</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" placeholder="https://portal.whop.com/review/..." type="url"/>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors" onclick="toggleModal('modal-status', false)">
+          Cancel
+        </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:bg-primary-container/90 transition-all shadow-sm" onclick="applyStatusChange(); toggleModal('modal-status', false)">
+          Save Status
+        </button>
+</div>
+</div>
+</div>
+<!-- MODAL 2: Record Performance Update -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-container-lowest/80 backdrop-blur-md hidden" id="modal-perf">
+<div class="w-full max-w-lg bg-surface-container rounded-xl shadow-2xl p-space-lg flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">add_chart</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Record Performance Snapshot</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="toggleModal('modal-perf', false)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Snapshot Timestamp</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-code-timecode text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="2024-10-25 19:30 EST"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Total Views</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-code-timecode text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="input-perf-views" type="number" value="162400"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Total Likes</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-code-timecode text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="input-perf-likes" type="number" value="14100"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Total Comments</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-code-timecode text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="input-perf-comments" type="number" value="710"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Total Shares</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-code-timecode text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="input-perf-shares" type="number" value="2150"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">Audit Notes</label>
+<input class="p-2 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" placeholder="e.g. Scraped from TikTok Analytics creator tab" type="text"/>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low flex items-center gap-2 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Engagement metrics must be non-negative cumulative values.</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors" onclick="toggleModal('modal-perf', false)">
+          Cancel
+        </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:bg-primary-container/90 transition-all shadow-sm" onclick="applyPerformanceRecord(); toggleModal('modal-perf', false)">
+          Add Performance Record
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let currentChosenStatus = 'Under Review';
+
+  function toggleModal(id, show) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (show) {
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  }
+
+  function toggleDropdown(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('hidden');
+  }
+
+  function copyToClipboard(text) {
+    navigator.clipboard?.writeText(text).then(() => {
+      alert('Copied to clipboard: ' + text);
+    }).catch(() => {
+      alert('Copied: ' + text);
+    });
+  }
+
+  function selectStatusOption(btn, status) {
+    currentChosenStatus = status;
+    document.querySelectorAll('.status-opt').forEach(b => {
+      b.className = 'status-opt px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md text-center hover:bg-surface-container-high';
+    });
+    btn.className = 'status-opt px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-semibold font-label-md text-label-md text-center';
+  }
+
+  function applyStatusChange() {
+    document.getElementById('header-status-text').innerText = currentChosenStatus;
+    document.getElementById('aside-status-text').innerText = currentChosenStatus.toUpperCase();
+  }
+
+  function setChartMetric(metric) {
+    const tabs = ['views', 'likes', 'comments', 'shares'];
+    tabs.forEach(t => {
+      const b = document.getElementById('tab-metric-' + t);
+      if (t === metric) {
+        b.className = 'px-2.5 py-1 rounded text-label-sm font-label-sm font-semibold transition-colors bg-secondary-container text-on-secondary-container';
+      } else {
+        b.className = 'px-2.5 py-1 rounded text-label-sm font-label-sm font-medium transition-colors text-on-surface-variant hover:text-on-surface';
+      }
+    });
+
+    const path = document.getElementById('chart-path');
+    const area = document.getElementById('chart-area');
+    const tip = document.getElementById('chart-tooltip-text');
+
+    if (metric === 'views') {
+      path.setAttribute('d', 'M 30 178 L 170 145 L 320 95 L 480 48 L 660 18');
+      area.setAttribute('d', 'M 30 178 L 170 145 L 320 95 L 480 48 L 660 18 L 660 190 L 30 190 Z');
+      tip.innerText = 'Oct 25, 18:00 — 148,500 Views';
+    } else if (metric === 'likes') {
+      path.setAttribute('d', 'M 30 185 L 170 160 L 320 120 L 480 70 L 660 40');
+      area.setAttribute('d', 'M 30 185 L 170 160 L 320 120 L 480 70 L 660 40 L 660 190 L 30 190 Z');
+      tip.innerText = 'Oct 25, 18:00 — 12,840 Likes';
+    } else if (metric === 'comments') {
+      path.setAttribute('d', 'M 30 188 L 170 175 L 320 150 L 480 110 L 660 65');
+      area.setAttribute('d', 'M 30 188 L 170 175 L 320 150 L 480 110 L 660 65 L 660 190 L 30 190 Z');
+      tip.innerText = 'Oct 25, 18:00 — 642 Comments';
+    } else {
+      path.setAttribute('d', 'M 30 186 L 170 168 L 320 135 L 480 85 L 660 52');
+      area.setAttribute('d', 'M 30 186 L 170 168 L 320 135 L 480 85 L 660 52 L 660 190 L 30 190 Z');
+      tip.innerText = 'Oct 25, 18:00 — 1,920 Shares';
+    }
+  }
+
+  function toggleVideoPlayback(btn) {
+    const icon = btn.querySelector('.play-icon');
+    if (icon.innerText === 'play_arrow') {
+      icon.innerText = 'pause';
+      btn.classList.add('scale-90');
+    } else {
+      icon.innerText = 'play_arrow';
+      btn.classList.remove('scale-90');
+    }
+  }
+
+  function saveNotes() {
+    const status = document.getElementById('notes-status-text');
+    status.innerText = 'Autosaved just now';
+    status.classList.add('text-tertiary');
+    setTimeout(() => {
+      status.classList.remove('text-tertiary');
+    }, 2000);
+  }
+
+  function applyPerformanceRecord() {
+    const v = document.getElementById('input-perf-views').value;
+    alert('Performance snapshot logged successfully. Total views updated: ' + Number(v).toLocaleString());
+  }
+
+  function switchState(stateName) {
+    const btns = ['active', 'status-modal', 'perf-modal', 'empty', 'unlinked'];
+    btns.forEach(b => {
+      const el = document.getElementById('btn-state-' + b);
+      if (b === stateName) {
+        el.className = 'px-2.5 py-1 rounded font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary-container shadow-sm';
+      } else {
+        el.className = 'px-2.5 py-1 rounded font-label-sm text-label-sm font-medium transition-all bg-surface-container-high text-on-surface hover:text-primary';
+      }
+    });
+
+    toggleModal('modal-status', false);
+    toggleModal('modal-perf', false);
+
+    const emptyContainer = document.getElementById('chart-empty-state');
+    const chartData = document.getElementById('chart-data-container');
+    const projectLink = document.getElementById('meta-project-link');
+    const campaignLink = document.getElementById('meta-campaign-link');
+    const infoProject = document.getElementById('sub-info-project');
+    const infoCampaign = document.getElementById('sub-info-campaign');
+    const title = document.getElementById('page-title');
+
+    if (stateName === 'status-modal') {
+      toggleModal('modal-status', true);
+    } else if (stateName === 'perf-modal') {
+      toggleModal('modal-perf', true);
+    } else if (stateName === 'empty') {
+      emptyContainer.classList.remove('hidden');
+      emptyContainer.classList.add('flex');
+      chartData.classList.add('hidden');
+      document.querySelectorAll('.kpi-val').forEach(el => el.innerText = '—');
+    } else if (stateName === 'unlinked') {
+      emptyContainer.classList.add('hidden');
+      chartData.classList.remove('hidden');
+      document.querySelectorAll('.kpi-val').forEach(el => el.innerText = el.getAttribute('data-val'));
+      title.innerText = 'Independent Street Interview Cut (TikTok)';
+      projectLink.innerHTML = '<span class="text-outline">Unlinked / Standalone</span>';
+      campaignLink.innerHTML = '<span class="text-outline">No Sponsor Campaign</span>';
+      infoProject.innerHTML = '<span class="text-outline">None (Direct upload)</span>';
+      infoCampaign.innerHTML = '<span class="text-outline">Independent / Organic Clip</span>';
+    } else {
+      emptyContainer.classList.add('hidden');
+      chartData.classList.remove('hidden');
+      document.querySelectorAll('.kpi-val').forEach(el => el.innerText = el.getAttribute('data-val'));
+      title.innerText = 'GTA Police Chase — Funny Ending';
+      projectLink.innerHTML = '<span class="material-symbols-outlined text-[15px]">video_library</span><span>GTA Funny Moments &mdash; Episode 01</span>';
+      campaignLink.innerHTML = '<span class="material-symbols-outlined text-[15px]">verified</span><span>Whop &bull; Patch 3.2 Viral Highlights Cutdown</span>';
+      infoProject.innerHTML = '<span class="material-symbols-outlined text-[15px]">folder</span><span>GTA Funny Moments &mdash; Episode 01</span>';
+      infoCampaign.innerHTML = 'Whop &bull; Patch 3.2 Viral Highlights Cutdown';
+    }
+  }
+</script></main></div></body></html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-container": "#00311f", "on-surface-variant": "#cbc3d7", "background": "#111318", "on-error-container": "#ffdad6", "primary-container": "#a078ff", "on-primary": "#3c0091", "inverse-on-surface": "#2e3036", "primary-fixed": "#e9ddff", "on-primary-fixed": "#23005c", "secondary-fixed-dim": "#cebdff", "outline-variant": "#494454", "surface-container-lowest": "#0c0e13", "surface-variant": "#33353a", "secondary-container": "#4f319c", "inverse-surface": "#e2e2e9", "surface-dim": "#111318", "tertiary-fixed": "#6ffbbe", "on-primary-fixed-variant": "#5516be", "tertiary-fixed-dim": "#4edea3", "tertiary-container": "#00a572", "secondary-fixed": "#e8ddff", "error-container": "#93000a", "primary-fixed-dim": "#d0bcff", "on-secondary": "#381385", "on-tertiary-fixed": "#002113", "tertiary": "#4edea3", "on-background": "#e2e2e9", "surface-container-highest": "#33353a", "on-tertiary-fixed-variant": "#005236", "surface-tint": "#d0bcff", "inverse-primary": "#6d3bd7", "surface-container": "#1e1f25", "surface": "#111318", "on-surface": "#e2e2e9", "primary": "#d0bcff", "secondary": "#cebdff", "on-secondary-container": "#bea8ff", "surface-bright": "#37393f", "on-tertiary": "#003824", "outline": "#958ea0", "on-primary-container": "#340080", "error": "#ffb4ab", "surface-container-low": "#1a1b21", "on-secondary-fixed-variant": "#4f319c", "on-error": "#690005", "on-secondary-fixed": "#21005e", "surface-container-high": "#282a2f" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "space-2xl": "3rem", "space-md": "1rem", "margin-mobile": "1rem", "space-xs": "0.5rem", "space-lg": "1.5rem", "space-2xs": "0.25rem", "space-sm": "0.75rem", "gutter": "1.5rem", "margin": "2rem", "gutter-mobile": "1rem" }, "fontFamily": { "title-lg": [ "Inter" ], "display-lg-mobile": [ "Plus Jakarta Sans" ], "title-md": [ "Inter" ], "body-lg": [ "Inter" ], "headline-xl": [ "Plus Jakarta Sans" ], "label-md": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "code-timecode": [ "Inter" ], "headline-md": [ "Plus Jakarta Sans" ], "display-lg": [ "Plus Jakarta Sans" ], "body-sm": [ "Inter" ], "headline-xl-mobile": [ "Plus Jakarta Sans" ], "headline-lg": [ "Plus Jakarta Sans" ] }, "fontSize": { "title-lg": [ "18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-lg-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "title-md": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-xl": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "code-timecode": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" } ], "headline-md": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "body-sm": [ "12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low z-50 flex flex-col justify-between"><div class="flex flex-col h-[calc(100vh-68px)]"><div class="h-16 flex items-center gap-space-xs px-space-md shrink-0 bg-surface-container-low"><div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">movie_edit</span></div><div class="flex flex-col min-w-0"><span class="font-title-md text-title-md text-on-surface tracking-tight truncate leading-tight">Clipflow Studio</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Creator OS v2.4</span></div></div><div class="flex-1 overflow-y-auto px-space-xs py-space-xs space-y-space-md"><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline tracking-wider uppercase">Core</div><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary font-title-md"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="truncate">Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="truncate">Workspaces</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">folder_special</span><span class="truncate">Projects</span></a></nav></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline tracking-wider uppercase">Production &amp; Studios</div><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary font-title-md"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="storyboard-and-scenes" href="#"><span class="material-symbols-outlined text-[18px]">view_carousel</span><span class="truncate">Storyboard &amp; Scenes</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="clipping-studio" href="#"><span class="material-symbols-outlined text-[18px]">content_cut</span><span class="truncate">Clipping Studio</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="native-video-editor" href="#"><span class="material-symbols-outlined text-[18px]">movie_creation</span><span class="truncate">Native Video Editor</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="truncate">Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="storage-and-backups" href="#"><span class="material-symbols-outlined text-[18px]">cloud_sync</span><span class="truncate">Storage &amp; Backups</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="truncate">Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">animation</span><span class="truncate">Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">layers</span><span class="truncate">Templates &amp; Exports</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">collections_bookmark</span><span class="truncate">Reference Library</span></a></nav></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline tracking-wider uppercase">AI &amp; Growth</div><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary font-title-md"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome</span><span class="truncate">AI Assistant</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span class="truncate">Trend Discovery</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="truncate">Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">monetization_on</span><span class="truncate">Affiliates</span></a></nav></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline tracking-wider uppercase">Distribution &amp; Business</div><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary font-title-md"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span class="truncate">Calendar &amp; Publish</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">hub</span><span class="truncate">Social Accounts</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">insights</span><span class="truncate">Analytics</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span class="truncate">Finance &amp; Budgets</span></a></nav></div><div class="space-y-space-2xs pb-space-xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm text-outline tracking-wider uppercase">System &amp; Learning</div><nav class="space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary font-title-md"><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">hourglass_empty</span><span class="truncate">Background Jobs</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="truncate">Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="truncate">Settings</span></a></nav></div></div></div><div class="h-[68px] px-space-xs py-space-2xs bg-surface-container flex items-center justify-between"><div class="flex items-center gap-space-xs min-w-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-title-md text-title-md text-on-surface truncate leading-tight">Marcus Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">@marcus.ugc</span></div></div><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors shrink-0" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl z-40 flex items-center justify-between px-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-xs min-w-0 overflow-hidden"><nav class="hidden md:flex items-center gap-space-2xs font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap"><span class="hover:text-on-surface cursor-pointer transition-colors">Dashboard</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="hover:text-on-surface cursor-pointer transition-colors">Projects</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="hover:text-on-surface cursor-pointer transition-colors">Storyboard</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="text-on-surface font-title-md">Consistency Profiles</span></nav><div class="flex items-center gap-space-2xs bg-surface-container-high px-space-xs py-space-2xs rounded-lg shrink-0"><span class="material-symbols-outlined text-primary text-[14px]">label</span><span class="font-code-timecode text-code-timecode text-on-surface tabular-nums">PRJ-2024-GTA01</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button class="flex items-center gap-space-xs bg-surface-container-low hover:bg-surface-container-high px-space-xs py-space-2xs rounded-lg text-on-surface-variant transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">search</span><span class="hidden lg:inline font-body-sm text-body-sm">Search...</span><span class="font-label-sm text-label-sm px-space-2xs py-0.5 rounded bg-surface-container-highest text-on-surface">⌘K</span></button><a class="flex items-center gap-space-2xs bg-surface-container-high px-space-xs py-space-2xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="background-jobs" href="#"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm tabular-nums text-on-surface">2 Active Jobs</span></a><button class="relative w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-[1600px] w-full mx-auto p-space-lg space-y-space-lg">
+<!-- Top Workflow Bar & Autosave Status -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-xs text-on-surface-variant text-body-sm font-body-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<a class="inline-flex items-center gap-space-2xs text-secondary hover:text-on-surface transition-colors truncate" href="#">
+<svg class="w-4 h-4 shrink-0 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="truncate">Back to Storyboard: GTA Funny Moments — Episode 01</span>
+</a>
+<span class="px-space-2xs py-0.5 rounded bg-surface-container text-outline text-label-sm font-label-sm tracking-wider uppercase">ESC</span>
+</div>
+<div class="flex items-center gap-space-xs self-start sm:self-auto shrink-0">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-on-surface-variant font-label-sm text-label-sm tabular-nums">Autosaved 18s ago to local scratch • Node NVMM-01</span>
+</div>
+</div>
+<!-- Main Header Lockup -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-low p-space-lg rounded-xl shadow-md">
+<div class="space-y-space-2xs min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<h1 class="text-headline-xl font-headline-xl text-on-surface tracking-tight">Consistency Profiles &amp; Model Anchors</h1>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Active Engine</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-3xl">
+          Lock facial features, LoRA weights, wardrobe seeds, and product dimensions across all storyboard scenes to eliminate generative drift.
+        </p>
+<div class="flex flex-wrap items-center gap-space-xs pt-space-2xs">
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-surface-container text-on-surface text-label-sm font-label-sm">
+<svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-outline">Project:</span>
+<span class="font-code-timecode tabular-nums text-on-surface">PRJ-2024-GTA01</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-surface-container text-on-surface text-label-sm font-label-sm">
+<svg class="w-3.5 h-3.5 text-tertiary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-outline">Engine:</span>
+<span class="text-on-surface">Gemini 1.5 + ComfyUI SDXL</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-xs py-1 rounded bg-surface-container text-on-surface text-label-sm font-label-sm">
+<svg class="w-3.5 h-3.5 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-outline">Active LoRA Bindings:</span>
+<span class="font-code-timecode tabular-nums text-on-surface">4</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<button class="h-10 px-space-md rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-md font-title-md transition-colors flex items-center gap-space-2xs active:translate-y-px" type="button">
+<svg class="w-4 h-4 text-on-surface-variant" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Export Manifest (.json)</span>
+</button>
+<button class="h-10 px-space-md rounded-lg bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary text-body-md font-title-md transition-colors flex items-center gap-space-2xs active:translate-y-px shadow-sm" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>New Profile</span>
+</button>
+</div>
+</div>
+<!-- Sub-navigation Tabs & Quick Search Filter Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm bg-surface-container-low p-space-xs rounded-xl shadow-sm">
+<div class="flex items-center gap-space-2xs overflow-x-auto">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-high text-primary font-title-md text-title-md flex items-center gap-space-2xs shrink-0 shadow-sm" type="button">
+<svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Character Profiles</span>
+<span class="px-space-2xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm tabular-nums">5 Active</span>
+</button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-title-md text-title-md flex items-center gap-space-2xs shrink-0" type="button">
+<svg class="w-4 h-4 text-outline" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Product &amp; Prop Profiles</span>
+<span class="px-space-2xs py-0.5 rounded-full bg-surface-container text-outline text-label-sm font-label-sm tabular-nums">3 Active</span>
+</button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-title-md text-title-md flex items-center gap-space-2xs shrink-0" type="button">
+<svg class="w-4 h-4 text-outline" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Style LoRAs &amp; Color LUTs</span>
+<span class="px-space-2xs py-0.5 rounded-full bg-surface-container text-outline text-label-sm font-label-sm tabular-nums">2 Active</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="relative flex items-center">
+<svg class="w-4 h-4 text-outline absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<input class="h-9 pl-9 pr-12 rounded-lg bg-surface-container text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:bg-surface-container-high transition-colors w-48 sm:w-60" placeholder="Filter profiles..." type="text"/>
+<span class="absolute right-2.5 px-space-2xs py-0.5 rounded bg-surface-container-high text-outline text-label-sm font-label-sm">⌘F</span>
+</div>
+<div class="relative">
+<select class="h-9 px-space-sm pr-8 rounded-lg bg-surface-container text-on-surface text-body-sm font-body-sm appearance-none focus:outline-none focus:bg-surface-container-high transition-colors cursor-pointer">
+<option>Linked Scenes (High to Low)</option>
+<option>Last Modified</option>
+<option>Face Confidence Score</option>
+<option>Alphabetical (A-Z)</option>
+</select>
+<svg class="w-4 h-4 text-outline absolute right-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Two-Column Workstation Grid -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Left Column: Profile Directory List (4 cols) -->
+<div class="col-span-12 lg:col-span-4 space-y-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-md space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="text-title-md font-title-md text-on-surface">Configured Profiles</span>
+<span class="px-space-2xs py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-label-sm tabular-nums">5 Loaded</span>
+</div>
+<div class="flex items-center gap-space-2xs">
+<button class="text-body-sm font-label-sm text-secondary hover:text-on-surface transition-colors" type="button">Select All</button>
+<span class="text-outline">/</span>
+<button class="text-body-sm font-label-sm text-secondary hover:text-on-surface transition-colors flex items-center gap-1" type="button">
+<svg class="w-3.5 h-3.5 text-tertiary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Sync Nodes</span>
+</button>
+</div>
+</div>
+<!-- Cards Stack -->
+<div class="space-y-space-xs">
+<!-- Card 1: Active/Selected -->
+<div class="p-space-sm rounded-lg bg-surface-container-high cursor-pointer shadow-sm space-y-space-xs transition-all relative overflow-hidden">
+<div class="absolute top-0 left-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex items-start gap-space-sm pl-1">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Close up face scan portrait of an intense thirty-year-old male action protagonist with dark stubble, dramatic side rim lighting, high-contrast studio cinematic style, ultra-detailed skin textures, muted slate and purple hues, hyper-accurate photorealistic continuity plate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm1xf59VxvbP5tbGWq4eWpjmZCJzWxEVmMB13HlFSghEf85xCoUbRDHbfA0Yt3q18aEoKTGVZPFJD7vXg4-DpA3XkisGSY1lQkm6JNz2D681CxXuxk8LO2xOAJiKVY8KNAnrNGKD5zJ9CGZ7QIKcEivm_C3p7O1D4Z1foNu13yf7DJkCHfVSixhLR84y8yREnoi4iwgGDfLaiY9EtaUoHEtDE-Ax-QKGsJ5w7G_odpFGDI6OkmJJJYiHDKpJmPlA"/>
+<div class="absolute inset-1 rounded border border-tertiary/60 pointer-events-none"></div>
+<span class="absolute bottom-0 right-0 bg-tertiary text-on-tertiary font-code-timecode text-[9px] px-1 font-bold leading-tight">98.4%</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<h3 class="text-title-md font-title-md text-on-surface truncate">Marcus 'Vigilante' Vance</h3>
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0" title="Model Anchor Synced"></span>
+</div>
+<p class="text-body-sm font-label-sm text-secondary truncate">Hero Character • Linked: 4 Scenes</p>
+<div class="flex items-center gap-space-xs text-label-sm font-code-timecode text-on-surface-variant pt-1 tabular-nums">
+<span>Seed: #94821</span>
+<span class="text-outline">/</span>
+<span>LoRA: 0.85</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 pl-1 pt-1 overflow-x-auto">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-timecode text-label-sm tabular-nums">SC.01</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-timecode text-label-sm tabular-nums">SC.02</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-timecode text-label-sm tabular-nums">SC.03</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-timecode text-label-sm tabular-nums">SC.05</span>
+<span class="text-label-sm font-label-sm text-tertiary ml-auto flex items-center gap-1">
+<svg class="w-3 h-3 text-tertiary" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Synced</span>
+</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer shadow-sm space-y-space-xs transition-colors">
+<div class="flex items-start gap-space-sm">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Strict tactical police officer wearing a dark blue ballistic helmet with radio communications wire, harsh fluorescent cruiser illumination, weathered realistic face, hyper-detailed photograph, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIIA72HJjxkMqPCWgrC8lozyoo1NzCTiLfewFrfAWpiMnee58aWaQmXjEfmwUJ0NeKTHHemtnCZBhifeXhR4s6LszPtwkunIw_eRJOZucRz6OJ8YpYP7ikTBpKQYsOu6NwUgR-7R7tKF6IzwdzqjHMvNgbugGgNf4JOOjo8BX9yQxTJNr9u5cS3iAH2ZMLOPVls9McbmPRCBR5pKtq8jbDL1HHMTMTAOiwVaLi13g4DWb5fpR-X5DvfqvyJOZK-w"/>
+<span class="absolute bottom-0 right-0 bg-surface-container-highest text-on-surface font-code-timecode text-[9px] px-1 font-semibold leading-tight">94.2%</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<h3 class="text-title-md font-title-md text-on-surface truncate">Officer Miller (Pursuit Lead)</h3>
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+</div>
+<p class="text-body-sm font-label-sm text-outline truncate">Secondary NPC • Linked: 2 Scenes</p>
+<div class="flex items-center gap-space-xs text-label-sm font-code-timecode text-on-surface-variant pt-1 tabular-nums">
+<span>Seed: #61042</span>
+<span class="text-outline">/</span>
+<span>LoRA: 0.70</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 pt-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-label-sm tabular-nums">SC.02</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-label-sm tabular-nums">SC.03</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer shadow-sm space-y-space-xs transition-colors">
+<div class="flex items-start gap-space-sm">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Stunt driver in matte reinforced leather suit with tinted aerodynamic racing visor in aerodynamic mid-air pose, wind tunnel lighting, motion blur atmosphere, ultra-precise rig reference photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS8VTZyaWJPPq1M9dOGoTb8l-AAFl5T2OqALwF4fMYBPozcaSc73eF4JLRt7a4fcQ4fT6kBd-ZSJAZPMaceRVO6onSd8A2mSbamWpW24YCIp1vUx_8MYnnwGg_S9VV272sekoyXn0EejecCUoc_MKrx12S7fNEWRhRxZ35vIV3piG4CyL9R3M6jmP-yuPt_Bjch9S5RTMc7ehAOGG3NGdmfqCf5JlNFOLGYB5hEFiF7doGiu1eNVkjy95EPaSBVQ"/>
+<span class="absolute bottom-0 right-0 bg-surface-container-highest text-on-surface font-code-timecode text-[9px] px-1 font-semibold leading-tight">99.1%</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<h3 class="text-title-md font-title-md text-on-surface truncate">Stunt Double — High-Altitude</h3>
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+</div>
+<p class="text-body-sm font-label-sm text-outline truncate">Body Double • Linked: 1 Scene</p>
+<div class="flex items-center gap-space-xs text-label-sm font-code-timecode text-on-surface-variant pt-1 tabular-nums">
+<span>Rig Match: 99.1%</span>
+<span class="text-outline">/</span>
+<span>Seed: #88204</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 pt-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-label-sm tabular-nums">SC.03</span>
+<span class="text-label-sm font-label-sm text-outline ml-1 truncate">Mid-Air Climax</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer shadow-sm space-y-space-xs transition-colors">
+<div class="flex items-start gap-space-sm">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Studio mission coordinator operator female with tactical headset and glowing control room screens reflecting in eyes, sharp focal depth, cinematic ambient cyber lighting, high fidelity skin pores." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZrD9CF6WFCaiVbyjvK3XbXYLOw7E8mRlrDe1o2xSdRpepP7DE8fxyj4s3lrMG_LdDXpmVk2gEPDd_I4F06L4BcSiP2IKJooTH9AFd_AYlOp_mIv4dx3gNV1hS01Fa447UvDxjirbDGSbRW-FZhulZC0avUYjydhayTto3dNIfbiphINyC0MQkHCSf0s391kW-crDDqTR3fLtiWNGEzqY4-WABcjErVFip4oLvLGZnh9vTYsn8yVjMKpf6OraT9g"/>
+<span class="absolute bottom-0 right-0 bg-surface-container-highest text-on-surface font-code-timecode text-[9px] px-1 font-semibold leading-tight">96.8%</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<h3 class="text-title-md font-title-md text-on-surface truncate">Sarah Jenkins (Mission Operator)</h3>
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+</div>
+<p class="text-body-sm font-label-sm text-outline truncate">Voice &amp; Cameo • Linked: 1 Scene</p>
+<div class="flex items-center gap-space-xs text-label-sm font-code-timecode text-on-surface-variant pt-1 tabular-nums">
+<span>Seed: #31908</span>
+<span class="text-outline">/</span>
+<span>Face Match: 96.8%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 pt-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-label-sm tabular-nums">SC.01</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer shadow-sm space-y-space-xs transition-colors">
+<div class="flex items-start gap-space-sm">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Cyberpunk street drifter rider wearing a glowing holographic purple visor mask, rain soaked pavement reflection, urban night lighting, highly realistic materials, dark atmospheric portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnRyYetQVhuLHSh-6oPpLT_uY_i3RM95gT-8v8u1s0jf6yoDlZqmQFWvTqSTLgLattllIkPHF3DbJ82vC31c1ykE9YuJHzEdVPm6ADqhl-uUmo63dcsySeozHrj8C6x-N1P_INHEmIxlkVQMv8psN7VG_rh5IVuPAVjdJBJ36Zf6PFqLHuoqaYhwI5wlZFhUA51po8usC32x-t9dHtJabgtUXKCRKUwLHsOS0nRfl9Qori_N7kBNuyDOkl5kWF7A"/>
+<span class="absolute bottom-0 right-0 bg-surface-container-highest text-on-surface font-code-timecode text-[9px] px-1 font-semibold leading-tight">91.5%</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<h3 class="text-title-md font-title-md text-on-surface truncate">Cyberpunk Street Drifter</h3>
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+</div>
+<p class="text-body-sm font-label-sm text-outline truncate">Background Extra • Linked: 2 Scenes</p>
+<div class="flex items-center gap-space-xs text-label-sm font-code-timecode text-on-surface-variant pt-1 tabular-nums">
+<span>Seed: #10492</span>
+<span class="text-outline">/</span>
+<span>Style: 91.5%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 pt-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-label-sm tabular-nums">SC.04</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-label-sm tabular-nums">SC.05</span>
+</div>
+</div>
+</div>
+<!-- Bottom Summary Card -->
+<div class="p-space-sm rounded-lg bg-surface-container space-y-space-2xs text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface flex items-center gap-1.5">
+<svg class="w-4 h-4 text-tertiary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                Global Anchor Health
+              </span>
+<span class="text-tertiary font-headline-md text-headline-md tabular-nums font-bold">96.2%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 96.2%"></div>
+</div>
+<p class="text-label-sm font-label-sm text-outline pt-1">Average visual continuity across 5 storyboard scenes. GPU VRAM allocated: <span class="font-code-timecode text-on-surface tabular-nums">3.2 GB</span>.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Profile Editor Form & Continuity Controls (8 cols) -->
+<div class="col-span-12 lg:col-span-8 space-y-space-lg">
+<!-- Editor Header Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-md space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<h2 class="text-headline-md font-headline-md text-on-surface truncate">Marcus 'Vigilante' Vance</h2>
+<button class="text-outline hover:text-on-surface transition-colors p-1" title="Edit Profile Name" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<p class="text-body-sm font-label-sm text-on-surface-variant">Primary Protagonist • Character Anchor ID: <span class="font-code-timecode text-primary tabular-nums">CHA-94821</span></p>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs shrink-0">
+<button class="h-10 px-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-body-sm font-title-md transition-colors active:translate-y-px" type="button">
+                Reset to Default
+              </button>
+<button class="h-10 px-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-secondary text-body-sm font-title-md transition-colors flex items-center gap-1.5 active:translate-y-px" type="button">
+<svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Test Gen</span>
+<span class="text-label-sm font-code-timecode text-outline tabular-nums">(0.2 Cr)</span>
+</button>
+<button class="h-10 px-space-md rounded-lg bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary text-body-md font-title-md transition-colors flex items-center gap-space-2xs active:translate-y-px shadow-sm" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Save Profile Changes</span>
+</button>
+</div>
+</div>
+<!-- Section 1: Core Identity & Anatomical Attributes (2x2 grid) -->
+<div class="space-y-space-xs pt-space-xs">
+<h3 class="text-title-md font-title-md text-on-surface flex items-center gap-space-2xs">
+<svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Core Identity &amp; Anatomical Attributes</span>
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="space-y-1">
+<label class="block text-label-md font-label-md text-on-surface">Character Display Name</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-container text-on-surface text-body-md font-body-md focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="Marcus 'Vigilante' Vance"/>
+<p class="text-label-sm font-label-sm text-outline">Used in dialogue transcripts and script cues.</p>
+</div>
+<div class="space-y-1">
+<label class="block text-label-md font-label-md text-on-surface">Base Archetype &amp; Role</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-container text-on-surface text-body-md font-body-md focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="Lead Action Protagonist / Motorcycle Stunt Specialist"/>
+<p class="text-label-sm font-label-sm text-outline">Directs model genre classification and posture library.</p>
+</div>
+<div class="space-y-1">
+<label class="block text-label-md font-label-md text-on-surface">Apparent Age &amp; Demographics</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-container text-on-surface text-body-md font-body-md focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="Early 30s, athletic build, sharp jawline, stubble beard"/>
+<p class="text-label-sm font-label-sm text-outline">Physique anchor weights for LoRA seed generation.</p>
+</div>
+<div class="space-y-1">
+<label class="block text-label-md font-label-md text-on-surface">Distinctive Wardrobe &amp; Accessories</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-container text-on-surface text-body-md font-body-md focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="Matte black carbon helmet with iridescent visor, distressed purple-lined motorcycle jacket, tactical gloves"/>
+<p class="text-label-sm font-label-sm text-outline">Locked items enforced across continuous storyboard frames.</p>
+</div>
+</div>
+</div>
+<!-- Section 2: Continuity Prompt Lock & Negative Injection -->
+<div class="space-y-space-sm pt-space-xs">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface flex items-center gap-1.5">
+<svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Mandatory Continuity Positive Prompt Tokens</span>
+</label>
+<span class="text-label-sm font-code-timecode text-primary tabular-nums">48 Tokens Locked</span>
+</div>
+<p class="text-label-sm font-label-sm text-outline">These exact prompt tokens are automatically prepended to every AI scene generator call referencing this character.</p>
+<div class="p-space-sm rounded-lg bg-surface-container text-on-surface font-code-timecode text-code-timecode leading-relaxed">
+                portrait of marcus vance, 32yo athletic man, intense focused gaze, dark stubble, wearing matte black armored motorcycle jacket with purple neon seam accents, highly detailed skin texture, cinematic rim lighting, 35mm photograph, 8k raw photo, photorealistic
+              </div>
+</div>
+<div class="space-y-1">
+<label class="block text-label-md font-label-md text-on-surface">Negative Continuity Exclusions</label>
+<textarea class="w-full p-space-sm rounded-lg bg-surface-container text-on-surface text-body-md font-body-md focus:outline-none focus:bg-surface-container-high transition-colors" rows="2">smooth plastic skin, 3d render, doll-like, blurry eyes, double chin, wrong eye color, helmet removed in combat, loose hair, generic face, altered jacket color</textarea>
+<p class="text-label-sm font-label-sm text-outline">Suppresses feature mutations and costume swaps during frame generation.</p>
+</div>
+</div>
+<!-- Section 3: Reference Image Grid & Angle Anchors -->
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Visual Reference Anchors (6 Slots)</h3>
+<p class="text-label-sm font-label-sm text-outline">Provide multi-angle training references. At least 3 angles required for 3D face mesh locking.</p>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-tertiary text-label-sm font-label-sm tabular-nums">5/6 Loaded (Sufficient Mesh)</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-space-xs">
+<!-- Slot 1 -->
+<div class="space-y-1">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-lowest group shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Strict frontal neutral portrait of Marcus Vance, sharp symmetrical facial lighting, 35mm crisp studio lens, detailed pores, dark backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW0EhY49EJH3S6Zy2Qbeh3qO3H1YWdehR8mNYlrDOo8smnn-5jmsPKSOqLDPl0w8E8yVXpy_y22ZfPF2dvFEUK3gBemd8hyoAWOB5Yq3tKLf2drzxrffgm-8CeSN3wg9iK4x1qF3QfXzXQOBZfA3APlIbOuPwEX7dMVYh6l3hN9nMoz1uWhUIvM24g9Llf2T7yIqoc3Jcn_hAVwwzKR2AAXf7T7UD8-F585pwKhGtBytYxOkh65D8HvJDa6hea2Q"/>
+<span class="absolute top-1 left-1 bg-tertiary text-on-tertiary font-label-sm text-[10px] px-1 rounded font-bold">Primary</span>
+<div class="absolute inset-0 bg-surface-container-lowest/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity gap-1">
+<button class="p-1 rounded bg-surface-container text-on-surface hover:text-primary" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface truncate">Frontal Neutral</p>
+<p class="text-label-sm font-code-timecode text-outline text-[10px] tabular-nums">1080x1080</p>
+</div>
+<!-- Slot 2 -->
+<div class="space-y-1">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-lowest group shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Three-quarter angle left profile of male action protagonist, dynamic jawline definition, natural ambient lighting, neutral background studio capture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFye_r3YITRm_IQ9sW2NkCIDpoxKd2WHDdp3WEnoStgFeIaBXoJl1GNNvBG1AIyQjfQK5Aec469Hs_2oY0DQHxxvAGrYYrCtktJDhhBs9Vs85WUwWPkigcSujzZHYVxNSUFflIsO6PDHEb_GymTXMBX9FbcmvIXokb5nArOYa2zyjhPzrFCgsLg5ZG5OBfonxg5dww2yrzsjRFEGSMZgWTvQQiDxcIEQdH1FJ0LiQdO1PAB0umLw4WdeoABrSIhg"/>
+<span class="absolute bottom-1 right-1 bg-surface-container-highest text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">98.6%</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface truncate">45° Quarter Left</p>
+<p class="text-label-sm font-code-timecode text-outline text-[10px] tabular-nums">Face Mesh #1</p>
+</div>
+<!-- Slot 3 -->
+<div class="space-y-1">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-lowest group shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Full side profile right of male hero with stubble, edge lighting defining facial contours and nose bridge, studio consistency plate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnQFpRrtAaOKjcxUL7zaqaTfsV3yIL4afquuuSn-cqZZYVDFa20W4DEldZf7CtBMB6dhdWklPjw7yJCZvEjZtRdd9I6uIf-P9Tr2xkjF03iwv8l3yhpSOclXFF_2EPHei9-3LSj_WuJtqUejyzEVVwc_hMvQQra14Ktpovuy4GBrPtBif4QmIgHLHkYa_ZcUQK-Su9B-Ll33WaPzBdmVMQapzAcpTRRmK-08dS2TYGRGLFj7UpsR-MLRnj4S--7A"/>
+<span class="absolute bottom-1 right-1 bg-surface-container-highest text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">97.2%</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface truncate">Full Profile Right</p>
+<p class="text-label-sm font-code-timecode text-outline text-[10px] tabular-nums">Face Mesh #2</p>
+</div>
+<!-- Slot 4 -->
+<div class="space-y-1">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-lowest group shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Dynamic medium full shot of male stunt rider in distressed leather tactical jacket with purple seam accents, arms crossed, high-contrast action lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpAR7HIa8CrRNQkSOmvvrPPCZIFtZqkvvMp3YzSQxcmwUZuv8hJbsANI38d2oK6CV4sZkHXchLlHWpvzZbJCWI6lxP0FkPE5sv8l3qrd3rBRRVFZXWMX3Uc6Fm8UMe9pdd3zmrBIcV_pggkAzAWbWr9ehmT4PhGAi68OeOzF8WCrgL3qkcQqV6ziNawzUlefJWRmCnBBygktfgAbkq4jIIqShC6Dd6zkBIhdLchto01NO4FRZpNSA6h8_u-Hh6DA"/>
+<span class="absolute top-1 left-1 bg-secondary-container text-on-secondary-container font-label-sm text-[10px] px-1 rounded">Wardrobe</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface truncate">Action Pose</p>
+<p class="text-label-sm font-code-timecode text-outline text-[10px] tabular-nums">Wardrobe Lock</p>
+</div>
+<!-- Slot 5 -->
+<div class="space-y-1">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-lowest group shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Low-angle cinematic dramatic perspective shot of protagonist looking down with intense expression, dramatic warm and cool rim light separation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2RA3uWspBBrgk6fV6wRR-Ly0L70Q1z9tmPSvc9pB_K67h_w7QX4-AQO6tIt7-ykxjuwRrtIyawyQdVaz4fb2ks7vhAkaKz2LiHd7SUtqLlOzG6_fUqBXdeTT_U5F3b4cjjHewX9riCQyajVINBHV7Iyo7iFqftszuQ5F4hNqOdGE65BSNo_Ap_U6Rj7QZCZuWY8PgUkvFqcg92g0i7BITWYx8axFKK0pe-Prekw7RUTuzwNoHMXgiVKQFQuZU6A"/>
+<span class="absolute top-1 left-1 bg-surface-container-high text-primary font-label-sm text-[10px] px-1 rounded">Lighting</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface truncate">Low-Angle Cine</p>
+<p class="text-label-sm font-code-timecode text-outline text-[10px] tabular-nums">Lighting Map</p>
+</div>
+<!-- Slot 6: Empty Upload Slot -->
+<div class="space-y-1">
+<div class="aspect-square rounded-lg bg-surface-container hover:bg-surface-container-high flex flex-col items-center justify-center p-2 text-center cursor-pointer transition-colors group">
+<svg class="w-6 h-6 text-outline group-hover:text-primary transition-colors mb-1" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-on-surface transition-colors leading-tight">Drop Reference</span>
+<span class="text-[9px] font-label-sm text-outline mt-0.5">Up to 25MB</span>
+</div>
+<p class="text-label-sm font-label-sm text-outline truncate text-center">Slot 06 (Empty)</p>
+<p class="text-label-sm font-code-timecode text-outline text-[10px] text-center">PNG/JPEG</p>
+</div>
+</div>
+</div>
+<!-- Section 4: AI Model Weights & Anchor Hyperparameters -->
+<div class="space-y-space-md pt-space-xs">
+<h3 class="text-title-md font-title-md text-on-surface flex items-center gap-space-2xs">
+<svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Model Weights &amp; Hyperparameters</span>
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Slider 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface">LoRA Model Weight</label>
+<span class="font-code-timecode text-primary text-title-md tabular-nums font-bold">0.85</span>
+</div>
+<input class="w-full accent-primary bg-surface-container-highest h-2 rounded-lg cursor-pointer" max="1" min="0" step="0.05" type="range" value="0.85"/>
+<p class="text-label-sm font-label-sm text-outline">Balances identity resemblance against scene-lighting flexibility.</p>
+</div>
+<!-- Slider 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface">Face Restoration Strength</label>
+<span class="font-code-timecode text-tertiary text-title-md tabular-nums font-bold">0.92</span>
+</div>
+<input class="w-full accent-tertiary bg-surface-container-highest h-2 rounded-lg cursor-pointer" max="1" min="0" step="0.02" type="range" value="0.92"/>
+<p class="text-label-sm font-label-sm text-outline">CodeFormer / RestoreFormer injection multiplier per render pass.</p>
+</div>
+<!-- Slider 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface">Wardrobe Strictness</label>
+<span class="font-code-timecode text-secondary text-title-md tabular-nums font-bold">0.80</span>
+</div>
+<input class="w-full accent-secondary bg-surface-container-highest h-2 rounded-lg cursor-pointer" max="1" min="0" step="0.05" type="range" value="0.80"/>
+<p class="text-label-sm font-label-sm text-outline">CLIP costume attention penalty against environmental changes.</p>
+</div>
+</div>
+<!-- Toggles -->
+<div class="space-y-space-2xs pt-1">
+<label class="flex items-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-highest accent-primary" type="checkbox"/>
+<div class="min-w-0">
+<span class="text-body-md font-title-md text-on-surface">Enforce IP-Adapter FaceID on every generation</span>
+<p class="text-label-sm font-label-sm text-outline">Embeds raw 512-dim facial vector into cross-attention layers of the diffusion model.</p>
+</div>
+</label>
+<label class="flex items-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-highest accent-primary" type="checkbox"/>
+<div class="min-w-0">
+<span class="text-body-md font-title-md text-on-surface">Lock Random Seed across continuous sequence shots (#94821)</span>
+<p class="text-label-sm font-label-sm text-outline">Keeps micro-skin textures and hair orientation stable between cutaway angles.</p>
+</div>
+</label>
+<label class="flex items-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-highest accent-primary" type="checkbox"/>
+<div class="min-w-0">
+<span class="text-body-md font-title-md text-on-surface">Bake DepthMap controlnet to maintain posture</span>
+<p class="text-label-sm font-label-sm text-outline">Prevents character anatomical distortion in high-motion stunt frames.</p>
+</div>
+</label>
+</div>
+</div>
+<!-- Section 5: Linked Storyboard Scenes & Impact Preview -->
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-2xs">
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Linked Storyboard Scenes (4 Active References)</h3>
+<p class="text-label-sm font-label-sm text-outline">Changes to this consistency profile propagate automatically to these timeline cuts.</p>
+</div>
+<button class="h-9 px-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-body-sm font-title-md transition-colors flex items-center gap-1.5 self-start sm:self-auto active:translate-y-px" type="button">
+<svg class="w-4 h-4 text-tertiary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Re-render Consistency Pass (4 Scenes • ~18s)</span>
+</button>
+</div>
+<!-- Horizontal Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-xs">
+<!-- Scene 1 -->
+<div class="p-space-xs rounded-lg bg-surface-container space-y-space-2xs group">
+<div class="relative aspect-video rounded overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Cinematic low angle push in scene of motorcycle rider helmeted in dark city street with purple neon signs reflecting on wet asphalt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQGc5vN2q-oEqo2tdK-4P1JiGw5t5ivWr4yy-jk-gF5jKpHqk0ma2XqVyLWCBVyHcCnl36RE5maeueaIhnSP7fxPABm7sKjbLnRJzbCaIGPNH_ebk3zxWZ8TbN-od_lLkZkGdbIuCR7ke43Jay7aoubPOoKfQYZmTqIZaEHAIlAc7Pi_YUrrz1BDExO89gNGY8RHwRsD_rAFsnf3hm8koEKwztoibOSpv09SojitnSqVK5EgxwLdDuN6Oy6W_tmw"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/80 text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">SC.01</span>
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/80 text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">3.0s</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface truncate">Low Angle Push-In</span>
+<span class="text-tertiary flex items-center gap-0.5 shrink-0">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>Locked</span>
+</span>
+</div>
+</div>
+<!-- Scene 2 -->
+<div class="p-space-xs rounded-lg bg-surface-container space-y-space-2xs group">
+<div class="relative aspect-video rounded overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Profile tracking camera view of rider zooming past highway lights at high speed, speed blur, cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-UdsLSTMd4kRLrk-Ut5xXQR8PvyJhFKJUmZjY9GIkTlQcv0dUcpN6gxswqSX1a6pXwxL_47tVBXPFpm6lTWkdzhofyl7jjEz15T4ShBX5GTiMiZBUxAdvZB9z_dVMS2F5w-hS15wPz84RORADd4IuusZRdmzXLmY40QnQyQDlzsQ1OQfvw9CM0i6b2gZnloCDI4DM8pPN3BPZ0DPmrneRpT35mrZY4KLANCLq1-TeXq8MKQ2hBISEu-N1QGJp_g"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/80 text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">SC.02</span>
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/80 text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">5.0s</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface truncate">Tracking Profile</span>
+<span class="text-tertiary flex items-center gap-0.5 shrink-0">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>Locked</span>
+</span>
+</div>
+</div>
+<!-- Scene 3 -->
+<div class="p-space-xs rounded-lg bg-surface-container space-y-space-2xs group">
+<div class="relative aspect-video rounded overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Climax scene of motorcycle jumping off high bridge into dramatic sunset storm clouds, silhouette with sharp rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCWxU1m4jBID0h0bM9rFM9OoWh1TKcztY_p8vYv9tJUY3Nd9pDVe5fzAy14DDF9_SCsN7jCOguKKVCf-kCtwpMVBce-3acDE4GBfZJVYTD4tHY7Gq3bUfBUHQ2yLXs7nEEKzCnHvyly2crXHP6a0hxGnA-I6x3ifGrrnrwMWF1_Q_q4GlsMgQ6RZ5urnAxFT0T6N_muaLuLFJYBTW6DCQgUSdXI5guy2k27OsKHFJmXSpCPQh-i38mBMu4-niAmg"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/80 text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">SC.03</span>
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/80 text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">10.0s</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface truncate">Mid-Air Climax</span>
+<span class="text-tertiary flex items-center gap-0.5 shrink-0">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>Locked</span>
+</span>
+</div>
+</div>
+<!-- Scene 4 -->
+<div class="p-space-xs rounded-lg bg-surface-container space-y-space-2xs group">
+<div class="relative aspect-video rounded overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="Smooth outro landing shot of stunt rider parking beside skyscraper neon helipad, subtle purple smoke drift." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDuWlwpVGvKU2w8H9Z9kfhWRqtxLJl0FLcYmbobY724dBSaqwelopUAVB1w_XAKroliosVVUUPHfo1Da71w33o6zcf5R9xOMEBM637HWFXZXLXB_m436pHLxDo-Z0m5uE-BGcjKag29Wrjy0D9smtBsHR8sY0tex_rmBDl4yneNDHIxGYoi0TabZd6JSwW9wlZt5LLRM0F4lle-O8gbofvpJcEaUPzDpgx2KkKNXv0BzQhiNEdAJsgDAn-zOF4Sw"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/80 text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">SC.05</span>
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/80 text-on-surface font-code-timecode text-[10px] px-1 rounded tabular-nums">4.0s</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface truncate">Loop Outro</span>
+<span class="text-tertiary flex items-center gap-0.5 shrink-0">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>Locked</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#a078ff", "on-primary": "#3c0091", "on-primary-container": "#340080", "on-tertiary-container": "#00311f", "on-error-container": "#ffdad6", "on-primary-fixed": "#23005c", "surface-container-highest": "#33353a", "primary-fixed": "#e9ddff", "tertiary-fixed": "#6ffbbe", "on-tertiary-fixed-variant": "#005236", "surface-container": "#1e1f25", "on-tertiary": "#003824", "background": "#111318", "surface-container-low": "#1a1b21", "error": "#ffb4ab", "surface-container-high": "#282a2f", "tertiary": "#4edea3", "surface": "#111318", "surface-container-lowest": "#0c0e13", "outline-variant": "#494454", "outline": "#958ea0", "on-error": "#690005", "error-container": "#93000a", "on-surface-variant": "#cbc3d7", "surface-dim": "#111318", "secondary": "#cebdff", "inverse-surface": "#e2e2e9", "on-secondary-fixed": "#21005e", "tertiary-container": "#00a572", "on-secondary": "#381385", "inverse-on-surface": "#2e3036", "primary": "#d0bcff", "on-tertiary-fixed": "#002113", "primary-fixed-dim": "#d0bcff", "surface-variant": "#33353a", "on-background": "#e2e2e9", "secondary-fixed": "#e8ddff", "on-secondary-container": "#bea8ff", "inverse-primary": "#6d3bd7", "on-surface": "#e2e2e9", "secondary-fixed-dim": "#cebdff", "surface-tint": "#d0bcff", "secondary-container": "#4f319c", "on-secondary-fixed-variant": "#4f319c", "surface-bright": "#37393f", "tertiary-fixed-dim": "#4edea3", "on-primary-fixed-variant": "#5516be" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.75rem", "space-2xl": "3rem", "gutter-mobile": "1rem", "margin-mobile": "1rem", "space-md": "1rem", "space-2xs": "0.25rem", "space-xs": "0.5rem", "space-lg": "1.5rem", "gutter": "1.5rem", "space-xl": "2rem", "margin": "2rem" }, "fontFamily": { "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "title-md": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "label-md": ["Inter"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "code-timecode": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Plus Jakarta Sans"], "title-lg": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, "fontSize": { "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "code-timecode": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-lowest z-50 flex flex-col justify-between p-space-sm border-r border-surface-container-highest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-space-md"><div class="flex items-center gap-space-xs px-space-xs py-space-2xs"><img alt="Clipflow Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDRbmF9EC2_qC6eKfvWBri68O1DXeX2_eZEngUMwZhKyIMZvCbozbRzuS0jleoG6spIvyIbAYkSELzRohM-hEQYEu_dgekzVLC8lC4K1zXv9xZ3kKErSxhs_mWrF8LewpWBJQ3SMujP85kHRbOiyuojZyPxL3v2AeFXxu7YjS3INgQsqn6kL-0O4Juwqn3YI6BY4Tg31ft4yipdjCOxb0iW4Bt27F-ANQ-V4u3kx7Tt"/><div class="flex flex-col"><div class="flex items-center gap-space-2xs"><span class="font-title-md text-title-md text-on-surface font-semibold tracking-tight">Clipflow</span><span class="px-space-2xs py-0.5 rounded text-[10px] uppercase font-label-sm text-label-sm tracking-wider bg-secondary-container text-on-secondary-container">Studio</span></div></div></div><nav class="flex flex-col gap-space-2xs" data-active-classes="bg-secondary-container text-on-surface font-title-md shadow-[0_0_16px_rgba(160,120,255,0.25)]"><span class="px-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider mb-space-2xs">Workspace</span><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-body-md text-body-md">Dashboard</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="discover-campaigns" href="#"><span class="material-symbols-outlined text-[20px]">explore</span><span class="font-body-md text-body-md">Discover Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="saved-campaigns" href="#"><span class="material-symbols-outlined text-[20px]">bookmark</span><span class="font-body-md text-body-md">Saved Campaigns</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="projects" href="#"><span class="material-symbols-outlined text-[20px]">movie_creation</span><span class="font-body-md text-body-md">Projects</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[20px]">folder_special</span><span class="font-body-md text-body-md">Asset Library</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="submissions" href="#"><span class="material-symbols-outlined text-[20px]">send</span><span class="font-body-md text-body-md">Submissions</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="earnings" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-body-md text-body-md">Earnings</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="calendar" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span class="font-body-md text-body-md">Calendar</span></a></nav><div class="flex flex-col gap-space-2xs pt-space-xs border-t border-surface-container-highest"><span class="px-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider mb-space-2xs">Creator Resources</span><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="editing-toolkit" href="#"><span class="material-symbols-outlined text-[20px]">build</span><span class="font-body-md text-body-md">Editing Toolkit</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[20px]">school</span><span class="font-body-md text-body-md">Learning Hub</span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[20px]">library_books</span><span class="font-body-md text-body-md">Reference Library</span></a></div></div><div class="flex flex-col gap-space-xs pt-space-xs border-t border-surface-container-highest"><div class="flex flex-col gap-space-2xs"><a class="flex items-center justify-between px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="notifications" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="font-body-md text-body-md">Notifications</span></div><span class="w-2 h-2 rounded-full bg-primary"></span></a><a class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-md text-body-md">Settings</span></a></div><div class="flex items-center justify-between p-space-xs rounded-xl bg-surface-container-low border border-surface-container-highest"><div class="flex items-center gap-space-xs"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKxopwfVHTq8WHluJgh3Arbp72Op9W2rn6pabswRrUHjo9HBqr35wD-KJg16WRYW1txySkQjHrs8jvKg6F_eoINY17yUQQk39K3mpWyK9r-J50fxD4p4pDAA21Tvkux6Ykk5lTfE7JDsV-6tienNwPj_-WgkX18-ZmcqR0b0L6oYNInCMgO0B_TLMF_VKVd69WYrUeOLATdFoZWFDf_G2B2v1zoTTzs-Sqd9JwGis"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-tertiary border-2 border-surface-container-lowest"></span></div><div class="flex flex-col overflow-hidden"><span class="font-title-md text-label-md text-on-surface truncate">Marcus Vance</span><span class="font-body-sm text-body-sm text-on-surface-variant truncate">@marcus.ugc</span></div></div><button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-surface-container-highest z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex-1 max-w-lg"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span><input class="w-full h-10 pl-10 pr-16 bg-surface-container border border-surface-container-highest rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-all" placeholder="Search campaigns, projects, assets..." type="text"/><kbd class="absolute right-3 px-1.5 py-0.5 rounded text-[10px] font-code-timecode text-code-timecode bg-surface-container-high text-on-surface-variant border border-outline-variant">⌘K</kbd></div></div><div class="flex items-center gap-space-lg"><span class="hidden lg:block font-body-sm text-body-sm text-on-surface-variant">Wednesday, Oct 24, 2024</span><div class="flex items-center gap-space-sm"><button class="relative p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface-container-lowest"></span></button><div class="relative flex items-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKxopwfVHTq8WHluJgh3Arbp72Op9W2rn6pabswRrUHjo9HBqr35wD-KJg16WRYW1txySkQjHrs8jvKg6F_eoINY17yUQQk39K3mpWyK9r-J50fxD4p4pDAA21Tvkux6Ykk5lTfE7JDsV-6tienNwPj_-WgkX18-ZmcqR0b0L6oYNInCMgO0B_TLMF_VKVd69WYrUeOLATdFoZWFDf_G2B2v1zoTTzs-Sqd9JwGis"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"></span></div></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Sandbox Quick State Switcher Bar -->
+<div class="sticky top-16 z-30 flex items-center justify-between px-space-lg py-space-xs bg-surface-container-low/95 backdrop-blur-md">
+<div class="flex items-center gap-space-sm overflow-x-auto py-1">
+<span class="flex items-center gap-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">
+<span class="material-symbols-outlined text-[15px] text-primary">science</span>
+        Sandbox Mode:
+      </span>
+<div class="flex items-center gap-space-2xs bg-surface-container p-0.5 rounded-lg">
+<button class="px-space-xs py-1 rounded font-label-md text-label-md transition-all bg-primary-container text-on-primary-container font-semibold shadow-sm" id="btn-state-default" onclick="switchSandboxState('default')">
+          Default Updates
+        </button>
+<button class="px-space-xs py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" id="btn-state-sources" onclick="switchSandboxState('sources')">
+          Source Health View
+        </button>
+<button class="px-space-xs py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" id="btn-state-drawer" onclick="switchSandboxState('drawer')">
+          Drawer Open
+        </button>
+<button class="px-space-xs py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" id="btn-state-empty" onclick="switchSandboxState('empty')">
+          Empty State
+        </button>
+<button class="px-space-xs py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" id="btn-state-error" onclick="switchSandboxState('error')">
+          Source Error
+        </button>
+<button class="px-space-xs py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" id="btn-state-skeleton" onclick="switchSandboxState('skeleton')">
+          Loading Skeleton
+        </button>
+</div>
+</div>
+<div class="hidden xl:flex items-center gap-space-xs font-code-timecode text-code-timecode text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>SYNC ENGINE: 142ms</span>
+</div>
+</div>
+<div class="max-w-[1440px] w-full mx-auto px-space-lg py-space-lg flex flex-col gap-space-lg">
+<!-- Breadcrumb -->
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">dashboard</span> Dashboard
+      </a>
+<span class="text-outline-variant font-code-timecode">/</span>
+<a class="hover:text-primary transition-colors" href="#">Discover Campaigns</a>
+<span class="text-outline-variant font-code-timecode">/</span>
+<span class="text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">update</span> Campaign Updates
+      </span>
+</div>
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Campaign Updates</h1>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm uppercase tracking-wide">
+            Live Feed
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Stay informed about newly discovered briefs, real-time terms revisions, and ingestion source health.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-title-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">explore</span>
+<span>Explore Campaigns</span>
+</button>
+<button class="relative group flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold transition-all hover:brightness-110 active:scale-95 shadow-md" id="btn-refresh-feed" onclick="triggerManualSync()">
+<span class="material-symbols-outlined text-[18px]" id="refresh-icon">sync</span>
+<span>Refresh Status</span>
+<!-- Tooltip -->
+<div class="pointer-events-none absolute bottom-full mb-2 right-0 hidden group-hover:flex items-center px-space-xs py-1 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm whitespace-nowrap shadow-xl">
+            Scheduled checks run automatically (every 30m)
+          </div>
+</button>
+</div>
+</div>
+<!-- Regulatory / Disclaimer Notice Banner -->
+<div class="flex items-start gap-space-sm p-space-sm rounded-xl bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs text-body-sm font-body-sm">
+<span>Updates depend on successful source checks. Always verify current campaign terms at the original creator source. <strong class="text-on-surface">Sample Demonstration Data.</strong></span>
+<span class="font-code-timecode text-code-timecode shrink-0 text-outline">POL-883-VERIFIED</span>
+</div>
+</div>
+<!-- Monitoring Summary KPI Cards (4 Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between gap-space-md transition-all hover:bg-surface-container-high">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">auto_awesome</span>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm">
+            +3 today
+          </span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight">08</span>
+<span class="font-title-md text-title-md text-on-surface-variant">Briefs</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">New Campaigns</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Discovered past 7 days</span>
+</div>
+<div class="pt-space-2xs text-[10px] font-label-sm text-outline flex items-center justify-between">
+<span>SOURCE: CONTENT REWARDS &amp; WHOP</span>
+<span>Sample Data</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between gap-space-md transition-all hover:bg-surface-container-high">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">published_with_changes</span>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-container/30 text-primary font-label-sm text-label-sm">
+            4 high impact
+          </span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight">14</span>
+<span class="font-title-md text-title-md text-on-surface-variant">Events</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Updated Campaigns</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Payout, deadline or brief edits</span>
+</div>
+<div class="pt-space-2xs text-[10px] font-label-sm text-outline flex items-center justify-between">
+<span>TERM REVISIONS</span>
+<span>Sample Data</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between gap-space-md transition-all hover:bg-surface-container-high">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]">acute</span>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm">
+            2 saved
+          </span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight">05</span>
+<span class="font-title-md text-title-md text-on-surface-variant">Briefs</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Ending Soon</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Deadlines within 72 hours</span>
+</div>
+<div class="pt-space-2xs text-[10px] font-label-sm text-outline flex items-center justify-between">
+<span>TIME SENSITIVE</span>
+<span>Sample Data</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between gap-space-md transition-all hover:bg-surface-container-high">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm">
+            1 retry pending
+          </span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight">01</span>
+<span class="font-title-md text-title-md text-on-surface-variant">Endpoint</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Sources Needing Attention</span>
+<span class="font-body-sm text-body-sm text-error">Whop API sync delayed (429)</span>
+</div>
+<div class="pt-space-2xs text-[10px] font-label-sm text-outline flex items-center justify-between">
+<span>NEXT RETRY: 10:00 AM</span>
+<span>Sample Data</span>
+</div>
+</div>
+</div>
+<!-- Main Navigation Tabs -->
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1.5 rounded-xl max-w-fit">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg font-title-md text-title-md bg-secondary-container text-on-surface font-semibold shadow-sm transition-all" id="tab-nav-updates" onclick="switchMainTab('updates')">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Campaign Updates</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">14</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" id="tab-nav-sources" onclick="switchMainTab('sources')">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span>Source Status &amp; Health</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">3 Sources</span>
+</button>
+</div>
+<!-- ERROR BANNER (Toggled by sandbox or live failure) -->
+<div class="hidden flex-col gap-space-xs p-space-md rounded-xl bg-error-container/20 text-on-surface" id="source-error-banner">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs text-error font-title-lg text-title-lg font-semibold">
+<span class="material-symbols-outlined text-[24px]">signal_cellular_connected_no_internet_4_bar</span>
+<span>Upstream Ingestion Source Rate-Limited</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="dismissErrorBanner()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        The Whop Public Scraper endpoint responded with <code class="px-1 py-0.5 rounded bg-surface-container-lowest font-code-timecode text-error">HTTP 429 Too Many Requests</code>. 
+        Auto-retry backoff algorithm in effect. Last synchronized brief data cached from Oct 23, 11:45 PM.
+      </p>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-error text-on-error font-label-md text-label-md font-semibold" onclick="retryWhopSync()">
+          Retry Manual Handshake
+        </button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md" onclick="switchSandboxState('sources')">
+          Inspect Diagnostics Log
+        </button>
+</div>
+</div>
+<!-- VIEW 1: CAMPAIGN UPDATES TAB CONTENT -->
+<div class="flex flex-col gap-space-lg" id="view-tab-updates">
+<!-- Filter Controls Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container">
+<div class="flex flex-wrap items-center gap-space-sm flex-1">
+<!-- Update Type Dropdown -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Update Type</span>
+<div class="relative">
+<select class="appearance-none bg-surface-container-high hover:bg-surface-bright text-on-surface px-space-md py-2 pr-9 rounded-lg font-body-sm text-body-sm focus:outline-none focus:bg-surface-bright cursor-pointer">
+<option value="all">All Types</option>
+<option value="new">New Campaign</option>
+<option value="payout">Payout Changed</option>
+<option value="deadline">Deadline Changed</option>
+<option value="availability">Availability Changed</option>
+<option value="requirements">Requirements Changed</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Source Dropdown -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Source</span>
+<div class="relative">
+<select class="appearance-none bg-surface-container-high hover:bg-surface-bright text-on-surface px-space-md py-2 pr-9 rounded-lg font-body-sm text-body-sm focus:outline-none focus:bg-surface-bright cursor-pointer">
+<option value="all">All Sources (4)</option>
+<option value="cr">Content Rewards</option>
+<option value="whop">Whop</option>
+<option value="manual">Manual</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Date Range Chips -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Date Window</span>
+<div class="flex items-center bg-surface-container-high p-0.5 rounded-lg">
+<button class="px-space-xs py-1.5 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">Today</button>
+<button class="px-space-xs py-1.5 rounded font-label-md text-label-md bg-secondary-container text-on-surface font-semibold transition-all">7 Days</button>
+<button class="px-space-xs py-1.5 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">30 Days</button>
+<button class="px-space-xs py-1.5 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">Custom</button>
+</div>
+</div>
+<!-- Saved Campaigns Toggle -->
+<div class="flex flex-col gap-1 pl-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Saved Only</span>
+<label class="flex items-center gap-space-xs h-[36px] cursor-pointer">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="filter-saved-toggle" onchange="toggleSavedOnly(this)" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Bookmarked (5)</span>
+</label>
+</div>
+</div>
+<!-- Sort and Clear -->
+<div class="flex items-center gap-space-sm pt-space-xs sm:pt-0">
+<div class="relative">
+<select class="appearance-none bg-surface-container-high hover:bg-surface-bright text-on-surface px-space-md py-2 pr-9 rounded-lg font-body-sm text-body-sm focus:outline-none cursor-pointer">
+<option>Newest First</option>
+<option>Highest Payout Delta</option>
+<option>Urgent Deadlines</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-2.5 pointer-events-none">sort</span>
+</div>
+<button class="px-space-xs py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">filter_alt_off</span>
+<span>Clear</span>
+</button>
+</div>
+</div>
+<!-- SKELETON LOADER STATE (Initially Hidden, shown in sandbox) -->
+<div class="hidden flex-col gap-space-md animate-pulse" id="state-skeleton-container">
+<div class="h-32 rounded-xl bg-surface-container"></div>
+<div class="h-32 rounded-xl bg-surface-container"></div>
+<div class="h-32 rounded-xl bg-surface-container"></div>
+</div>
+<!-- EMPTY STATE (Initially Hidden, shown in sandbox) -->
+<div class="hidden flex-col items-center justify-center py-space-2xl px-space-md text-center bg-surface-container rounded-2xl" id="state-empty-container">
+<div class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[36px]">filter_none</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">No Campaign Updates Found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-space-2xs">
+          There are no brief modifications or new releases matching your applied filter criteria. Try resetting the filters or trigger a fresh check.
+        </p>
+<button class="mt-space-md px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold" onclick="switchSandboxState('default')">
+          Reset Filter Parameters
+        </button>
+</div>
+<!-- TIMELINE FEED CONTAINER -->
+<div class="relative flex flex-col gap-space-md pl-6 md:pl-8" id="timeline-feed-container">
+<!-- Vertical Spine Line -->
+<div class="absolute left-2.5 md:left-3.5 top-4 bottom-4 w-0.5 bg-surface-container-highest"></div>
+<!-- Card A: Payout Changed -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Timeline Marker -->
+<div class="relative z-10 w-6 h-6 md:w-8 md:h-8 -ml-6 md:-ml-8 rounded-full bg-surface-container-highest flex items-center justify-center text-tertiary ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px] md:text-[18px]">payments</span>
+</div>
+<div class="w-full p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-space-sm shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm uppercase font-semibold">
+                  Payout Cap Increased
+                </span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">token</span> Whop Bounties
+                </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-code-timecode text-code-timecode text-on-surface-variant">Today, 10:15 AM (2 hours ago)</span>
+<button class="text-primary hover:text-on-surface transition-colors" title="Bookmark saved">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-0.5">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Creator Podcast Highlights (Whop Sync)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Sponsor injected additional budget pool following Episode #48 performance surge across YouTube Shorts and TikTok.
+              </p>
+</div>
+<!-- Comparison Block -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Previous Value</span>
+<div class="font-title-md text-title-md text-error line-through flex items-center gap-1">
+<span>$800 Pool Cap</span>
+<span class="text-on-surface-variant">• $2.00 / 1K views</span>
+</div>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider font-semibold">New Value</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-timecode bg-tertiary-container/40 text-tertiary">+50% Budget Surge</span>
+</div>
+<div class="font-title-md text-title-md text-tertiary font-bold flex items-center gap-1">
+<span>$1,200 Pool Cap</span>
+<span class="text-on-surface font-medium">• $2.50 / 1K views</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between pt-space-2xs">
+<div class="flex items-center gap-space-xs font-code-timecode text-code-timecode text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Payload checksum validated</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<a class="px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1" href="#">
+<span>View Campaign</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:brightness-110 active:scale-95 transition-all flex items-center gap-1 shadow-sm" onclick="openChangeDrawer()">
+<span class="material-symbols-outlined text-[16px]">difference</span>
+<span>Review Changes</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card B: Deadline Extended -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Timeline Marker -->
+<div class="relative z-10 w-6 h-6 md:w-8 md:h-8 -ml-6 md:-ml-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px] md:text-[18px]">calendar_clock</span>
+</div>
+<div class="w-full p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-space-sm shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm uppercase font-semibold">
+                  Deadline Extended (+7 Days)
+                </span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> Content Rewards
+                </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-code-timecode text-code-timecode text-on-surface-variant">Yesterday, 4:30 PM</span>
+<button class="text-outline hover:text-primary transition-colors" title="Bookmark">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-0.5">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">HyperPulse Audio - Noise Cancelling UGC</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Brand extended submission window to accommodate international creators awaiting mechanical test units.
+              </p>
+</div>
+<!-- Comparison Block -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Previous Deadline</span>
+<div class="font-title-md text-title-md text-error line-through">
+                  Oct 28, 2024 (Ending soon)
+                </div>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Updated Deadline</span>
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-2">
+<span>Nov 04, 2024</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-timecode bg-secondary-container text-on-secondary-container font-normal">11 days remaining</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-2xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Target payout: $450 fixed per video cut</span>
+<div class="flex items-center gap-space-xs">
+<a class="px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1" href="#">
+<span>View Campaign</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all" onclick="openChangeDrawer()">
+                  Review Changes
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card C: New Campaign Discovered -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Timeline Marker -->
+<div class="relative z-10 w-6 h-6 md:w-8 md:h-8 -ml-6 md:-ml-8 rounded-full bg-secondary-container flex items-center justify-center text-primary ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px] md:text-[18px]">add_circle</span>
+</div>
+<div class="w-full p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-space-sm shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase font-semibold">
+                  New Brief Indexed
+                </span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">diamond</span> Whop Exclusive
+                </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-code-timecode text-code-timecode text-on-surface-variant">Oct 22, 2024, 09:00 AM</span>
+<button class="text-outline hover:text-primary transition-colors" title="Bookmark">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-0.5">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">NovaEnergy - 60s Workout B-Roll Sync</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Clean 4K 60fps vertical cutdown opportunity with licensed stems provided. Fast-turnaround bounty.
+              </p>
+</div>
+<!-- Key Terms Pill Grid -->
+<div class="p-space-sm rounded-lg bg-surface-container-lowest flex flex-wrap items-center gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Compensation</span>
+<span class="font-title-md text-title-md text-tertiary font-semibold">$75 Fixed + $500 Bonus Pool</span>
+</div>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Format</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">9:16 Vertical Video</span>
+</div>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Window</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">6 Days Left</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-2xs">
+<span class="font-code-timecode text-code-timecode text-primary">ID: WHOP-BR-9902</span>
+<div class="flex items-center gap-space-xs">
+<a class="px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:brightness-110 active:scale-95 transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Start Project</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card D: Availability Changed -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Timeline Marker -->
+<div class="relative z-10 w-6 h-6 md:w-8 md:h-8 -ml-6 md:-ml-8 rounded-full bg-surface-container-highest flex items-center justify-center text-error ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px] md:text-[18px]">lock_clock</span>
+</div>
+<div class="w-full p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-space-sm shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded-full bg-error-container/30 text-error font-label-sm text-label-sm uppercase font-semibold">
+                  Status: Closing Soon
+                </span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                  Whop
+                </span>
+</div>
+<span class="font-code-timecode text-code-timecode text-on-surface-variant">Oct 21, 2024, 2:15 PM</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Developer Productivity Tool Screencast</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Total submission quota approaching cap. Only 8 open creator reviewer slots remaining before pipeline freezes.
+              </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Previous Availability</span>
+<span class="font-title-md text-title-md text-on-surface-variant line-through">Open Submissions (Uncapped)</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wider font-semibold">Current Availability</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-error font-semibold">Closing Soon (Cap 92% Filled)</span>
+<div class="w-20 h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="w-[92%] h-full bg-error"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end pt-space-2xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all flex items-center gap-1">
+<span>View Campaign</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card E: Requirements Changed -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Timeline Marker -->
+<div class="relative z-10 w-6 h-6 md:w-8 md:h-8 -ml-6 md:-ml-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px] md:text-[18px]">rule</span>
+</div>
+<div class="w-full p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col gap-space-sm shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm uppercase font-semibold">
+                  Aspect Ratio Restriction
+                </span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                  Manual Hub
+                </span>
+</div>
+<span class="font-code-timecode text-code-timecode text-on-surface-variant">Oct 20, 2024, 11:00 AM</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Lumina VFX - Color Grading Showcase</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Brief revision: Horizontal format deliverables are no longer accepted. Only vertical mobile shorts eligible for bonus.
+              </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Previous Requirement</span>
+<span class="font-title-md text-title-md text-on-surface-variant line-through">Any vertical or 16:9 widescreen</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">New Requirement</span>
+<span class="font-title-md text-title-md text-primary font-semibold">Strictly 9:16 Vertical (1080x1920 min)</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-xs pt-space-2xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all" onclick="openChangeDrawer()">
+                Review Changes
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- VIEW 2: SOURCE STATUS & HEALTH TAB CONTENT -->
+<div class="hidden flex-col gap-space-lg" id="view-tab-sources">
+<!-- 3 Connected Discovery Sources Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Source Card 1: Content Rewards -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between gap-space-md shadow-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Content Rewards</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Official REST API v2</span>
+</div>
+</div>
+<span class="flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+              Healthy
+            </span>
+</div>
+<div class="flex flex-col gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Last Checked</span>
+<span class="text-on-surface font-code-timecode">Today, 09:00 AM (28m ago)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Next Auto Check</span>
+<span class="text-on-surface font-code-timecode">In 32m (10:00 AM)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Discovered Briefs</span>
+<span class="text-tertiary font-semibold">18 active briefs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Roundtrip Latency</span>
+<span class="text-on-surface font-code-timecode">142ms</span>
+</div>
+</div>
+<button class="w-full py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md font-medium transition-all">
+            View Source Campaigns
+          </button>
+</div>
+<!-- Source Card 2: Whop Bounties -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between gap-space-md shadow-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[24px]">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Whop Bounties</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Public Webhook &amp; Scraper</span>
+</div>
+</div>
+<span class="flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+              Delayed (429)
+            </span>
+</div>
+<div class="flex flex-col gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Last Successful</span>
+<span class="text-on-surface font-code-timecode">Yesterday, 11:45 PM</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Last Attempt</span>
+<span class="text-error font-code-timecode">09:15 AM (HTTP 429)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Cached Briefs</span>
+<span class="text-on-surface font-semibold">9 active briefs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Rate Window</span>
+<span class="text-error font-code-timecode">Backoff 45m</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:brightness-110 transition-all" onclick="retryWhopSync()">
+              Retry Sync
+            </button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md" onclick="switchSandboxState('error')">
+              View Log
+            </button>
+</div>
+</div>
+<!-- Source Card 3: Manual Creator Intake -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between gap-space-md shadow-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">edit_note</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Manual Intake</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">User-Managed Pipeline</span>
+</div>
+</div>
+<span class="flex items-center gap-1.5 px-space-xs py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm">
+              Self-Managed
+            </span>
+</div>
+<div class="flex flex-col gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Total Manual Briefs</span>
+<span class="text-on-surface font-semibold">5 briefs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Last Manual Addition</span>
+<span class="text-on-surface font-code-timecode">Oct 19, 2024</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">API Dependency</span>
+<span class="text-tertiary">Zero external risk</span>
+</div>
+<div class="text-[11px] text-outline pt-1">
+              Manual entries never fail or disconnect from third-party outages.
+            </div>
+</div>
+<button class="w-full py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md font-medium transition-all flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Manual Campaign</span>
+</button>
+</div>
+</div>
+<!-- Source Activity History Table -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Source Activity History Log</h3>
+<span class="font-code-timecode text-code-timecode text-on-surface-variant">Past 24 Hours</span>
+</div>
+<div class="overflow-x-auto rounded-xl bg-surface-container">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container-high text-on-surface-variant uppercase font-label-sm text-label-sm">
+<tr>
+<th class="px-space-md py-space-xs">Source</th>
+<th class="px-space-md py-space-xs">Check Time</th>
+<th class="px-space-md py-space-xs">Result / Status</th>
+<th class="px-space-md py-space-xs">Discovered</th>
+<th class="px-space-md py-space-xs">Updated</th>
+<th class="px-space-md py-space-xs">Execution Details</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest/40 text-on-surface">
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                  Content Rewards
+                </td>
+<td class="px-space-md py-space-sm font-code-timecode">Oct 24, 09:00 AM</td>
+<td class="px-space-md py-space-sm">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-code-timecode text-[11px] font-semibold">
+                    200 OK
+                  </span>
+</td>
+<td class="px-space-md py-space-sm text-tertiary font-semibold">+2 new</td>
+<td class="px-space-md py-space-sm">3 updated</td>
+<td class="px-space-md py-space-sm text-on-surface-variant font-code-timecode">Full payload synced in 142ms</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors bg-error-container/5">
+<td class="px-space-md py-space-sm font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                  Whop
+                </td>
+<td class="px-space-md py-space-sm font-code-timecode">Oct 24, 09:15 AM</td>
+<td class="px-space-md py-space-sm">
+<span class="px-2 py-0.5 rounded bg-error-container/40 text-error font-code-timecode text-[11px] font-semibold">
+                    429 Rate Limited
+                  </span>
+</td>
+<td class="px-space-md py-space-sm text-outline">0</td>
+<td class="px-space-md py-space-sm text-outline">0</td>
+<td class="px-space-md py-space-sm text-error font-code-timecode">Backoff triggered; scheduled retry at 10:00 AM</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                  Content Rewards
+                </td>
+<td class="px-space-md py-space-sm font-code-timecode">Oct 24, 08:00 AM</td>
+<td class="px-space-md py-space-sm">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-code-timecode text-[11px] font-semibold">
+                    200 OK
+                  </span>
+</td>
+<td class="px-space-md py-space-sm text-outline">0</td>
+<td class="px-space-md py-space-sm">1 updated</td>
+<td class="px-space-md py-space-sm text-on-surface-variant font-code-timecode">Payout cap bump indexed</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                  Whop
+                </td>
+<td class="px-space-md py-space-sm font-code-timecode">Oct 23, 11:45 PM</td>
+<td class="px-space-md py-space-sm">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-code-timecode text-[11px] font-semibold">
+                    200 OK
+                  </span>
+</td>
+<td class="px-space-md py-space-sm text-tertiary font-semibold">+1 new</td>
+<td class="px-space-md py-space-sm">2 updated</td>
+<td class="px-space-md py-space-sm text-on-surface-variant font-code-timecode">Hourly routine cycle completed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE-OVER DRAWER: CAMPAIGN CHANGE DETAILS -->
+<div class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity" id="drawer-backdrop" onclick="closeChangeDrawer()"></div>
+<aside class="fixed top-0 right-0 z-50 h-screen w-full max-w-lg bg-surface-container-low shadow-2xl flex flex-col justify-between translate-x-full transition-transform duration-300 ease-in-out" id="change-drawer">
+<div class="flex flex-col h-full overflow-y-auto">
+<!-- Drawer Header -->
+<div class="flex items-center justify-between p-space-md bg-surface-container border-b border-surface-container-highest">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary uppercase font-semibold tracking-wider">Change Inspector</span>
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Campaign Change Details</h2>
+</div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" onclick="closeChangeDrawer()">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Drawer Body Content -->
+<div class="p-space-lg flex flex-col gap-space-lg">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm">
+              Whop Sync
+            </span>
+<span class="font-code-timecode text-code-timecode text-on-surface-variant">Oct 24, 2024 • 10:15 AM</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Creator Podcast Highlights</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Target parameter: <strong class="text-on-surface">Reward Terms &amp; Maximum Pool Cap</strong>
+</p>
+</div>
+<!-- Side-by-side Visual Diff Box -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Side-by-Side Term Comparison</span>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Left: Previous Record -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-error uppercase font-semibold">Previous Record</span>
+<div class="flex flex-col gap-1">
+<span class="font-title-lg text-title-lg text-on-surface-variant font-bold line-through">$800.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Max Cap Limit</span>
+</div>
+<div class="w-full h-px bg-surface-container-highest my-1"></div>
+<div class="flex flex-col gap-0.5">
+<span class="font-code-timecode text-code-timecode text-on-surface-variant">$2.00 / 1K views</span>
+<span class="font-label-sm text-label-sm text-outline">Discovered Oct 22</span>
+</div>
+</div>
+<!-- Right: Updated Record -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-semibold">Updated Record</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-tertiary-container/30 text-tertiary font-bold">+50%</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-title-lg text-title-lg text-tertiary font-bold">$1,200.00</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">New Max Cap Limit</span>
+</div>
+<div class="w-full h-px bg-surface-container-highest my-1"></div>
+<div class="flex flex-col gap-0.5">
+<span class="font-code-timecode text-code-timecode text-primary font-semibold">$2.50 / 1K views (+25%)</span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium">Verified via Public API</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Telemetry Details -->
+<div class="flex flex-col gap-space-2xs p-space-sm rounded-xl bg-surface-container font-body-sm text-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Detection Latency</span>
+<span class="font-code-timecode text-on-surface">3m 14s after brief push</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Ingestion Signature</span>
+<span class="font-code-timecode text-on-surface">SHA256: 9e0b...f2a4</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>External Source URI</span>
+<a class="text-primary hover:underline font-code-timecode flex items-center gap-1" href="https://contentrewards.example.com/briefs/deep-cut-podcast-42" target="_blank">
+              deep-cut-podcast-42 <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Impact Assessment Note -->
+<div class="p-space-sm rounded-xl bg-secondary-container/20 flex flex-col gap-1">
+<span class="font-title-md text-title-md text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">insights</span>
+            Creator Impact Assessment
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            This pool increase allows you to claim up to $400 in additional bonuses for short-form clips submitted this cycle. Linked editing draft assets can immediately utilize the new rate.
+          </p>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-space-md bg-surface-container border-t border-surface-container-highest flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<button class="w-full sm:w-auto px-space-md py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-title-md" onclick="closeChangeDrawer()">
+        Close Drawer
+      </button>
+<div class="flex items-center gap-space-xs w-full sm:w-auto">
+<button class="flex-1 sm:flex-initial px-space-md py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-title-md text-title-md font-medium">
+          Update Linked Project
+        </button>
+<button class="flex-1 sm:flex-initial px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold hover:brightness-110 active:scale-95 transition-all">
+          Open Campaign Brief
+        </button>
+</div>
+</div>
+</aside>
+</div>
+<script>
+  // Navigation & Tab Switching
+  function switchMainTab(tab) {
+    const tabUpdates = document.getElementById('view-tab-updates');
+    const tabSources = document.getElementById('view-tab-sources');
+    const navBtnUpdates = document.getElementById('tab-nav-updates');
+    const navBtnSources = document.getElementById('tab-nav-sources');
+
+    if (tab === 'updates') {
+      tabUpdates.classList.remove('hidden');
+      tabSources.classList.add('hidden');
+      navBtnUpdates.className = "flex items-center gap-space-xs px-space-md py-2 rounded-lg font-title-md text-title-md bg-secondary-container text-on-surface font-semibold shadow-sm transition-all";
+      navBtnSources.className = "flex items-center gap-space-xs px-space-md py-2 rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all";
+    } else {
+      tabUpdates.classList.add('hidden');
+      tabSources.classList.remove('hidden');
+      navBtnSources.className = "flex items-center gap-space-xs px-space-md py-2 rounded-lg font-title-md text-title-md bg-secondary-container text-on-surface font-semibold shadow-sm transition-all";
+      navBtnUpdates.className = "flex items-center gap-space-xs px-space-md py-2 rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all";
+    }
+  }
+
+  // Drawer Controls
+  function openChangeDrawer() {
+    const backdrop = document.getElementById('drawer-backdrop');
+    const drawer = document.getElementById('change-drawer');
+    backdrop.classList.remove('hidden');
+    drawer.classList.remove('translate-x-full');
+  }
+
+  function closeChangeDrawer() {
+    const backdrop = document.getElementById('drawer-backdrop');
+    const drawer = document.getElementById('change-drawer');
+    backdrop.classList.add('hidden');
+    drawer.classList.add('translate-x-full');
+  }
+
+  // Error Banner Dismiss
+  function dismissErrorBanner() {
+    document.getElementById('source-error-banner').classList.add('hidden');
+  }
+
+  // Interactive Sandbox State Handler
+  function switchSandboxState(state) {
+    // Reset buttons appearance
+    const buttons = ['default', 'sources', 'drawer', 'empty', 'error', 'skeleton'];
+    buttons.forEach(b => {
+      const el = document.getElementById('btn-state-' + b);
+      if (el) {
+        el.className = "px-space-xs py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all";
+      }
+    });
+    const activeBtn = document.getElementById('btn-state-' + state);
+    if (activeBtn) {
+      activeBtn.className = "px-space-xs py-1 rounded font-label-md text-label-md transition-all bg-primary-container text-on-primary-container font-semibold shadow-sm";
+    }
+
+    // Reset visibility states
+    const timeline = document.getElementById('timeline-feed-container');
+    const emptyState = document.getElementById('state-empty-container');
+    const skeletonState = document.getElementById('state-skeleton-container');
+    const errorBanner = document.getElementById('source-error-banner');
+
+    emptyState.classList.add('hidden');
+    skeletonState.classList.add('hidden');
+    timeline.classList.remove('hidden');
+    closeChangeDrawer();
+
+    if (state === 'default') {
+      switchMainTab('updates');
+      errorBanner.classList.add('hidden');
+    } else if (state === 'sources') {
+      switchMainTab('sources');
+    } else if (state === 'drawer') {
+      switchMainTab('updates');
+      openChangeDrawer();
+    } else if (state === 'empty') {
+      switchMainTab('updates');
+      timeline.classList.add('hidden');
+      emptyState.classList.remove('hidden');
+    } else if (state === 'error') {
+      switchMainTab('updates');
+      errorBanner.classList.remove('hidden');
+    } else if (state === 'skeleton') {
+      switchMainTab('updates');
+      timeline.classList.add('hidden');
+      skeletonState.classList.remove('hidden');
+    }
+  }
+
+  // Manual Trigger Simulation
+  function triggerManualSync() {
+    const icon = document.getElementById('refresh-icon');
+    icon.classList.add('animate-spin');
+    setTimeout(() => {
+      icon.classList.remove('animate-spin');
+    }, 1200);
+  }
+
+  function retryWhopSync() {
+    triggerManualSync();
+    setTimeout(() => {
+      alert("Retrying handshake with Whop public scraper endpoint... Backoff interval still in cooling period (14m remaining).");
+    }, 600);
+  }
+
+  function toggleSavedOnly(checkbox) {
+    // Micro interaction feedback
+    const feed = document.getElementById('timeline-feed-container');
+    feed.style.opacity = '0.5';
+    setTimeout(() => {
+      feed.style.opacity = '1';
+    }, 200);
+  }
+</script></main></div></body></html>

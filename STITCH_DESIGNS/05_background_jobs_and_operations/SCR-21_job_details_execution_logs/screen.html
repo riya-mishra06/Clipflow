@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "outline-variant": "#494454", "on-error": "#690005", "on-primary": "#3c0091", "inverse-on-surface": "#2e3036", "on-secondary": "#381385", "on-primary-container": "#340080", "on-tertiary-fixed": "#002113", "surface-tint": "#d0bcff", "surface-container-high": "#282a2f", "primary-container": "#a078ff", "on-tertiary-fixed-variant": "#005236", "on-tertiary": "#003824", "tertiary-fixed-dim": "#4edea3", "inverse-surface": "#e2e2e9", "background": "#111318", "on-surface": "#e2e2e9", "tertiary-container": "#00a572", "primary": "#d0bcff", "on-surface-variant": "#cbc3d7", "surface-container-lowest": "#0c0e13", "on-primary-fixed-variant": "#5516be", "surface": "#111318", "surface-container-highest": "#33353a", "on-secondary-container": "#bea8ff", "surface-container": "#1e1f25", "tertiary": "#4edea3", "on-secondary-fixed": "#21005e", "primary-fixed": "#e9ddff", "secondary-fixed": "#e8ddff", "on-secondary-fixed-variant": "#4f319c", "on-background": "#e2e2e9", "on-primary-fixed": "#23005c", "primary-fixed-dim": "#d0bcff", "outline": "#958ea0", "surface-dim": "#111318", "error": "#ffb4ab", "surface-bright": "#37393f", "surface-container-low": "#1a1b21", "tertiary-fixed": "#6ffbbe", "inverse-primary": "#6d3bd7", "on-tertiary-container": "#00311f", "surface-variant": "#33353a", "secondary-fixed-dim": "#cebdff", "on-error-container": "#ffdad6", "error-container": "#93000a", "secondary": "#cebdff", "secondary-container": "#4f319c" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xs": "0.25rem", "space-xs": "0.5rem", "gutter-mobile": "1rem", "space-lg": "1.5rem", "space-xl": "2rem", "space-md": "1rem", "margin-mobile": "1rem", "margin": "2rem", "gutter": "1.5rem", "space-sm": "0.75rem", "space-2xl": "3rem" }, "fontFamily": { "body-md": ["Inter"], "display-lg-mobile": ["Plus Jakarta Sans"], "code-timecode": ["Inter"], "label-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "title-lg": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "title-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "label-sm": ["Inter"] }, "fontSize": { "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "code-timecode": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low border-r border-outline-variant/40 z-50 flex flex-col justify-between select-none"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 px-space-md flex items-center gap-space-sm border-b border-outline-variant/40 flex-shrink-0"><div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-primary text-[20px]">movie_edit</span></div><div class="flex flex-col min-w-0"><span class="font-headline-md text-title-md tracking-tight font-semibold text-on-surface truncate">Clipflow</span><span class="font-label-sm text-label-sm text-outline tracking-wider uppercase truncate">Creator Studio</span></div></div><div class="flex-1 overflow-y-auto px-space-xs py-space-sm space-y-space-md"><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Core</div><nav class="space-y-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="font-body-sm text-body-sm truncate">Dashboard</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-sm text-body-sm truncate">Workspaces</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">folder_special</span><span class="font-body-sm text-body-sm truncate">Projects</span></a></nav></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Production &amp; Studios</div><nav class="space-y-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-body-sm text-body-sm truncate">Asset Library</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="storage-and-backups" href="#"><span class="material-symbols-outlined text-[18px]">cloud_done</span><span class="font-body-sm text-body-sm truncate">Storage &amp; Backups</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="font-body-sm text-body-sm truncate">Audio &amp; Voiceover</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">animation</span><span class="font-body-sm text-body-sm truncate">Motion &amp; Toolkit</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">layers</span><span class="font-body-sm text-body-sm truncate">Templates &amp; Exports</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="reference-library" href="#"><span class="material-symbols-outlined text-[18px]">bookmark_border</span><span class="font-body-sm text-body-sm truncate">Reference Library</span></a></nav></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline">AI &amp; Growth</div><nav class="space-y-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome</span><span class="font-body-sm text-body-sm truncate">AI Assistant</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span class="font-body-sm text-body-sm truncate">Trend Discovery</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-sm text-body-sm truncate">Campaigns</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">handshake</span><span class="font-body-sm text-body-sm truncate">Affiliates</span></a></nav></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline">Distribution &amp; Business</div><nav class="space-y-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span class="font-body-sm text-body-sm truncate">Calendar &amp; Publish</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span class="font-body-sm text-body-sm truncate">Social Accounts</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">query_stats</span><span class="font-body-sm text-body-sm truncate">Analytics</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span class="font-body-sm text-body-sm truncate">Finance &amp; Budgets</span></a></nav></div><div class="space-y-space-2xs"><div class="px-space-xs py-space-2xs font-label-sm text-label-sm uppercase tracking-wider text-outline">System &amp; Learning</div><nav class="space-y-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold"><a aria-current="page" class="flex items-center justify-between px-space-xs py-1.5 rounded transition-colors bg-surface-container-high text-primary font-semibold" data-path="job-details-and-execution-logs" href="#"><div class="flex items-center gap-space-sm truncate"><span class="material-symbols-outlined text-[18px]">cyclone</span><span class="font-body-sm text-body-sm truncate">Background Jobs</span></div><span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(78,222,163,0.6)] animate-pulse"></span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-sm text-body-sm truncate">Learning Hub</span></a><a class="flex items-center gap-space-sm px-space-xs py-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-sm text-body-sm truncate">Settings</span></a></nav></div></div></div><div class="p-space-xs border-t border-outline-variant/40 bg-surface-container-lowest/60"><div class="flex items-center gap-space-sm p-space-xs rounded-lg hover:bg-surface-container transition-colors cursor-pointer"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-on-primary font-bold font-label-md text-label-md">MV</div><div class="flex flex-col min-w-0 flex-1"><span class="font-title-md text-title-md font-semibold text-on-surface truncate leading-tight">Marcus Vance</span><span class="font-code-timecode text-code-timecode text-outline truncate">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline-variant text-[18px]">more_vert</span></div></div></aside><div class="pl-60 flex flex-col min-h-screen"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/40 z-40 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-1.5 text-body-sm font-body-sm text-outline min-w-0"><a class="hover:text-on-surface transition-colors" data-path="dashboard" href="#">Dashboard</a><span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span><a class="hover:text-on-surface transition-colors" data-path="job-details-and-execution-logs" href="#">Background Jobs</a><span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span><span class="font-code-timecode text-code-timecode text-on-surface bg-surface-container-high px-1.5 py-0.5 rounded border border-outline-variant/40">Job #JB-4092</span></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/40 text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm" type="button"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>Creator Studio</span><span class="material-symbols-outlined text-[14px] text-outline">unfold_more</span></button></div><div class="flex items-center gap-space-sm"><button class="flex items-center gap-space-sm bg-surface-container-low border border-outline-variant/40 hover:border-outline text-on-surface-variant px-space-sm py-1.5 rounded-lg text-body-sm font-body-sm transition-all focus:outline-none focus:ring-1 focus:ring-primary" type="button"><span class="material-symbols-outlined text-[18px] text-outline">search</span><span class="text-outline text-body-sm">Search studio...</span><kbd class="font-code-timecode text-[11px] bg-surface-container-highest/60 text-outline px-1.5 py-0.5 rounded border border-outline-variant/40">⌘K</kbd></button><div class="h-4 w-px bg-outline-variant/40 mx-space-2xs"></div><a class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 text-on-surface hover:bg-surface-container-highest transition-colors font-code-timecode text-code-timecode" data-path="job-details-and-execution-logs" href="#"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span>2 Active Jobs</span></a><button class="relative p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-[1600px] w-full mx-auto px-8 py-8 space-y-6">
+<!-- Section 1: Navigation Breadcrumb & Master Header -->
+<div class="flex flex-col gap-4">
+<!-- Breadcrumb Backlink -->
+<a class="inline-flex items-center gap-2 text-outline hover:text-on-surface transition-colors font-label-md text-label-md w-fit group" data-path="job-details-and-execution-logs" href="#">
+<span class="material-symbols-outlined text-[16px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span>Back to Background Jobs</span>
+</a>
+<!-- Header Lockup -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6 pb-2">
+<div class="flex flex-col gap-2 min-w-0">
+<div class="flex flex-wrap items-center gap-3">
+<span class="font-code-timecode text-code-timecode tabular-nums text-primary font-bold bg-primary-container/20 px-3 py-1 rounded-md">
+              #JB-4092
+            </span>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_rgba(78,222,163,0.6)]"></span>
+<span>Running</span>
+</div>
+<span class="text-outline-variant font-code-timecode text-code-timecode">•</span>
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Pass 2/2 CRF 18</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight truncate">
+            Transcode &amp; Remux Master 4K → 1080p60 H.264 CRF 18
+          </h1>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md font-semibold text-tertiary tabular-nums">74%</span>
+<span class="text-outline">Completed</span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<div class="flex items-center gap-1.5 font-code-timecode text-code-timecode tabular-nums">
+<span class="material-symbols-outlined text-[15px] text-outline">timelapse</span>
+<span class="text-on-surface font-medium">ETA: 48s</span>
+<span class="text-outline">(02:18 elapsed)</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 shrink-0">
+<!-- Destructive action -->
+<button class="h-10 px-4 rounded-lg bg-surface-container-high text-error hover:bg-error-container/40 active:translate-y-px transition-colors font-label-md text-label-md flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">pause_circle</span>
+<span>Pause Job</span>
+</button>
+<!-- Primary restart -->
+<button class="h-10 px-5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold hover:opacity-90 active:translate-y-px transition-all shadow-md shadow-primary-container/20 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Force Restart Phase</span>
+</button>
+<!-- Utility dropdown menu trigger -->
+<div class="relative">
+<button class="h-10 px-3 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest active:translate-y-px transition-colors flex items-center gap-1 font-label-md text-label-md" id="actionsDropdownTrigger" type="button">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+<div class="hidden absolute right-0 top-12 w-56 rounded-xl bg-surface-container-high shadow-xl p-1.5 z-30" id="actionsDropdownMenu">
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">troubleshoot</span>
+<span>Export Diagnostics</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">download_for_offline</span>
+<span>Download Artifacts</span>
+</button>
+<div class="h-px bg-outline-variant/30 my-1"></div>
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">terminal</span>
+<span>Inspect Worker Host</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Linear Micro Progress Bar -->
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary transition-all duration-300 rounded-full" style="width: 74.2%;"></div>
+</div>
+</div>
+<!-- Section 2: Top Quick-Stats Ribbon (4 KPI Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Worker Node -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Worker Node</span>
+<span class="material-symbols-outlined text-[18px] text-primary">dns</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-semibold text-on-surface truncate">
+            Worker #01 <span class="text-outline font-code-timecode text-body-sm font-normal">[PID 48201]</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+            MacBook Pro M3 Max • HW VideoToolbox
+          </div>
+</div>
+<div class="flex items-center gap-1.5 font-code-timecode text-label-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>nvmm engine active</span>
+</div>
+</div>
+<!-- Pipeline Type -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Pipeline &amp; Velocity</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">tune</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-semibold text-on-surface truncate">
+            FFmpeg H.264
+          </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+            Pass 2/2 CRF 18 @ 144.2 fps avg
+          </div>
+</div>
+<div class="flex items-center gap-1.5 font-code-timecode text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-outline">speed</span>
+<span class="tabular-nums">2.41x realtime speed</span>
+</div>
+</div>
+<!-- Lease & Heartbeat -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Lease &amp; Heartbeat</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">favorite</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-semibold text-on-surface tabular-nums truncate">
+            12:44:08 UTC
+          </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+            Last beat 1.2s ago • 0.3ms drift
+          </div>
+</div>
+<div class="flex items-center gap-1.5 font-code-timecode text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Healthy lock granted</span>
+</div>
+</div>
+<!-- Memory & VRAM -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Memory &amp; VRAM</span>
+<span class="material-symbols-outlined text-[18px] text-outline">memory</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-semibold text-on-surface tabular-nums truncate">
+            1.42 GB <span class="text-outline font-code-timecode text-body-sm font-normal">/ 3.2 GB</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">
+            44% Host Unified RAM allocation
+          </div>
+</div>
+<div class="flex items-center gap-1.5 font-code-timecode text-label-sm text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>0 GPU leaks detected</span>
+</div>
+</div>
+</div>
+<!-- Section 3: Main 2-Column Workstation Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<!-- LEFT COLUMN (4 cols - Metadata, Dependencies & Governance) -->
+<div class="xl:col-span-4 flex flex-col gap-6">
+<!-- Card 1: Associated Project & Target Asset -->
+<div class="bg-surface-container-low rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between pb-1">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">Associated Project</span>
+<span class="font-code-timecode text-label-sm uppercase tracking-wider px-2 py-0.5 rounded bg-surface-container-highest text-primary font-bold">
+              PRIORITY: HIGH
+            </span>
+</div>
+<!-- Project Link Box -->
+<a class="flex items-center gap-3 p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors group" data-path="projects" href="#">
+<div class="w-10 h-10 rounded-md bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">video_library</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-title-md text-title-md font-semibold text-on-surface group-hover:text-primary transition-colors truncate">
+                GTA Funny Moments — Ep 01
+              </span>
+<span class="font-code-timecode text-code-timecode text-outline truncate">
+                PRJ-2024-GTA01
+              </span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+<!-- Assets Spec List -->
+<div class="space-y-3 pt-1">
+<div class="p-3 rounded-lg bg-surface-container-lowest/60 space-y-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<span>Source Master</span>
+<span class="text-on-surface font-code-timecode">842.4 MB</span>
+</div>
+<div class="font-code-timecode text-code-timecode text-on-surface font-medium truncate">
+                gta_raw_footage_01.mp4
+              </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span>1080p60</span>
+<span>•</span>
+<span>ProRes 422 Raw</span>
+<span>•</span>
+<span>142.8 Mbps</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest/60 space-y-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<span>Target Output</span>
+<span class="text-tertiary font-code-timecode">Est. 148 MB</span>
+</div>
+<div class="font-code-timecode text-code-timecode text-on-surface font-medium truncate">
+                gta_ep01_prores422_proxy.mp4
+              </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span>1080p60 H.264</span>
+<span>•</span>
+<span>CRF 18</span>
+<span>•</span>
+<span>Stereo 320k</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Parent-Child Job Dependency Tree -->
+<div class="bg-surface-container-low rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between pb-1">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">Job Dependency Tree</span>
+<span class="font-label-sm text-label-sm text-outline">DAG Engine</span>
+</div>
+<div class="relative pl-3 space-y-4 before:absolute before:left-6 before:top-4 before:bottom-4 before:w-0.5 before:bg-outline-variant/30">
+<!-- Node 1: Parent (Completed) -->
+<div class="relative flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 z-10 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1 p-2.5 rounded-lg bg-surface-container">
+<div class="flex items-center justify-between gap-1">
+<span class="font-code-timecode text-label-sm text-tertiary font-semibold uppercase">COMPLETED</span>
+<span class="font-code-timecode text-label-sm text-outline">#JB-4089</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate mt-0.5">
+                  Raw VOD Ingest &amp; Checksum
+                </span>
+<span class="font-code-timecode text-label-sm text-outline mt-0.5">SHA-256 Verified in 14.2s</span>
+</div>
+</div>
+<!-- Node 2: Current (Active/Running) -->
+<div class="relative flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center shrink-0 z-10 text-on-primary">
+<span class="material-symbols-outlined text-[14px] animate-spin">refresh</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1 p-2.5 rounded-lg bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between gap-1">
+<span class="font-code-timecode text-label-sm text-primary font-bold uppercase">CURRENT ACTIVE</span>
+<span class="font-code-timecode text-label-sm text-primary font-bold">#JB-4092</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate mt-0.5">
+                  Transcode &amp; Audio Demux 1080p60
+                </span>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex-1 bg-surface-container-lowest h-1 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 74%;"></div>
+</div>
+<span class="font-code-timecode text-label-sm text-on-surface font-semibold tabular-nums">74%</span>
+</div>
+</div>
+</div>
+<!-- Node 3: Child 1 (Queued) -->
+<div class="relative flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 z-10 text-outline">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1 p-2.5 rounded-lg bg-surface-container-lowest/70">
+<div class="flex items-center justify-between gap-1">
+<span class="font-code-timecode text-label-sm text-outline font-semibold uppercase">QUEUED</span>
+<span class="font-code-timecode text-label-sm text-outline">#JB-4093</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium truncate mt-0.5">
+                  Whisper STT ASR Alignment
+                </span>
+<span class="font-code-timecode text-label-sm text-outline mt-0.5">Waiting on audio demux</span>
+</div>
+</div>
+<!-- Node 4: Child 2 (Queued) -->
+<div class="relative flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 z-10 text-outline">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1 p-2.5 rounded-lg bg-surface-container-lowest/70">
+<div class="flex items-center justify-between gap-1">
+<span class="font-code-timecode text-label-sm text-outline font-semibold uppercase">QUEUED</span>
+<span class="font-code-timecode text-label-sm text-outline">#JB-4094</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium truncate mt-0.5">
+                  Remotion Composition (9:16 Cut)
+                </span>
+<span class="font-code-timecode text-label-sm text-outline mt-0.5">Waiting on #4092 + #4093</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Worker Lease & Retry Governance -->
+<div class="bg-surface-container-low rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between pb-1">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">Lease &amp; Governance</span>
+<span class="material-symbols-outlined text-outline text-[18px]">gavel</span>
+</div>
+<div class="grid grid-cols-2 gap-3 text-body-sm">
+<div class="p-3 rounded-lg bg-surface-container space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Lease Expiry</span>
+<span class="font-code-timecode text-code-timecode text-on-surface font-semibold tabular-nums block">In 18m 42s</span>
+<span class="text-outline text-label-sm block">Auto-renewing lock</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container space-y-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Retry Budget</span>
+<span class="font-code-timecode text-code-timecode text-tertiary font-semibold tabular-nums block">Attempt 1 of 3</span>
+<span class="text-outline text-label-sm block">2.0x backoff scale</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest/60 space-y-2">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Fault Tolerance Policy</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">
+              DLQ route triggered automatically on 3 consecutive unhandled exits. Checkpointed frames cached on local SSD scratch space.
+            </p>
+</div>
+<div class="pt-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1">Host Runtime Stack</span>
+<div class="font-code-timecode text-label-sm text-on-surface-variant bg-surface-container p-2.5 rounded-lg leading-relaxed select-all">
+              Darwin 24.1.0 • Apple M3 Max (16 Cores)<br/>
+              Node.js v20.12.0 • FFmpeg v6.1.1-VideoToolbox
+            </div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (8 cols - Execution Logs Well) -->
+<div class="xl:col-span-8 flex flex-col">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col h-[780px] shadow-xl">
+<!-- Console Header Toolbar -->
+<div class="bg-surface-container-low px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+<!-- Left Controls: Stream indicator & Level Filters -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high text-tertiary font-code-timecode text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>LIVE STDOUT/STDERR</span>
+</div>
+<!-- Filter Search Input -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-outline text-[16px]">filter_alt</span>
+<input class="h-8 pl-8 pr-3 rounded bg-surface-container-highest text-on-surface placeholder:text-outline font-code-timecode text-label-sm focus:outline-none focus:ring-1 focus:ring-primary w-48" id="logSearchInput" placeholder="Filter regex, opcode..." type="text"/>
+</div>
+<!-- Level Pills -->
+<div class="flex items-center gap-1 bg-surface-container-highest p-0.5 rounded">
+<button class="log-filter-btn px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-code-timecode text-label-sm font-semibold" data-level="ALL" type="button">ALL (14)</button>
+<button class="log-filter-btn px-2 py-0.5 rounded text-outline hover:text-on-surface font-code-timecode text-label-sm" data-level="INFO" type="button">INFO</button>
+<button class="log-filter-btn px-2 py-0.5 rounded text-outline hover:text-on-surface font-code-timecode text-label-sm" data-level="EXEC" type="button">EXEC</button>
+<button class="log-filter-btn px-2 py-0.5 rounded text-outline hover:text-on-surface font-code-timecode text-label-sm" data-level="DEBUG" type="button">DEBUG</button>
+<button class="log-filter-btn px-2 py-0.5 rounded text-outline hover:text-on-surface font-code-timecode text-label-sm" data-level="METRIC" type="button">METRIC</button>
+</div>
+</div>
+<!-- Right Controls: Auto-scroll, Wrap, Copy, Download -->
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors" id="toggleAutoScroll" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check</span>
+<span>Auto-scroll</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container-high text-outline hover:text-on-surface hover:bg-surface-container transition-colors" id="copyLogsBtn" title="Copy raw stdout logs" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container-high text-outline hover:text-on-surface hover:bg-surface-container transition-colors" title="Download .log file" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Console Body (Terminal Log Stream) -->
+<div class="flex-1 overflow-y-auto p-4 font-code-timecode text-code-timecode leading-relaxed space-y-1.5 select-text bg-surface-container-lowest/90" id="logConsoleContainer">
+<!-- Log entry 1 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="INFO">
+<span class="text-outline shrink-0 tabular-nums select-none">12:41:50.012</span>
+<span class="text-secondary shrink-0 font-semibold select-none">[SYSTEM]</span>
+<span class="text-on-surface-variant flex-1">Spawning worker daemon on node <span class="text-on-surface font-medium">MacBook-Pro-M3-Max.local</span></span>
+</div>
+<!-- Log entry 2 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="INFO">
+<span class="text-outline shrink-0 tabular-nums select-none">12:41:50.089</span>
+<span class="text-secondary shrink-0 font-semibold select-none">[SYSTEM]</span>
+<span class="text-on-surface-variant flex-1">Initializing NVMM / Apple VideoToolbox HW Acceleration engine...</span>
+</div>
+<!-- Log entry 3 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="INFO">
+<span class="text-outline shrink-0 tabular-nums select-none">12:41:50.104</span>
+<span class="text-primary shrink-0 font-semibold select-none">[INFO]</span>
+<span class="text-on-surface-variant flex-1">ffmpeg version 7.0-macOS-arm64 Copyright (c) 2000-2024 the FFmpeg developers</span>
+</div>
+<!-- Log entry 4 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="INFO">
+<span class="text-outline shrink-0 tabular-nums select-none">12:41:50.140</span>
+<span class="text-primary shrink-0 font-semibold select-none">[INFO]</span>
+<span class="text-on-surface-variant flex-1">Input #0, mov,mp4,m4a,3gp,3g2,mj2, from <span class="text-on-surface font-medium">'/Volumes/Studioraid/GTA_Ep01/gta_raw_footage_01.mp4'</span></span>
+</div>
+<!-- Log entry 5 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="INFO">
+<span class="text-outline shrink-0 tabular-nums select-none">12:41:50.145</span>
+<span class="text-primary shrink-0 font-semibold select-none">[INFO]</span>
+<span class="text-on-surface-variant flex-1">Duration: 00:03:06.84, start: 0.000000, bitrate: 142890 kb/s</span>
+</div>
+<!-- Log entry 6 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="INFO">
+<span class="text-outline shrink-0 tabular-nums select-none">12:41:50.152</span>
+<span class="text-primary shrink-0 font-semibold select-none">[INFO]</span>
+<span class="text-on-surface-variant flex-1">Stream #0:0[0x1](und): Video: prores (Standard) (apcn / 0x6E637061), yuv422p10le(tv, bt709), 3840x2160, 59.94 fps</span>
+</div>
+<!-- Log entry 7 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="INFO">
+<span class="text-outline shrink-0 tabular-nums select-none">12:41:50.160</span>
+<span class="text-primary shrink-0 font-semibold select-none">[INFO]</span>
+<span class="text-on-surface-variant flex-1">Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 320 kb/s</span>
+</div>
+<!-- Log entry 8 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="EXEC">
+<span class="text-outline shrink-0 tabular-nums select-none">12:41:51.002</span>
+<span class="text-primary-container shrink-0 font-semibold select-none">[EXEC]</span>
+<span class="text-on-surface flex-1 font-medium">Output #0, mp4, to '/Volumes/StudioRaid/Proxies/job_8f9c21_proxy.mp4'</span>
+</div>
+<!-- Log entry 9 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="DEBUG">
+<span class="text-outline shrink-0 tabular-nums select-none">12:42:15.890</span>
+<span class="text-outline shrink-0 font-semibold select-none">[DEBUG]</span>
+<span class="text-on-surface-variant flex-1">Pass 1 complete in 24.8s. Writing multi-pass 2-pass log stats table...</span>
+</div>
+<!-- Log entry 10 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="DEBUG">
+<span class="text-outline shrink-0 tabular-nums select-none">12:43:02.810</span>
+<span class="text-outline shrink-0 font-semibold select-none">[DEBUG]</span>
+<span class="text-on-surface-variant flex-1">frame= 1840 fps=148.0 q=21.0 size= 62410kB time=00:00:30.70 bitrate=16654.2kbits/s speed= 2.47x</span>
+</div>
+<!-- Log entry 11 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="DEBUG">
+<span class="text-outline shrink-0 tabular-nums select-none">12:43:48.330</span>
+<span class="text-outline shrink-0 font-semibold select-none">[DEBUG]</span>
+<span class="text-on-surface-variant flex-1">frame= 3120 fps=146.4 q=22.0 size= 105820kB time=00:00:52.05 bitrate=16650.0kbits/s speed= 2.44x</span>
+</div>
+<!-- Log entry 12 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="METRIC">
+<span class="text-outline shrink-0 tabular-nums select-none">12:44:08.014</span>
+<span class="text-tertiary shrink-0 font-semibold select-none">[METRIC]</span>
+<span class="text-on-surface-variant flex-1">frame= 4440 fps=144.2 q=24.0 size= 142100kB time=00:01:14.08 bitrate=16580.4kbits/s speed= 2.41x</span>
+</div>
+<!-- Log entry 13 -->
+<div class="log-row flex items-start gap-3 hover:bg-surface-container/30 px-2 py-0.5 rounded" data-level="INFO">
+<span class="text-outline shrink-0 tabular-nums select-none">12:44:12.110</span>
+<span class="text-primary shrink-0 font-semibold select-none">[INFO]</span>
+<span class="text-on-surface-variant flex-1">[VideoToolbox] Hardware encoder buffer headroom: 78.4% (Optimal thermal state)</span>
+</div>
+<!-- Log entry 14 -->
+<div class="log-row flex items-start gap-3 bg-tertiary/5 px-2 py-0.5 rounded" data-level="METRIC">
+<span class="text-outline shrink-0 tabular-nums select-none">12:44:16.890</span>
+<span class="text-tertiary shrink-0 font-semibold select-none">[METRIC]</span>
+<span class="text-on-surface flex-1 font-semibold">Transcode progress: 74.2% [=====================&gt;-------] ETA 48s</span>
+</div>
+</div>
+<!-- Console Footer Status Bar -->
+<div class="bg-surface-container-low px-4 py-2.5 flex items-center justify-between text-outline font-code-timecode text-label-sm shrink-0">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface">WebSocket connected</span>
+<span class="text-outline-variant">•</span>
+<span>Stream tailing active</span>
+</div>
+<div class="flex items-center gap-3 tabular-nums">
+<span>Buffer: 1,420 lines</span>
+<span class="text-outline-variant">•</span>
+<span>0 dropped packets</span>
+<span class="text-outline-variant">•</span>
+<span class="text-tertiary">144.2 FPS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initLogConsole() {
+    const trigger = document.getElementById('actionsDropdownTrigger');
+    const menu = document.getElementById('actionsDropdownMenu');
+
+    if (trigger && menu) {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => {
+        menu.classList.add('hidden');
+      });
+    }
+
+    const filterInput = document.getElementById('logSearchInput');
+    const filterButtons = document.querySelectorAll('.log-filter-btn');
+    const rows = document.querySelectorAll('.log-row');
+    let activeLevel = 'ALL';
+
+    function applyFilters() {
+      const query = (filterInput?.value || '').toLowerCase().trim();
+      rows.forEach(row => {
+        const rowLevel = row.getAttribute('data-level');
+        const text = row.textContent.toLowerCase();
+        const matchesLevel = (activeLevel === 'ALL') || (rowLevel === activeLevel);
+        const matchesQuery = !query || text.includes(query);
+        row.style.display = (matchesLevel && matchesQuery) ? 'flex' : 'none';
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-surface-container-high', 'text-on-surface', 'font-semibold');
+          b.classList.add('text-outline');
+        });
+        btn.classList.add('bg-surface-container-high', 'text-on-surface', 'font-semibold');
+        btn.classList.remove('text-outline');
+        activeLevel = btn.getAttribute('data-level');
+        applyFilters();
+      });
+    });
+
+    if (filterInput) {
+      filterInput.addEventListener('input', applyFilters);
+    }
+
+    const copyBtn = document.getElementById('copyLogsBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const textToCopy = Array.from(rows)
+          .map(r => r.innerText.replace(/\n+/g, ' '))
+          .join('\n');
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          const original = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-tertiary">done</span>';
+          setTimeout(() => {
+            copyBtn.innerHTML = original;
+          }, 1500);
+        });
+      });
+    }
+
+    const autoScrollBtn = document.getElementById('toggleAutoScroll');
+    const consoleContainer = document.getElementById('logConsoleContainer');
+    let autoScrollEnabled = true;
+
+    if (autoScrollBtn && consoleContainer) {
+      autoScrollBtn.addEventListener('click', () => {
+        autoScrollEnabled = !autoScrollEnabled;
+        if (autoScrollEnabled) {
+          autoScrollBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-tertiary">check</span><span>Auto-scroll</span>';
+          consoleContainer.scrollTop = consoleContainer.scrollHeight;
+        } else {
+          autoScrollBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-outline">close</span><span>Auto-scroll</span>';
+        }
+      });
+    }
+  })();
+</script></main></div></body></html>

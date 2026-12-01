@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#4f319c","inverse-on-surface":"#2e3036","tertiary-fixed":"#6ffbbe","on-secondary-container":"#bea8ff","on-background":"#e2e2e9","background":"#111318","tertiary-container":"#00a572","inverse-surface":"#e2e2e9","primary-fixed-dim":"#d0bcff","surface-dim":"#111318","tertiary-fixed-dim":"#4edea3","surface-tint":"#d0bcff","on-surface-variant":"#cbc3d7","primary-container":"#a078ff","on-tertiary-fixed":"#002113","surface-container-high":"#282a2f","on-tertiary":"#003824","on-primary-fixed":"#23005c","on-primary-fixed-variant":"#5516be","surface-bright":"#37393f","on-primary":"#3c0091","primary-fixed":"#e9ddff","surface-container":"#1e1f25","on-tertiary-fixed-variant":"#005236","secondary":"#cebdff","surface-container-lowest":"#0c0e13","secondary-fixed":"#e8ddff","on-error":"#690005","primary":"#d0bcff","on-secondary":"#381385","on-tertiary-container":"#00311f","surface-variant":"#33353a","on-surface":"#e2e2e9","surface":"#111318","on-secondary-fixed":"#21005e","secondary-fixed-dim":"#cebdff","surface-container-highest":"#33353a","outline-variant":"#494454","on-secondary-fixed-variant":"#4f319c","inverse-primary":"#6d3bd7","error-container":"#93000a","surface-container-low":"#1a1b21","tertiary":"#4edea3","error":"#ffb4ab","outline":"#958ea0","on-error-container":"#ffdad6","on-primary-container":"#340080"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-sm":"0.75rem","space-xl":"2rem",margin:"2rem","margin-mobile":"1rem",gutter:"1.5rem","space-2xs":"0.25rem","space-xs":"0.5rem","space-lg":"1.5rem","space-md":"1rem","space-2xl":"3rem","gutter-mobile":"1rem"},fontFamily:{"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-sm":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"display-lg":["Plus Jakarta Sans"],"title-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"title-lg":["Inter"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Inter"],"code-timecode":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.03em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"500"}],"headline-xl-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"title-lg":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"code-timecode":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen antialiased selection:bg-primary selection:text-on-primary"><aside class="fixed left-0 top-0 bottom-0 w-60 bg-surface-container-low z-50 flex flex-col justify-between overflow-hidden shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col h-full"><div class="h-16 px-space-md flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-space-xs"><div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md text-headline-md leading-none">C</div><span class="font-headline-md text-title-md text-on-surface tracking-tight font-semibold">Clipflow Studio</span></div><span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded">OS</span></div><div class="flex-1 overflow-y-auto px-space-xs py-space-xs"><nav class="space-y-space-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><div class="space-y-0.5"><div class="px-2.5 py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">Core</div><div class="space-y-0.5"><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="workspaces" href="#"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span>Workspaces</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">folder</span><span>Projects</span></a></div></div><div class="space-y-0.5"><div class="px-2.5 py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">Production &amp; Studios</div><div class="space-y-0.5"><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="clipping-studio" href="#"><span class="material-symbols-outlined text-[18px]">content_cut</span><span>Clipping Studio</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="native-video-editor" href="#"><span class="material-symbols-outlined text-[18px]">movie_edit</span><span>Native Video Editor</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="asset-library" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span><span>Asset Library</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="storage-and-backups" href="#"><span class="material-symbols-outlined text-[18px]">cloud_done</span><span>Storage &amp; Backups</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="audio-and-voiceover" href="#"><span class="material-symbols-outlined text-[18px]">mic</span><span>Audio &amp; Voiceover</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="motion-and-toolkit" href="#"><span class="material-symbols-outlined text-[18px]">animation</span><span>Motion &amp; Toolkit</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="templates-and-exports" href="#"><span class="material-symbols-outlined text-[18px]">layers</span><span>Templates &amp; Exports</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="reference-studio" href="#"><span class="material-symbols-outlined text-[18px]">bookmark</span><span>Reference Studio</span></a></div></div><div class="space-y-0.5"><div class="px-2.5 py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">AI &amp; Growth</div><div class="space-y-0.5"><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome</span><span>AI Assistant</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="trend-discovery" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span>Trend Discovery</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="campaigns" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span>Campaigns</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="affiliates" href="#"><span class="material-symbols-outlined text-[18px]">handshake</span><span>Affiliates</span></a></div></div><div class="space-y-0.5"><div class="px-2.5 py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">Distribution &amp; Business</div><div class="space-y-0.5"><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="calendar-and-publish" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span>Calendar &amp; Publish</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="social-accounts" href="#"><span class="material-symbols-outlined text-[18px]">share</span><span>Social Accounts</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px]">insights</span><span>Analytics</span></a><a aria-current="page" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg transition-colors bg-primary-container text-on-primary-container font-semibold" data-path="finance-and-budgets" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span>Finance &amp; Budgets</span></a></div></div><div class="space-y-0.5"><div class="px-2.5 py-1 font-label-sm text-label-sm uppercase tracking-wider text-outline">System &amp; Learning</div><div class="space-y-0.5"><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">hourglass_top</span><span>Background Jobs</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="learning-hub" href="#"><span class="material-symbols-outlined text-[18px]">school</span><span>Learning Hub</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a></div></div></nav></div><div class="p-space-xs bg-surface-container-low"><div class="flex items-center gap-2.5 p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Marcus Vance</span><span class="font-code-timecode text-code-timecode text-outline truncate">@marcus.ugc</span></div><span class="material-symbols-outlined text-outline text-[18px]">unfold_more</span></div></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm"><a class="hover:text-on-surface transition-colors" href="#">Dashboard</a><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="text-on-surface font-semibold">Finance &amp; Budgets</span></div><div class="h-4 w-px bg-surface-variant mx-1"></div><button class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[14px] text-primary">token</span><span>Creator Studio</span><span class="material-symbols-outlined text-[14px] text-outline">arrow_drop_down</span></button></div><div class="flex items-center gap-space-sm"><button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">search</span><span>Search studio...</span><kbd class="font-code-timecode text-code-timecode bg-surface-container-highest text-on-surface px-1.5 py-0.5 rounded text-[10px]">⌘K</kbd></button><a class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface-variant hover:text-on-surface transition-colors font-label-sm text-label-sm tabular-nums" data-path="background-jobs" href="#"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span>2 Active Jobs</span></a><button class="relative p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-[1600px] w-full mx-auto p-space-lg space-y-space-lg">
+<!-- 1. Page Header Lockup & Top Actions -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="space-y-space-2xs">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span>Dashboard</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Finance &amp; Budgets</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Overview</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-0.5">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Finance Overview &amp; Net Profit</h1>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm tabular-nums">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>Stripe Escrow &amp; Cuelinks Synced</span>
+<span class="text-outline">/</span>
+<span>Ledger v3.4</span>
+<span class="text-outline">/</span>
+<span class="text-tertiary">Verified 12m ago</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-3xl">
+          Comprehensive creator studio financial telemetry, deterministic net profit reconciliation, revenue attribution, and production burn tracking.
+        </p>
+</div>
+<div class="flex items-center flex-wrap gap-space-xs shrink-0 pt-2 xl:pt-0">
+<button class="h-10 px-3.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-body-sm text-body-sm flex items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">download</span>
+<span>Export Audit Ledger (.csv / .json)</span>
+</button>
+<div class="relative">
+<button class="h-10 px-3.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors font-body-sm text-body-sm flex items-center gap-2" id="datePickerBtn" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_month</span>
+<span class="tabular-nums font-medium">Current Month: Nov 2026</span>
+<span class="material-symbols-outlined text-[18px] text-outline">expand_more</span>
+</button>
+</div>
+<button class="h-10 px-4 rounded bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md transition-transform active:translate-y-px flex items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Transaction</span>
+</button>
+</div>
+</div>
+<!-- 2. Subpage Tabs & Context Controls -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm bg-surface-container-low px-space-md pt-space-xs rounded-xl shadow-sm">
+<div class="flex items-center gap-space-md overflow-x-auto">
+<a class="pb-3 text-primary font-title-md text-title-md font-semibold flex items-center gap-2 relative" href="#overview">
+<span>Overview</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary font-label-sm text-label-sm tabular-nums">Live P&amp;L</span>
+<span class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"></span>
+</a>
+<a class="pb-3 text-on-surface-variant hover:text-on-surface font-title-md text-title-md transition-colors flex items-center gap-2" href="#expenses">
+<span>Expenses &amp; Subscriptions</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tabular-nums">18 Items</span>
+</a>
+<a class="pb-3 text-on-surface-variant hover:text-on-surface font-title-md text-title-md transition-colors flex items-center gap-2" href="#ai-budgets">
+<span>AI Budgets &amp; Pricing</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm tabular-nums">73.8% Burn</span>
+</a>
+<a class="pb-3 text-on-surface-variant hover:text-on-surface font-title-md text-title-md transition-colors flex items-center gap-2" href="#approvals">
+<span>Approvals &amp; Reconciliation</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm tabular-nums">2 Pending</span>
+</a>
+</div>
+<div class="flex items-center gap-space-xs py-2 md:py-0 self-end md:self-auto shrink-0">
+<div class="flex items-center bg-surface-container-high rounded p-0.5">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-sm" type="button">$ USD</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">€ EUR</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">£ GBP</button>
+</div>
+<div class="h-4 w-px bg-surface-variant mx-1"></div>
+<button class="h-8 px-2.5 rounded bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center gap-1.5 hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">videogame_asset</span>
+<span>Nexus Gaming Studio</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<!-- 3. Net Profit Formula Breakdown Master Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm relative overflow-hidden space-y-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-xs">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">functions</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Net Profit Equation &amp; Studio Operating Margin</h2>
+</div>
+<p class="font-code-timecode text-code-timecode text-outline mt-0.5">
+            Formula: Net Profit = Verified Revenue − Production Expenses − Allocated Subscriptions − Other Operating Costs
+          </p>
+</div>
+<div class="flex items-center gap-2 self-start lg:self-auto">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+            Deterministic Strict Mode
+          </span>
+</div>
+</div>
+<!-- Equation Grid Nodes -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-9 items-center gap-space-xs py-space-xs">
+<!-- Node 1 -->
+<div class="lg:col-span-2 p-space-md rounded-lg bg-surface-container flex flex-col justify-between h-full">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Verified Revenue</span>
+<div class="my-2">
+<div class="font-headline-lg text-headline-lg text-tertiary tabular-nums font-semibold">$14,820.50</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">100% Settled &amp; Released</div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Escrow Confirmed
+          </span>
+</div>
+<!-- Minus Operator -->
+<div class="flex justify-center items-center py-2 lg:py-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-outline font-headline-md text-headline-md">−</div>
+</div>
+<!-- Node 2 -->
+<div class="lg:col-span-1 p-space-md rounded-lg bg-surface-container flex flex-col justify-between h-full">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Production</span>
+<div class="my-2">
+<div class="font-headline-lg text-headline-lg text-error tabular-nums font-semibold">$3,450.00</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Editors &amp; VFX</div>
+</div>
+<span class="font-label-sm text-label-sm text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">payments</span> Direct Invoices
+          </span>
+</div>
+<!-- Minus Operator -->
+<div class="flex justify-center items-center py-2 lg:py-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-outline font-headline-md text-headline-md">−</div>
+</div>
+<!-- Node 3 -->
+<div class="lg:col-span-1 p-space-md rounded-lg bg-surface-container flex flex-col justify-between h-full">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Subscriptions</span>
+<div class="my-2">
+<div class="font-headline-lg text-headline-lg text-on-surface tabular-nums font-semibold">$648.00</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">RunPod &amp; AI</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">dns</span> Compute/SaaS
+          </span>
+</div>
+<!-- Minus Operator -->
+<div class="flex justify-center items-center py-2 lg:py-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-outline font-headline-md text-headline-md">−</div>
+</div>
+<!-- Node 4 -->
+<div class="lg:col-span-1 p-space-md rounded-lg bg-surface-container flex flex-col justify-between h-full">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Platform/Ops</span>
+<div class="my-2">
+<div class="font-headline-lg text-headline-lg text-on-surface tabular-nums font-semibold">$214.20</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Stripe Gateway</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">account_balance</span> Bank Gateway
+          </span>
+</div>
+<!-- Equals Operator -->
+<div class="flex justify-center items-center py-2 lg:py-0">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-headline-md text-headline-md">=</div>
+</div>
+<!-- Node 5: Result -->
+<div class="lg:col-span-2 p-space-md rounded-lg bg-surface-container-high flex flex-col justify-between h-full shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Studio Net Profit</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm tabular-nums font-semibold">+14.2% MoM</span>
+</div>
+<div class="my-2">
+<div class="font-headline-xl text-headline-xl text-primary tabular-nums font-bold tracking-tight">$10,508.30</div>
+<div class="font-body-sm text-body-sm text-tertiary font-medium mt-0.5">70.9% Net Operating Margin</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">verified</span> Retained in Treasury
+          </span>
+</div>
+</div>
+<!-- Integrity Banner -->
+<div class="pt-space-xs flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs font-body-sm text-body-sm text-on-surface-variant bg-surface-container/60 p-space-sm rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">security</span>
+<span>Deterministic Formula Integrity: Checked against double-entry ledger hash <code class="font-code-timecode text-code-timecode text-primary bg-surface-container-high px-1 py-0.5 rounded">#d9a4f208</code>.</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline shrink-0">Zero estimated revenue included in Net Profit calculations.</span>
+</div>
+</div>
+<!-- 4. Revenue Classification: STRICT SEPARATION -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Card A: Verified Realized Earnings -->
+<div class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md shadow-sm flex flex-col justify-between">
+<div class="space-y-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-semibold">Classification Tier A</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold mt-1">Verified Realized Earnings</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Settled and bank-ready. Funds that have passed clearing thresholds, escrow verification, and are confirmed in Stripe Escrow or Wise deposit queue.
+              </p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold shrink-0">
+              100% Cleared
+            </span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Total Realized Cash</span>
+<div class="font-headline-xl text-headline-xl text-tertiary tabular-nums font-bold tracking-tight mt-1">$14,820.50</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Liquid Studio Working Capital</div>
+</div>
+<!-- Breakdown Items -->
+<div class="space-y-space-xs pt-1">
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Whop Approved Bounties</div>
+<div class="font-body-sm text-body-sm text-outline">4 deliverables validated by client</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$8,450.00</div>
+<div class="font-label-sm text-label-sm text-tertiary">Released from escrow</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Direct Brand Sponsorships</div>
+<div class="font-body-sm text-outline">Net 15 terms satisfied, wire verified</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$4,500.00</div>
+<div class="font-label-sm text-label-sm text-tertiary">Direct bank transfer</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Cleared Affiliate Commissions</div>
+<div class="font-body-sm text-outline">Cuelinks + Amazon 30-day cookie lock completed</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$1,870.50</div>
+<div class="font-label-sm text-label-sm text-tertiary">Stripe balance ready</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check</span> Zero chargeback exposure window
+          </span>
+<span>Reconciliation Hash #REC-9821</span>
+</div>
+</div>
+<!-- Card B: Estimated & Pending Pipeline Revenue -->
+<div class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md shadow-sm flex flex-col justify-between">
+<div class="space-y-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Classification Tier B</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold mt-1">Estimated &amp; Pending Pipeline</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Unsettled pipeline. In-flight video views, pending 30-day attribution holdbacks, and submissions currently under brand sponsor QA review.
+              </p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm font-semibold shrink-0">
+              Unsettled Hold
+            </span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Unverified Pipeline Volume</span>
+<div class="font-headline-xl text-headline-xl text-secondary tabular-nums font-bold tracking-tight mt-1">$6,340.00</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Estimated Attribution Risk Index: Low (8.4%)</div>
+</div>
+<!-- Breakdown Items -->
+<div class="space-y-space-xs pt-1">
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-medium">In-Review Whop Submissions</div>
+<div class="font-body-sm text-outline">3 videos pending sponsor QA check</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-secondary tabular-nums font-semibold">$2,850.00</div>
+<div class="font-label-sm text-label-sm text-outline">Expected release: 3-5 days</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-medium">30-Day Sticky Affiliate Accrual</div>
+<div class="font-body-sm text-outline">Active clicks tracking in holdback window</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-secondary tabular-nums font-semibold">$1,972.00</div>
+<div class="font-label-sm text-label-sm text-outline">Clearing Dec 01 - Dec 15</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Dynamic RPM Viral Bonus Potential</div>
+<div class="font-body-sm text-outline">Pacing at 142k views / 200k target payout threshold</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-lg text-body-lg text-secondary tabular-nums font-semibold">$1,518.00</div>
+<div class="font-label-sm text-label-sm text-outline">Threshold lock at 200k views</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[14px]">info</span> Excluded from current net margin calculations until formal settlement
+          </span>
+<span>Pipeline Reliability 91.2%</span>
+</div>
+</div>
+</div>
+<!-- 5. Revenue Streams: Campaign vs. Affiliate Breakdown Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Stream 1: Campaign & Brand Deals -->
+<div class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Direct Sponsorships &amp; Brand Contracts</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold mt-0.5">Campaign Performance</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums font-bold">$11,300.00</div>
+<span class="font-label-sm text-label-sm text-outline tabular-nums">$8,450 Verified • $2,850 Pending</span>
+</div>
+</div>
+<!-- Metric Pacing Visual Bar -->
+<div class="space-y-1.5">
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>Settlement Progress</span>
+<span class="text-on-surface font-semibold tabular-nums">74.8% Realized</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden flex">
+<div class="h-full bg-tertiary" style="width: 74.8%;"></div>
+<div class="h-full bg-secondary" style="width: 25.2%;"></div>
+</div>
+</div>
+<!-- Campaign Table Items -->
+<div class="space-y-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="font-title-md text-title-md text-on-surface font-medium">Whop Bounties S22 (Apex &amp; GTA Cutdowns)</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-2">
+<span>4 videos delivered</span>
+<span>•</span>
+<span>$2.50/1k views agreed rate</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$5,250.00</span>
+<div class="font-label-sm text-label-sm text-tertiary">Verified in Stripe</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="font-title-md text-title-md text-on-surface font-medium">NovaEnergy UGC Viral Campaign</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-2">
+<span>2 videos delivered</span>
+<span>•</span>
+<span>Fixed base ($2,000) + performance bonus</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$3,500.00</span>
+<div class="font-label-sm text-label-sm text-tertiary">Settled Wire</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="font-title-md text-title-md text-on-surface font-medium">Lumina Barrier Serum TikTok Spark</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-2">
+<span>3 videos live</span>
+<span>•</span>
+<span>CPA Tier 1 ($15.00 flat per verified cart)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$2,550.00</span>
+<div class="font-label-sm text-label-sm text-secondary">Awaiting Advertiser Review</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stream 2: Affiliate Link Commissions & CVR -->
+<div class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Multi-Platform Tracking</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold mt-0.5">Affiliate Link Commissions &amp; CVR</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums font-bold">$3,842.50</div>
+<span class="font-label-sm text-label-sm text-outline tabular-nums">$1,870.50 Verified • $1,972.00 Accruing</span>
+</div>
+</div>
+<!-- Metric Pacing Visual Bar -->
+<div class="space-y-1.5">
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>Settlement Progress</span>
+<span class="text-on-surface font-semibold tabular-nums">48.7% Realized</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden flex">
+<div class="h-full bg-tertiary" style="width: 48.7%;"></div>
+<div class="h-full bg-secondary" style="width: 51.3%;"></div>
+</div>
+</div>
+<!-- Network Breakdown -->
+<div class="space-y-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="font-title-md text-title-md text-on-surface font-medium">Cuelinks Direct Feed</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-2">
+<span>12.4% avg commission</span>
+<span>•</span>
+<span>618 sales attributed</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$1,620.00</span>
+<div class="font-label-sm text-label-sm text-tertiary">Cleared into Direct Deposit</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="font-title-md text-title-md text-on-surface font-medium">Amazon Creator Hub</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-2">
+<span>4.5% rate</span>
+<span>•</span>
+<span>Hardware &amp; Studio Electronics items</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$942.50</span>
+<div class="font-label-sm text-label-sm text-secondary">30-day return window active</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="font-title-md text-title-md text-on-surface font-medium">Whop Digital Marketplace</div>
+<div class="font-body-sm text-body-sm text-outline flex items-center gap-2">
+<span>$2.00 flat bounty per community install</span>
+<span>•</span>
+<span>640 conversions</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-lg text-body-lg text-on-surface tabular-nums font-semibold">$1,280.00</span>
+<div class="font-label-sm text-label-sm text-secondary">Escrow release in 72h</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 6. Recent Studio Financial Ledger & Transactions Table -->
+<div class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Studio Financial Ledger</h3>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Double-entry audit log of all settled deposits, pending receivables, and hardware/talent expenditures.</p>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-outline text-[16px]">search</span>
+<input class="h-9 pl-8 pr-3 bg-surface-container text-on-surface placeholder:text-outline rounded font-body-sm text-body-sm w-64 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search transactions, invoices, payees..." type="text"/>
+</div>
+<div class="flex items-center bg-surface-container rounded p-0.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold" type="button">All</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Revenue</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Expense</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Compute</button>
+</div>
+<button class="h-9 px-3 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Table</span>
+</button>
+</div>
+</div>
+<!-- Ledger Table -->
+<div class="overflow-x-auto -mx-space-lg px-space-lg">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l">Date</th>
+<th class="py-2.5 px-3">Transaction ID &amp; Description</th>
+<th class="py-2.5 px-3">Category</th>
+<th class="py-2.5 px-3">Linked Project</th>
+<th class="py-2.5 px-3">Account / Method</th>
+<th class="py-2.5 px-3 text-right">Amount</th>
+<th class="py-2.5 px-3 text-right rounded-r">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-outline tabular-nums">Nov 25</td>
+<td class="py-3 px-3">
+<div class="font-body-md text-body-md text-on-surface font-medium">Apex Legends S22 Milestone 2</div>
+<div class="font-code-timecode text-code-timecode text-outline">TX-9902-APX</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Revenue / Pending</span>
+</td>
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-on-surface-variant">PRJ-2024-APEX</td>
+<td class="py-3 px-3 text-on-surface-variant flex items-center gap-1.5 pt-4">
+<span class="material-symbols-outlined text-[16px] text-outline">shield</span> Escrow Hold
+              </td>
+<td class="py-3 px-3 text-right font-body-md text-body-md text-secondary tabular-nums font-semibold">+$1,400.00</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Pending
+                </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-outline tabular-nums">Nov 24</td>
+<td class="py-3 px-3">
+<div class="font-body-md text-body-md text-on-surface font-medium">Whop Bounty Release (GTA Stunt Ep 01)</div>
+<div class="font-code-timecode text-code-timecode text-outline">TX-9891-WHP</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Revenue / Brand Deal</span>
+</td>
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-on-surface-variant">PRJ-2024-GTA01</td>
+<td class="py-3 px-3 text-on-surface-variant flex items-center gap-1.5 pt-4">
+<span class="material-symbols-outlined text-[16px] text-primary">credit_card</span> Stripe Escrow
+              </td>
+<td class="py-3 px-3 text-right font-body-md text-body-md text-tertiary tabular-nums font-semibold">+$2,100.00</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Verified
+                </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-outline tabular-nums">Nov 22</td>
+<td class="py-3 px-3">
+<div class="font-body-md text-body-md text-on-surface font-medium">Contract Lead Motion VFX (Sarah J.)</div>
+<div class="font-code-timecode text-code-timecode text-outline">TX-9884-TAL</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Expense / Talent</span>
+</td>
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-on-surface-variant">PRJ-2024-GTA01</td>
+<td class="py-3 px-3 text-on-surface-variant flex items-center gap-1.5 pt-4">
+<span class="material-symbols-outlined text-[16px] text-outline">account_balance</span> Bank Transfer
+              </td>
+<td class="py-3 px-3 text-right font-body-md text-body-md text-error tabular-nums font-semibold">-$850.00</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Verified
+                </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-outline tabular-nums">Nov 20</td>
+<td class="py-3 px-3">
+<div class="font-body-md text-body-md text-on-surface font-medium">RunPod NVMM-02 GPU Compute Cluster</div>
+<div class="font-code-timecode text-code-timecode text-outline">TX-9870-CLD</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Expense / Cloud Compute</span>
+</td>
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-on-surface-variant">Studio Operations</td>
+<td class="py-3 px-3 text-on-surface-variant flex items-center gap-1.5 pt-4">
+<span class="material-symbols-outlined text-[16px] text-outline">contactless</span> Virtual Visa (•4902)
+              </td>
+<td class="py-3 px-3 text-right font-body-md text-body-md text-error tabular-nums font-semibold">-$142.80</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Verified
+                </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-outline tabular-nums">Nov 18</td>
+<td class="py-3 px-3">
+<div class="font-body-md text-body-md text-on-surface font-medium">NovaEnergy Fixed UGC Milestone 1</div>
+<div class="font-code-timecode text-code-timecode text-outline">TX-9861-SPN</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Revenue / Sponsorship</span>
+</td>
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-on-surface-variant">PRJ-2024-NOVA</td>
+<td class="py-3 px-3 text-on-surface-variant flex items-center gap-1.5 pt-4">
+<span class="material-symbols-outlined text-[16px] text-tertiary">account_balance</span> Wire Transfer
+              </td>
+<td class="py-3 px-3 text-right font-body-md text-body-md text-tertiary tabular-nums font-semibold">+$1,750.00</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Verified
+                </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-outline tabular-nums">Nov 15</td>
+<td class="py-3 px-3">
+<div class="font-body-md text-body-md text-on-surface font-medium">ElevenLabs &amp; Midjourney Pro Seat</div>
+<div class="font-code-timecode text-code-timecode text-outline">TX-9844-AI</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Expense / AI Tooling</span>
+</td>
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-on-surface-variant">Studio Operations</td>
+<td class="py-3 px-3 text-on-surface-variant flex items-center gap-1.5 pt-4">
+<span class="material-symbols-outlined text-[16px] text-outline">credit_card</span> Credit Card (•1184)
+              </td>
+<td class="py-3 px-3 text-right font-body-md text-body-md text-error tabular-nums font-semibold">-$120.00</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Verified
+                </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-outline tabular-nums">Nov 12</td>
+<td class="py-3 px-3">
+<div class="font-body-md text-body-md text-on-surface font-medium">Cuelinks Oct Attribution Clearing</div>
+<div class="font-code-timecode text-code-timecode text-outline">TX-9810-AFF</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Revenue / Affiliate</span>
+</td>
+<td class="py-3 px-3 font-code-timecode text-code-timecode text-on-surface-variant">Multiple Links</td>
+<td class="py-3 px-3 text-on-surface-variant flex items-center gap-1.5 pt-4">
+<span class="material-symbols-outlined text-[16px] text-tertiary">payments</span> Direct Deposit
+              </td>
+<td class="py-3 px-3 text-right font-body-md text-body-md text-tertiary tabular-nums font-semibold">+$927.00</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Verified
+                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Summary -->
+<div class="pt-space-xs flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm font-body-sm text-body-sm text-outline">
+<div class="flex items-center gap-2">
+<span>Showing <strong class="text-on-surface font-semibold tabular-nums">7</strong> of <strong class="text-on-surface font-semibold tabular-nums">48</strong> transactions</span>
+<span class="text-outline">/</span>
+<span>Page 1 of 7</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-1.5 rounded bg-surface-container text-outline opacity-50 cursor-not-allowed font-label-sm text-label-sm" disabled="" type="button">Previous</button>
+<button class="px-3 py-1.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold" type="button">1</button>
+<button class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" type="button">2</button>
+<button class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" type="button">3</button>
+<span class="px-1.5 text-outline">...</span>
+<button class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" type="button">7</button>
+<button class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" type="button">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for date filter simulation
+  const datePickerBtn = document.getElementById('datePickerBtn');
+  if (datePickerBtn) {
+    datePickerBtn.addEventListener('click', () => {
+      console.log('Date range selector triggered: Current Month: Nov 2026');
+    });
+  }
+</script></main></div></body></html>

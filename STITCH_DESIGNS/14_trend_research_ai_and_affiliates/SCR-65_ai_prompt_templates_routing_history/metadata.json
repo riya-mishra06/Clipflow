@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-65",
+  "stitchScreenId": "1be2bb9cd00847e2811a5ec160008fdb",
+  "module": "14_trend_research_ai_and_affiliates",
+  "title": "Clipflow - Creator Studio AI Prompt Templates & Routing (Studio Obsidian)",
+  "specTitle": "AI Prompt Templates, Routing & History",
+  "route": "/ai-assistant/prompts",
+  "parentScreen": "SCR-64 (`/ai-assistant`)",
+  "width": "2560",
+  "height": "3506",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/9eed9ab2e1e74d989902571999e9153d",
+  "screenshotResource": "projects/7193177268084455593/files/080ffa9fd50f4808b6b57f64d7fdc6d2",
+  "localDir": "14_trend_research_ai_and_affiliates/SCR-65_ai_prompt_templates_routing_history"
+}

@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-53",
+  "stitchScreenId": "e48b69568d9f440da410dd68268dccef",
+  "module": "12_templates_and_exports",
+  "title": "Clipflow - Creator Studio Exports & Render Queue (Studio Obsidian)",
+  "specTitle": "Exports & Render Queue",
+  "route": "/exports",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "3270",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/26668df3d09944eda56532d54a35a845",
+  "screenshotResource": "projects/7193177268084455593/files/c6ec02f1b12744cb8842ca7b71ef7372",
+  "localDir": "12_templates_and_exports/SCR-53_exports_render_queue"
+}

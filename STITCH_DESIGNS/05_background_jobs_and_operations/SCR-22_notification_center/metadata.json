@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-22",
+  "stitchScreenId": "9149b068a34a400395fe97bb8481d466",
+  "module": "05_background_jobs_and_operations",
+  "title": "Clipflow - Creator Studio Notification Center (Studio Obsidian)",
+  "specTitle": "Notification Center",
+  "route": "/notifications",
+  "parentScreen": "SCR-04 (`/dashboard`)",
+  "width": "2560",
+  "height": "2870",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/54b2a8ca50394dab905b0782cab1085c",
+  "screenshotResource": "projects/7193177268084455593/files/fa04b49a1d3e4edbad26a96bd45a343c",
+  "localDir": "05_background_jobs_and_operations/SCR-22_notification_center"
+}

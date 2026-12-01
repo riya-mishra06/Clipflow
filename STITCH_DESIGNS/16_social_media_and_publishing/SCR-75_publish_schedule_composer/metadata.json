@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-75",
+  "stitchScreenId": "af30262c2a124a658214498bca1cd4b7",
+  "module": "16_social_media_and_publishing",
+  "title": "Clipflow - Creator Studio Publish & Schedule Composer (Studio Obsidian)",
+  "specTitle": "Publish & Schedule Composer",
+  "route": "/publish/new",
+  "parentScreen": "SCR-74 (`/calendar`)",
+  "width": "2560",
+  "height": "4342",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/files/640b6ddc0aed44c5a8f3b037a7db7df7",
+  "screenshotResource": "projects/7193177268084455593/files/858fc9cc70d7452d8774f1924989cd8a",
+  "localDir": "16_social_media_and_publishing/SCR-75_publish_schedule_composer"
+}

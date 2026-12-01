@@ -1,0 +1,15 @@
+{
+  "inventoryId": "SCR-61",
+  "stitchScreenId": "e47b453118024d27bf65beebbac202c4",
+  "module": "13_campaign_discovery_and_submissions",
+  "title": "Clipflow - Creator Studio Submission Details & Performance",
+  "specTitle": "Clipflow - Creator Studio Submission Details & Performance",
+  "route": "/submissions/[id]",
+  "parentScreen": "SCR-60 (`/submissions`)",
+  "width": "2560",
+  "height": "5242",
+  "deviceType": "DESKTOP",
+  "htmlResource": "projects/7193177268084455593/screens/e47b453118024d27bf65beebbac202c4/fileEntries/html",
+  "screenshotResource": "projects/7193177268084455593/screens/e47b453118024d27bf65beebbac202c4/fileEntries/screenshot",
+  "localDir": "13_campaign_discovery_and_submissions/SCR-61_submission_details_performance"
+}
