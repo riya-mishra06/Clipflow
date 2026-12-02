@@ -47,6 +47,24 @@ export default function LoginPage() {
     }
   };
 
+  const handleDevLogin = async () => {
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await fetch('/api/auth/dev-login', { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Dev login failed.');
+      }
+      await refreshUser();
+      router.push('/');
+      router.refresh();
+    } catch (err: any) {
+      setError(err.message || 'Dev mode login failed.');
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="h-screen w-screen bg-[#09090b] text-[#f4f4f5] flex items-center justify-center p-4 relative overflow-hidden font-sans">
       {/* Subtle hairline background grid */}
@@ -180,6 +198,20 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+
+          {process.env.NODE_ENV === 'development' && (
+            <div className="mt-4 pt-4 border-t border-white/[0.08]">
+              <button
+                type="button"
+                disabled={loading}
+                onClick={handleDevLogin}
+                className="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary font-semibold text-xs border border-primary/30 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                <span>Enter Dev Mode (Skip DB)</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
 
           {/* Footer switch */}
           <div className="mt-6 pt-5 border-t border-white/[0.08] text-center">

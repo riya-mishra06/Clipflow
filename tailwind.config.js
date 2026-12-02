@@ -9,21 +9,52 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Canonical Studio Obsidian M3 Tokens (DESIGN.md)
+        'surface-container-lowest': '#0c0e13',
+        surface: '#111318',
+        'surface-dim': '#111318',
+        background: '#111318',
+        'surface-container-low': '#1a1b21',
+        'surface-container': '#1e1f25',
+        'surface-container-high': '#282a2f',
+        'surface-container-highest': '#33353a',
+        'surface-variant': '#33353a',
+        'surface-bright': '#37393f',
+        'on-surface': '#e2e2e9',
+        'on-background': '#e2e2e9',
+        'on-surface-variant': '#cbc3d7',
+        outline: '#958ea0',
+        'outline-variant': '#494454',
+        primary: '#d0bcff',
+        'on-primary': '#3c0091',
+        'primary-container': '#a078ff',
+        'on-primary-container': '#340080',
+        'brand-violet': '#8b5cf6',
+        secondary: '#cebdff',
+        'secondary-container': '#4f319c',
+        'on-secondary-container': '#bea8ff',
+        tertiary: '#4edea3',
+        'tertiary-container': '#00a572',
+        'on-tertiary': '#003824',
+        error: '#ffb4ab',
+        'error-container': '#93000a',
+        'on-error': '#690005',
+        // Legacy aliases preserved for backward compatibility
         studio: {
-          bg: '#09090b',         // Clean obsidian / deep matte zinc
-          card: '#121215',       // Elevated panel surface
-          hover: '#18181c',      // Subtle card hover
-          border: 'rgba(255, 255, 255, 0.08)', // Crisp hairline border
-          borderHover: 'rgba(255, 255, 255, 0.16)',
-          muted: '#71717a',      // Subtle secondary text
-          subtle: '#a1a1aa',     // Readable muted text
+          bg: '#0c0e13',
+          card: '#1a1b21',
+          hover: '#282a2f',
+          border: 'rgba(73, 68, 84, 0.4)',
+          borderHover: 'rgba(208, 188, 255, 0.4)',
+          muted: '#958ea0',
+          subtle: '#cbc3d7',
         },
         accent: {
-          indigo: '#6366f1',     // Modern electric indigo (Linear / Frame.io style)
-          indigoLight: '#818cf8',
-          emerald: '#10b981',    // Success / Payout green
-          amber: '#f59e0b',      // Warning / Attention
-          rose: '#f43f5e',       // Critical / Deadline
+          indigo: '#8b5cf6',
+          indigoLight: '#d0bcff',
+          emerald: '#4edea3',
+          amber: '#f59e0b',
+          rose: '#ffb4ab',
         },
       },
       fontFamily: {

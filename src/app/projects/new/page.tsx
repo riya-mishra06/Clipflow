@@ -5,39 +5,113 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
+  Scissors,
   Sparkles,
-  FolderPlus,
+  Wand2,
+  Handshake,
+  Bookmark,
+  Layers,
+  Loader2,
+  AlertCircle,
   ArrowRight,
-  CheckCircle2,
-  AlertCircle
 } from 'lucide-react';
 
-function NewProjectForm() {
+type ProjectTypeKey =
+  | 'clipping'
+  | 'ai_video'
+  | 'ugc'
+  | 'affiliate'
+  | 'reference'
+  | 'manual';
+
+const PROJECT_TYPES: {
+  key: ProjectTypeKey;
+  title: string;
+  desc: string;
+  Icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  {
+    key: 'clipping',
+    title: 'Video Clipping',
+    desc: 'Convert long-form source videos into multiple short-form clips with hooks and captions.',
+    Icon: Scissors,
+  },
+  {
+    key: 'ai_video',
+    title: 'AI Video Generation',
+    desc: 'Create original scenes using supported AI text-to-video and image-to-video workflows.',
+    Icon: Sparkles,
+  },
+  {
+    key: 'ugc',
+    title: 'UGC Video',
+    desc: 'Product demonstrations, promotional reels, and brand campaign advertisements.',
+    Icon: Wand2,
+  },
+  {
+    key: 'affiliate',
+    title: 'Affiliate Content',
+    desc: 'Product-focused monetization videos linked to affiliate offers and commissions.',
+    Icon: Handshake,
+  },
+  {
+    key: 'reference',
+    title: 'Reference-Based Video',
+    desc: 'Analyze viral reference structure & pacing to build original remix concepts.',
+    Icon: Bookmark,
+  },
+  {
+    key: 'manual',
+    title: 'Manual Project',
+    desc: 'Flexible production container without a predefined studio workflow.',
+    Icon: Layers,
+  },
+];
+
+function NewProjectFormInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const initialCampaignId = searchParams?.get('campaignId') || '';
   const initialCampaignTitle = searchParams?.get('campaignTitle') || '';
+  const urlWorkspaceId = searchParams?.get('workspaceId');
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [formData, setFormData] = useState({
-    title: initialCampaignTitle ? `${initialCampaignTitle} Cut` : '',
-    campaignId: initialCampaignId,
-    campaignTitle: initialCampaignTitle || 'Custom Direct Cut',
-    kind: (initialCampaignId ? 'campaign' : 'original') as 'campaign' | 'original' | 'practice',
-    targetPlatform: 'Instagram Reels & TikTok',
-    aspectRatio: '9:16 Vertical',
-    targetDuration: '45 seconds',
-    conceptHook: 'Show unexpected 0-to-1 visual transformation within 2.5 seconds',
-    resolution: '1080x1920 (60fps)',
-    estPayout: '$140.00',
+  const [workspaceId] = useState<string | null>(() => {
+    if (urlWorkspaceId) return urlWorkspaceId;
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('clipflow_active_workspace_id');
+    }
+    return null;
   });
+
+  const [projectType, setProjectType] = useState<ProjectTypeKey>(
+    initialCampaignId ? 'ugc' : 'clipping'
+  );
+  const [title, setTitle] = useState(
+    initialCampaignTitle ? `${initialCampaignTitle} — Production` : ''
+  );
+  const [description, setDescription] = useState('');
+  const [campaignTitle, setCampaignTitle] = useState(initialCampaignTitle);
+  const [sourceType, setSourceType] = useState('url');
+  const [sourceUrl, setSourceUrl] = useState('');
+  const [targetPlatform, setTargetPlatform] = useState('YouTube & Instagram');
+  const [targetAudience, setTargetAudience] = useState('');
+  const [contentLanguage, setContentLanguage] = useState('English');
+  const [aspectRatio, setAspectRatio] = useState('9:16');
+  const [targetDuration, setTargetDuration] = useState('45 seconds');
+  const [expectedOutputsCount, setExpectedOutputsCount] = useState(1);
+  const [deadlineDate, setDeadlineDate] = useState('');
+  const [additionalInstructions, setAdditionalInstructions] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (title.trim().length < 2) {
+      setError('Project Name is required (at least 2 characters).');
+      return;
+    }
     setError(null);
     setIsSubmitting(true);
 
@@ -45,307 +119,349 @@ function NewProjectForm() {
       const res = await fetch('/api/projects', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          title: title.trim(),
+          workspaceId,
+          projectType,
+          kind: initialCampaignId ? 'campaign' : 'original',
+          campaignId: initialCampaignId || undefined,
+          campaignTitle: campaignTitle.trim(),
+          description: description.trim(),
+          sourceType,
+          sourceUrl: sourceUrl.trim(),
+          targetPlatform,
+          targetAudience: targetAudience.trim(),
+          contentLanguage,
+          aspectRatio,
+          targetDuration,
+          expectedOutputsCount,
+          deadlineDate: deadlineDate || undefined,
+          additionalInstructions: additionalInstructions.trim(),
+        }),
       });
 
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.error || 'Failed to create project in database');
+        throw new Error(json.error || 'Failed to create project');
       }
 
-      // Route directly to projects list or project workspace
-      router.push('/projects');
-    } catch (err: any) {
-      setError(err.message || 'An unexpected error occurred');
-    } finally {
+      const newId = json.data?._id;
+      router.push(newId ? `/projects/${newId}` : '/projects');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'An unexpected error occurred');
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="flex-1 flex flex-col min-w-0">
-      {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-[#09090b]/90 backdrop-blur-md border-b border-white/[0.08] px-6 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-4">
+    <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
           <Link
             href="/projects"
-            className="p-1.5 rounded-lg bg-[#121215] hover:bg-white/[0.04] border border-white/[0.08] text-[#71717a] hover:text-white transition-colors"
+            className="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/40 text-outline hover:text-on-surface transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-[#818cf8]">Studio Setup Wizard</span>
-            </div>
-            <h1 className="text-base font-bold text-white tracking-tight">Initialize Video Project</h1>
+            <h1 className="text-xl font-semibold text-on-surface font-headline">
+              Create New Project
+            </h1>
+            <p className="text-xs text-outline">
+              Select a production workflow and configure your deliverables.
+            </p>
           </div>
         </div>
+        {workspaceId && (
+          <span className="px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant/40 text-[11px] text-primary code-timecode">
+            Workspace: {workspaceId.slice(-6)}
+          </span>
+        )}
+      </div>
 
-        {/* Step indicator pills */}
-        <div className="hidden sm:flex items-center gap-3 text-xs">
-          <div
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-full ${
-              step >= 1 ? 'bg-[#6366f1]/20 text-[#818cf8] font-semibold' : 'text-[#71717a]'
-            }`}
-          >
-            <span className="w-4 h-4 rounded-full bg-[#6366f1] text-white text-[10px] font-bold flex items-center justify-center">
-              1
-            </span>
-            <span>Metadata</span>
-          </div>
-          <div className="h-px w-4 bg-white/[0.08]" />
-          <div
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-full ${
-              step >= 2 ? 'bg-[#6366f1]/20 text-[#818cf8] font-semibold' : 'text-[#71717a]'
-            }`}
-          >
-            <span className="w-4 h-4 rounded-full bg-[#6366f1] text-white text-[10px] font-bold flex items-center justify-center">
-              2
-            </span>
-            <span>Format Specs</span>
-          </div>
-          <div className="h-px w-4 bg-white/[0.08]" />
-          <div
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-full ${
-              step >= 3 ? 'bg-[#6366f1]/20 text-[#818cf8] font-semibold' : 'text-[#71717a]'
-            }`}
-          >
-            <span className="w-4 h-4 rounded-full bg-[#6366f1] text-white text-[10px] font-bold flex items-center justify-center">
-              3
-            </span>
-            <span>Hook Strategy</span>
-          </div>
+      {error && (
+        <div className="p-3.5 rounded-xl bg-error-container/25 border border-error/30 flex items-center gap-2.5 text-xs text-error">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{error}</span>
         </div>
-      </header>
+      )}
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-2xl mx-auto w-full px-6 py-10">
-        <form onSubmit={handleSubmit} className="p-6 rounded-2xl bg-[#121215] border border-white/[0.08] space-y-6">
-          {error && (
-            <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          {/* Step 1: Metadata */}
-          {step === 1 && (
-            <div className="space-y-5">
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Project / Cut Title *</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="e.g. NeonPulse AI Launch - Hook Variant A"
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-2.5 text-xs text-white placeholder-[#71717a] focus:outline-none focus:border-[#6366f1]"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Project Mode</label>
-                <div className="grid grid-cols-3 gap-3">
-                  {[
-                    { id: 'campaign', label: 'Bounty Campaign', desc: 'Direct brand sponsor cut' },
-                    { id: 'original', label: 'Original Project', desc: 'Creator owned content' },
-                    { id: 'practice', label: 'Practice Cut', desc: 'Non-commercial edit' },
-                  ].map((kind) => (
-                    <button
-                      type="button"
-                      key={kind.id}
-                      onClick={() => setFormData({ ...formData, kind: kind.id as any })}
-                      className={`p-3 rounded-xl border text-left transition-colors ${
-                        formData.kind === kind.id
-                          ? 'bg-[#6366f1]/20 border-[#6366f1] text-white'
-                          : 'bg-white/[0.02] border-white/[0.08] text-[#71717a] hover:text-white'
-                      }`}
-                    >
-                      <div className="text-xs font-bold">{kind.label}</div>
-                      <div className="text-[10px] text-[#71717a] mt-0.5">{kind.desc}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {formData.campaignTitle && (
-                <div className="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08] flex items-center justify-between text-xs">
-                  <div className="space-y-0.5">
-                    <span className="text-[10px] text-[#71717a] uppercase font-semibold">Attached Campaign</span>
-                    <div className="font-bold text-white">{formData.campaignTitle}</div>
-                  </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#10b981]/20 text-[#10b981]">
-                    Verified Specs Loaded
-                  </span>
-                </div>
-              )}
-
-              <div className="pt-4 flex justify-end">
+      <form onSubmit={handleSubmit} className="space-y-6">
+        {/* Step 1: Project Type Selection */}
+        <section className="rounded-xl bg-surface-container-low border border-outline-variant/40 p-5 space-y-3">
+          <h2 className="text-sm font-semibold text-on-surface font-headline">
+            1. Select Project Type *
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {PROJECT_TYPES.map((pt) => {
+              const Icon = pt.Icon;
+              const selected = projectType === pt.key;
+              return (
                 <button
+                  key={pt.key}
                   type="button"
                   onClick={() => {
-                    if (!formData.title.trim()) {
-                      setError('Please enter a project title before continuing.');
-                      return;
+                    setProjectType(pt.key);
+                    if (pt.key === 'clipping' && expectedOutputsCount === 1) {
+                      setExpectedOutputsCount(3);
                     }
-                    setError(null);
-                    setStep(2);
                   }}
-                  className="px-6 py-2.5 rounded-xl bg-[#6366f1] hover:bg-[#4f46e5] text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-md shadow-[#6366f1]/20"
+                  className={`p-3.5 rounded-xl border text-left transition-all flex items-start gap-3 ${
+                    selected
+                      ? 'bg-primary-container/20 border-primary'
+                      : 'bg-surface-container border-outline-variant/30 hover:border-outline-variant'
+                  }`}
                 >
-                  <span>Next: Resolution & Specs</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Step 2: Format & Specs */}
-          {step === 2 && (
-            <div className="space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-white">Target Social Platform</label>
-                  <select
-                    value={formData.targetPlatform}
-                    onChange={(e) => setFormData({ ...formData, targetPlatform: e.target.value })}
-                    className="w-full bg-[#121215] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#6366f1]"
+                  <div
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                      selected
+                        ? 'bg-primary text-on-primary'
+                        : 'bg-surface-container-high text-primary'
+                    }`}
                   >
-                    <option value="Instagram Reels & TikTok">Instagram Reels & TikTok (9:16)</option>
-                    <option value="YouTube Shorts">YouTube Shorts (9:16)</option>
-                    <option value="YouTube Long-Form">YouTube Long-Form (16:9)</option>
-                    <option value="Cross-Platform Multi-Aspect">Cross-Platform Multi-Aspect</option>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-on-surface">{pt.title}</div>
+                    <p className="text-[11px] text-outline mt-0.5 leading-snug">{pt.desc}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Step 2: Core Details + Dynamic Type Fields */}
+        <section className="rounded-xl bg-surface-container-low border border-outline-variant/40 p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-on-surface font-headline">
+            2. Project Details &amp; Deliverables
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Project Name *
+              </label>
+              <input
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. GTA Viral Clips — December"
+                className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface focus:outline-none focus:border-primary"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Description / Brief
+              </label>
+              <textarea
+                rows={2}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Goal, creative direction, or deliverables summary..."
+                className="w-full p-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface focus:outline-none focus:border-primary"
+              />
+            </div>
+
+            {/* Dynamic Source URL for Clipping or Reference */}
+            {(projectType === 'clipping' || projectType === 'reference') && (
+              <>
+                <div>
+                  <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                    Source Type
+                  </label>
+                  <select
+                    value={sourceType}
+                    onChange={(e) => setSourceType(e.target.value)}
+                    className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
+                  >
+                    <option value="url">Authorized Video URL</option>
+                    <option value="upload">Uploaded Media (Asset Library)</option>
                   </select>
                 </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-white">Framerate & Canvas Resolution</label>
-                  <select
-                    value={formData.resolution}
-                    onChange={(e) => setFormData({ ...formData, resolution: e.target.value })}
-                    className="w-full bg-[#121215] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#6366f1]"
-                  >
-                    <option value="1080x1920 (60fps)">1080x1920 @ 60 FPS (Recommended)</option>
-                    <option value="4K UHD 2160x3840 (60fps)">4K UHD 2160x3840 @ 60 FPS</option>
-                    <option value="1080x1920 (30fps)">1080x1920 @ 30 FPS</option>
-                  </select>
+                <div>
+                  <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                    {projectType === 'reference' ? 'Reference Video URL' : 'Source Video URL'}
+                  </label>
+                  <input
+                    type="url"
+                    value={sourceUrl}
+                    onChange={(e) => setSourceUrl(e.target.value)}
+                    placeholder="https://..."
+                    className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
+                  />
                 </div>
-              </div>
+              </>
+            )}
 
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Target Video Cut Duration</label>
-                <div className="grid grid-cols-3 gap-3">
-                  {['30 seconds', '45 seconds', '60 seconds'].map((dur) => (
-                    <button
-                      type="button"
-                      key={dur}
-                      onClick={() => setFormData({ ...formData, targetDuration: dur })}
-                      className={`py-2.5 rounded-xl border text-xs font-semibold transition-colors ${
-                        formData.targetDuration === dur
-                          ? 'bg-[#6366f1]/20 border-[#6366f1] text-white'
-                          : 'bg-white/[0.02] border-white/[0.08] text-[#71717a] hover:text-white'
-                      }`}
-                    >
-                      {dur}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-4 flex justify-between">
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#71717a] hover:text-white text-xs font-medium border border-white/[0.08]"
-                >
-                  Back
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStep(3)}
-                  className="px-6 py-2.5 rounded-xl bg-[#6366f1] hover:bg-[#4f46e5] text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-md shadow-[#6366f1]/20"
-                >
-                  <span>Next: Concept Hook</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Step 3: AI Script Prep & Submit */}
-          {step === 3 && (
-            <div className="space-y-5">
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#818cf8]" />
-                  <span>Primary Retention Hook Concept</span>
+            {/* Dynamic Campaign / Affiliate Link */}
+            {(projectType === 'ugc' || projectType === 'affiliate' || campaignTitle) && (
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                  {projectType === 'affiliate'
+                    ? 'Linked Affiliate Product / Offer (Optional)'
+                    : 'Linked Campaign Name (Optional)'}
                 </label>
-                <textarea
-                  rows={3}
-                  value={formData.conceptHook}
-                  onChange={(e) => setFormData({ ...formData, conceptHook: e.target.value })}
-                  placeholder="Describe your 0-3 second opening hook..."
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-2.5 text-xs text-white placeholder-[#71717a] focus:outline-none focus:border-[#6366f1]"
+                <input
+                  type="text"
+                  value={campaignTitle}
+                  onChange={(e) => setCampaignTitle(e.target.value)}
+                  placeholder="e.g. GlowSkin Serum Launch"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
                 />
-                <div className="text-[11px] text-[#71717a]">
-                  Our AI Script Copilot will generate kinetic typography cues and pacing markers based on this premise.
-                </div>
               </div>
+            )}
 
-              <div className="p-4 rounded-xl bg-[#09090b] border border-white/[0.08] space-y-2 text-xs">
-                <div className="text-[#818cf8] font-semibold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#10b981]" />
-                  <span>Workspace Ready for Generation</span>
-                </div>
-                <p className="text-[#71717a]">
-                  Clicking &ldquo;Launch Studio Project&rdquo; will save this cut to your MongoDB Atlas cluster and initialize your video pipeline.
-                </p>
-              </div>
-
-              <div className="pt-4 flex justify-between">
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  className="px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#71717a] hover:text-white text-xs font-medium border border-white/[0.08]"
-                >
-                  Back
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="px-6 py-2.5 rounded-xl bg-[#6366f1] hover:bg-[#4f46e5] text-white text-xs font-extrabold transition-colors shadow-lg shadow-[#6366f1]/20 flex items-center gap-1.5"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Sparkles className="w-3.5 h-3.5 animate-spin" />
-                      <span>Saving to Atlas...</span>
-                    </>
-                  ) : (
-                    <>
-                      <FolderPlus className="w-3.5 h-3.5" />
-                      <span>Launch Studio Project</span>
-                    </>
-                  )}
-                </button>
-              </div>
+            <div>
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Target Platform
+              </label>
+              <select
+                value={targetPlatform}
+                onChange={(e) => setTargetPlatform(e.target.value)}
+                className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
+              >
+                <option value="YouTube & Instagram">YouTube &amp; Instagram</option>
+                <option value="YouTube Shorts">YouTube Shorts</option>
+                <option value="Instagram Reels">Instagram Reels</option>
+                <option value="YouTube Long-form">YouTube Long-form</option>
+                <option value="TikTok">TikTok</option>
+              </select>
             </div>
-          )}
-        </form>
-      </main>
-    </div>
+
+            <div>
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Aspect Ratio
+              </label>
+              <select
+                value={aspectRatio}
+                onChange={(e) => setAspectRatio(e.target.value)}
+                className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
+              >
+                <option value="9:16">9:16 Vertical</option>
+                <option value="16:9">16:9 Landscape</option>
+                <option value="1:1">1:1 Square</option>
+                <option value="4:5">4:5 Portrait</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Expected Videos / Clips
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={30}
+                value={expectedOutputsCount}
+                onChange={(e) => setExpectedOutputsCount(Math.max(1, Number(e.target.value) || 1))}
+                className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface code-timecode"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Target Duration
+              </label>
+              <input
+                type="text"
+                value={targetDuration}
+                onChange={(e) => setTargetDuration(e.target.value)}
+                className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Target Audience
+              </label>
+              <input
+                type="text"
+                value={targetAudience}
+                onChange={(e) => setTargetAudience(e.target.value)}
+                placeholder="e.g. Gen-Z creators"
+                className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Content Language
+              </label>
+              <input
+                type="text"
+                value={contentLanguage}
+                onChange={(e) => setContentLanguage(e.target.value)}
+                className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Deadline
+              </label>
+              <input
+                type="date"
+                value={deadlineDate}
+                onChange={(e) => setDeadlineDate(e.target.value)}
+                className="w-full h-10 px-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface code-timecode"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-on-surface-variant mb-1">
+                Additional Instructions
+              </label>
+              <textarea
+                rows={2}
+                value={additionalInstructions}
+                onChange={(e) => setAdditionalInstructions(e.target.value)}
+                placeholder="Any specific hook constraints, brand rules, or caption styles..."
+                className="w-full p-3 rounded-lg bg-surface-container border border-outline-variant/40 text-xs text-on-surface"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/30">
+            <Link
+              href="/projects"
+              className="h-10 px-4 rounded-lg bg-surface-container-high text-xs font-semibold text-on-surface border border-outline-variant/40 flex items-center"
+            >
+              Cancel
+            </Link>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="h-10 px-5 rounded-lg bg-primary text-on-primary hover:bg-primary-container text-xs font-semibold flex items-center gap-2 disabled:opacity-50"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Creating Project...</span>
+                </>
+              ) : (
+                <>
+                  <span>Create &amp; Open Project</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </>
+              )}
+            </button>
+          </div>
+        </section>
+      </form>
+    </main>
   );
 }
 
 export default function NewProjectPage() {
   return (
     <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#09090b] text-white flex items-center justify-center text-xs">
-          Loading project wizard...
-        </div>
-      }
+      fallback={<div className="p-8 text-xs text-outline code-timecode">Loading New Project...</div>}
     >
-      <NewProjectForm />
+      <NewProjectFormInner />
     </Suspense>
   );
 }

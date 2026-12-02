@@ -1,18 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+const PUBLIC_ROUTES = ['/login', '/register', '/forgot-password'];
+
 export function proxy(request: NextRequest) {
   const sessionToken = request.cookies.get('clipflow_session')?.value;
   const { pathname } = request.nextUrl;
 
-  // Protected creation routes requiring an active authenticated creator session
-  const protectedRoutes = ['/projects/new', '/campaigns/new', '/assets/upload'];
+  const isPublic = PUBLIC_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
 
-  const isProtected = protectedRoutes.some((route) => pathname.startsWith(route));
-
-  if (isProtected && !sessionToken) {
+  if (!isPublic && !sessionToken) {
     const loginUrl = new URL('/login', request.url);
-    loginUrl.searchParams.set('redirect', pathname);
+    if (pathname !== '/') {
+      loginUrl.searchParams.set('redirect', pathname);
+    }
     return NextResponse.redirect(loginUrl);
   }
 
@@ -20,5 +23,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/projects/new', '/campaigns/new', '/assets/upload'],
+  matcher: [
+    '/((?!api|_next/static|_next/image|favicon\\.ico|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico)$).*)',
+  ],
 };

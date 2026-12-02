@@ -4,6 +4,7 @@ import { connectDB } from '@/lib/db';
 import { Asset } from '@/models/Asset';
 import { getCurrentUser } from '@/lib/auth';
 import { mediaStorage } from '@/lib/storage';
+import { isValidAuthenticatedUserId, ownerIdFilter } from '../../_helpers';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,7 @@ export async function GET(
 ) {
   try {
     const user = await getCurrentUser();
-    if (!user) {
+    if (!user || !isValidAuthenticatedUserId(user.userId)) {
       return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
     }
 
@@ -23,7 +24,7 @@ export async function GET(
     }
 
     await connectDB();
-    const asset = await Asset.findOne({ _id: id, ownerId: user.userId });
+    const asset = await Asset.findOne({ _id: id, ownerId: ownerIdFilter(user.userId) });
     if (!asset || !asset.objectKey) {
       return NextResponse.json({ error: 'Stored media file not found' }, { status: 404 });
     }

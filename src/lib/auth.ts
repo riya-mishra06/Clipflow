@@ -9,6 +9,9 @@ const COOKIE_NAME = 'clipflow_session';
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
   if (!secret) {
+    if (process.env.NODE_ENV === 'development') {
+      return 'clipflow-dev-local-secret';
+    }
     throw new Error('JWT_SECRET environment variable is required');
   }
   return secret;
@@ -56,6 +59,10 @@ export async function getCurrentUser(): Promise<TokenPayload | null> {
   if (!token) return null;
   const payload = verifySessionToken(token);
   if (!payload) return null;
+
+  if (process.env.NODE_ENV === 'development' && payload.userId === 'dev-local-user') {
+    return payload;
+  }
 
   await connectDB();
   const revoked = await RevokedToken.exists({ tokenHash: hashToken(token) });

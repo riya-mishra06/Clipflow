@@ -13,10 +13,25 @@ const ALLOWED_EXACT_MIMES = new Set([
   'application/pdf',
   'application/json',
   'text/json',
+  'application/lottie+json',
   'text/plain',
+  'text/csv',
+  'application/csv',
   'application/x-subrip',
   'text/vtt',
+  'text/x-ssa',
+  'text/x-ass',
+  'application/zip',
+  'application/x-zip-compressed',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ]);
+
+export function getConfiguredQuotaBytes(): number | null {
+  const raw = process.env.MEDIA_QUOTA_BYTES;
+  if (!raw) return null;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
 
 export interface StorageProvider {
   saveFromStream(
@@ -25,7 +40,7 @@ export interface StorageProvider {
     mimeType: string,
     webStream: ReadableStream<Uint8Array>,
     declaredSize?: number
-  ): Promise<{ objectKey: string; sizeBytes: number }>;
+  ): Promise<{ objectKey: string; sizeBytes: number; sha256: string }>;
   stat(objectKey: string): Promise<{ sizeBytes: number } | null>;
   readWebStream(objectKey: string, start?: number, end?: number): ReadableStream<Uint8Array>;
   delete(objectKey: string): Promise<void>;
@@ -149,9 +164,29 @@ export async function validateFileMagicBytes(filePath: string, mimeType: string)
       return;
     }
 
-    if (cleanMime === 'text/plain' || cleanMime === 'text/vtt' || cleanMime === 'application/x-subrip') {
+    if (
+      cleanMime === 'text/plain' ||
+      cleanMime === 'text/vtt' ||
+      cleanMime === 'application/x-subrip' ||
+      cleanMime === 'text/csv' ||
+      cleanMime === 'application/csv' ||
+      cleanMime === 'text/x-ssa' ||
+      cleanMime === 'text/x-ass'
+    ) {
       if (header.subarray(0, bytesRead).includes(0x00)) {
-        throw new Error('Invalid text/subtitle file (binary null bytes detected).');
+        throw new Error('Invalid text/subtitle/CSV file (binary null bytes detected).');
+      }
+      return;
+    }
+
+    if (
+      cleanMime === 'application/zip' ||
+      cleanMime === 'application/x-zip-compressed' ||
+      cleanMime === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    ) {
+      const isZip = header[0] === 0x50 && header[1] === 0x4b;
+      if (!isZip) {
+        throw new Error('Invalid ZIP/DOCX archive signature.');
       }
     }
   } finally {
@@ -208,7 +243,9 @@ export class LocalStorageProvider implements StorageProvider {
     const tempPath = path.join(/*turbopackIgnore: true*/ tempRoot, `${crypto.randomUUID()}.tmp`);
 
     try {
+      const hash = crypto.createHash('sha256');
       const nodeReadable = Readable.fromWeb(webStream as any);
+      nodeReadable.on('data', (chunk: Buffer) => hash.update(chunk));
       const writeStream = fs.createWriteStream(/*turbopackIgnore: true*/ tempPath);
       await pipeline(nodeReadable, writeStream);
 
@@ -222,12 +259,13 @@ export class LocalStorageProvider implements StorageProvider {
 
       await validateFileMagicBytes(tempPath, mimeType);
 
+      const sha256 = hash.digest('hex');
       const objectKey = buildSafeObjectKey(ownerId, originalName);
       const finalPath = resolveSafePath(objectKey);
       await fsp.mkdir(/*turbopackIgnore: true*/ path.dirname(finalPath), { recursive: true });
       await fsp.rename(/*turbopackIgnore: true*/ tempPath, finalPath);
 
-      return { objectKey, sizeBytes: st.size };
+      return { objectKey, sizeBytes: st.size, sha256 };
     } catch (err) {
       await fsp.unlink(/*turbopackIgnore: true*/ tempPath).catch(() => {});
       throw err;

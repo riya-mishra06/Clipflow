@@ -26,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`dark ${inter.variable} ${plusJakartaSans.variable}`} suppressHydrationWarning>
-      <body className="bg-[#09090b] text-[#f4f4f5] antialiased" suppressHydrationWarning>
+      <body className="bg-surface-container-lowest text-on-surface antialiased selection:bg-primary-container/30 selection:text-primary" suppressHydrationWarning>
         <AuthProvider>
           <AppShell>{children}</AppShell>
         </AuthProvider>
