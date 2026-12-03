@@ -1,0 +1,4 @@
+# Pinned compatible Whisper dependencies for scripts/transcribe.py (Python 3.12)
+# Rollback: pip install av==19.0.2
+faster-whisper==1.2.1
+av==13.1.0

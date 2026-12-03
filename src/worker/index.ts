@@ -82,7 +82,11 @@ async function getOwnedAssetPath(assetId: string, userId: string): Promise<{ ass
   if (!mongoose.Types.ObjectId.isValid(assetId)) {
     throw new Error('Invalid assetId');
   }
-  const asset = await Asset.findOne({ _id: assetId, ownerId: userId });
+  const ownerCandidates: unknown[] = [userId];
+  if (mongoose.Types.ObjectId.isValid(userId)) {
+    ownerCandidates.push(new mongoose.Types.ObjectId(userId));
+  }
+  const asset = await Asset.findOne({ _id: assetId, ownerId: { $in: ownerCandidates } });
   if (!asset || !asset.objectKey) {
     throw new Error('Source media asset not found or has no local file');
   }
@@ -120,7 +124,7 @@ async function publishDerivedAsset(params: {
 
   const st = await fsp.stat(finalPath);
   const created = await Asset.create({
-    ownerId: params.job.userId,
+    ownerId: ownerStr,
     name: params.name,
     kind: 'upload',
     category: params.category,
