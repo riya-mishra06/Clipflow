@@ -131,7 +131,7 @@ export interface LocalPostItem {
   createdAt: string;
   updatedAt: string;
   overrides?: PlatformOverride[];
-  isSessionOnly: true;
+  isSessionOnly?: boolean;
 }
 
 export interface PlannerItem {

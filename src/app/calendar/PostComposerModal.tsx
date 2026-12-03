@@ -195,7 +195,7 @@ export default function PostComposerModal({
               {editingPost ? 'Edit Planned Post' : 'Create & Prepare Post'}
             </h2>
             <p className="text-xs text-zinc-400">
-              7-step post preparation (session-only planning &amp; manual publishing workflow).
+              7-step post preparation (Persisted to Account — Automated OAuth Publishing Pending).
             </p>
           </div>
           <button
@@ -727,7 +727,7 @@ export default function PostComposerModal({
                   </div>
                   <div>
                     <span className="text-zinc-500">Status:</span>{' '}
-                    <span className="text-violet-300">{targetStatus} (Session-Only)</span>
+                    <span className="text-violet-300">{targetStatus} (Persisted)</span>
                   </div>
                 </div>
               </div>

@@ -126,7 +126,7 @@ export default function BulkScheduleModal({
             <div>
               <h2 className="text-base font-bold text-white">Bulk Schedule Planner</h2>
               <p className="text-[11px] text-zinc-400">
-                Generate local publishing plans across multiple days (session-only).
+                Generate publishing plans across multiple days (Persisted to Account — Automated OAuth Publishing Pending).
               </p>
             </div>
           </div>

@@ -85,6 +85,10 @@ const INITIAL_SOURCES: DataSourceHealth[] = [
   { key: 'settings', label: 'Payout Preference', endpoint: '/api/settings', status: 'Loading', statusCode: null, recordCount: null, lastUpdatedAt: null },
   { key: 'clipping', label: 'Clipping Studio', endpoint: '/api/clipping', status: 'Loading', statusCode: null, recordCount: null, lastUpdatedAt: null },
   { key: 'ugc', label: 'UGC Studio', endpoint: '/api/ugc', status: 'Loading', statusCode: null, recordCount: null, lastUpdatedAt: null },
+  { key: 'financeTransactions', label: 'Finance Ledger', endpoint: '/api/finance/transactions?limit=100', status: 'Loading', statusCode: null, recordCount: null, lastUpdatedAt: null },
+  { key: 'financeBudgets', label: 'Finance Budgets', endpoint: '/api/finance/budgets', status: 'Loading', statusCode: null, recordCount: null, lastUpdatedAt: null },
+  { key: 'financeSubscriptions', label: 'Subscriptions', endpoint: '/api/finance/subscriptions', status: 'Loading', statusCode: null, recordCount: null, lastUpdatedAt: null },
+  { key: 'financeGoals', label: 'Financial Goals', endpoint: '/api/finance/goals', status: 'Loading', statusCode: null, recordCount: null, lastUpdatedAt: null },
 ];
 
 function classifyHttp(code: number): SourceHealthStatus {
@@ -254,6 +258,46 @@ export default function FinanceAndBudgetsPage() {
           case 'ugc':
             count = Array.isArray(json?.briefs) ? json.briefs.length : Array.isArray(json?.projects) ? json.projects.length : 0;
             break;
+          case 'financeTransactions': {
+            const rows = Array.isArray(json?.data) ? json.data : [];
+            setIncomes(
+              rows
+                .filter((r: { type?: string }) => r.type === 'income')
+                .map((r: Record<string, unknown>) => ({
+                  ...r,
+                  incomeDate: r.transactionDate,
+                })) as ManualIncomeRecord[]
+            );
+            setExpenses(
+              rows
+                .filter((r: { type?: string }) => r.type === 'expense')
+                .map((r: Record<string, unknown>) => ({
+                  ...r,
+                  amount: r.grossAmount,
+                  expenseDate: r.transactionDate,
+                })) as ManualExpenseRecord[]
+            );
+            count = rows.length;
+            break;
+          }
+          case 'financeBudgets': {
+            const rows = Array.isArray(json?.data) ? json.data : [];
+            setBudgets(rows as BudgetRecord[]);
+            count = rows.length;
+            break;
+          }
+          case 'financeSubscriptions': {
+            const rows = Array.isArray(json?.data) ? json.data : [];
+            setSubscriptions(rows as SubscriptionRecord[]);
+            count = rows.length;
+            break;
+          }
+          case 'financeGoals': {
+            const rows = Array.isArray(json?.data) ? json.data : [];
+            setGoals(rows as FinancialGoalRecord[]);
+            count = rows.length;
+            break;
+          }
         }
 
         updateSource(key, {
@@ -1004,8 +1048,30 @@ export default function FinanceAndBudgetsPage() {
           goals={goals}
           incomes={filteredIncomes}
           workspaces={workspaces}
-          onSaveGoal={(g) => setGoals((prev) => [g, ...prev])}
-          onDeleteGoal={(id) => setGoals((prev) => prev.filter((g) => g.id !== id))}
+          onSaveGoal={async (g) => {
+            const res = await fetch('/api/finance/goals', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                workspaceId: g.workspaceId || undefined,
+                title: g.title,
+                targetAmount: g.targetAmount,
+                currentAmount: 0,
+                currency: g.currency || 'USD',
+                targetDate: g.targetDate || null,
+                status: 'Active',
+                notes: g.notes || '',
+              }),
+            });
+            const j = await res.json().catch(() => ({}));
+            if (res.ok && j.data) {
+              setGoals((prev) => [j.data, ...prev]);
+            }
+          }}
+          onDeleteGoal={async (id) => {
+            const res = await fetch(`/api/finance/goals/${encodeURIComponent(id)}`, { method: 'DELETE' });
+            if (res.ok) setGoals((prev) => prev.filter((g) => g.id !== id));
+          }}
         />
       )}
 

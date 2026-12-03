@@ -69,7 +69,7 @@ export function PublishingQueueView({
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 flex items-start gap-2 text-xs text-amber-200">
         <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
         <span>
-          <strong>Local Publishing Queue (Session-Only):</strong> No server-side publishing worker is active. Past-due items show <strong>Action Required</strong> and are never auto-marked as published.
+          <strong>Persisted Publishing Queue — Automated OAuth Publishing Pending:</strong> No server-side publishing worker is active. Past-due items show <strong>Action Required</strong> and are never auto-marked as published.
         </span>
       </div>
 
@@ -247,7 +247,7 @@ export function ContentPlannerView({
         <div className="flex items-start gap-2">
           <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
           <span>
-            <strong>Personal Content Planner (Session-Only):</strong> Track ideas through production. Personal statuses are distinct from verified platform publishing.
+            <strong>Personal Content Planner (Persisted to Account):</strong> Track ideas through production. Personal statuses are distinct from verified platform publishing.
           </span>
         </div>
 
@@ -438,7 +438,7 @@ export function DraftsManagerView({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-zinc-400">
-          Session-only drafts ({drafts.length}). Export JSON anytime to avoid losing local drafts on refresh.
+          Persisted drafts ({drafts.length}). Export JSON anytime as a local backup.
         </p>
         {drafts.length > 0 && (
           <button

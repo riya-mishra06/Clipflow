@@ -76,8 +76,9 @@ export default function CalendarAndPublishPage() {
   const [campaigns, setCampaigns] = useState<CampaignOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionMsg, setActionMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
-  // Shared Session State across all 6 tabs
+  // Persisted Calendar State across all 6 tabs
   const [localPosts, setLocalPosts] = useState<LocalPostItem[]>([]);
   const [plannerItems, setPlannerItems] = useState<PlannerItem[]>([]);
   const [reminders, setReminders] = useState<PlanningReminder[]>([]);
@@ -98,20 +99,42 @@ export default function CalendarAndPublishPage() {
     setLoading(true);
     setLoadError(null);
     const qs = wsId ? `?workspaceId=${encodeURIComponent(wsId)}` : '';
+    const postQs = wsId ? `?limit=100&workspaceId=${encodeURIComponent(wsId)}` : '?limit=100';
     try {
-      const [calRes, chanRes, projRes, assetRes, campRes] = await Promise.all([
-        fetch('/api/calendar', { cache: 'no-store' }).catch(() => null),
-        fetch('/api/channels', { cache: 'no-store' }).catch(() => null),
-        fetch(`/api/projects${qs}`, { cache: 'no-store' }).catch(() => null),
-        fetch(`/api/assets${qs}`, { cache: 'no-store' }).catch(() => null),
-        fetch('/api/campaigns', { cache: 'no-store' }).catch(() => null),
-      ]);
+      const [calRes, chanRes, projRes, assetRes, campRes, postsRes, plansRes, remRes] =
+        await Promise.all([
+          fetch('/api/calendar', { cache: 'no-store' }).catch(() => null),
+          fetch('/api/channels', { cache: 'no-store' }).catch(() => null),
+          fetch(`/api/projects${qs}`, { cache: 'no-store' }).catch(() => null),
+          fetch(`/api/assets${qs}`, { cache: 'no-store' }).catch(() => null),
+          fetch('/api/campaigns', { cache: 'no-store' }).catch(() => null),
+          fetch(`/api/calendar/posts${postQs}`, { cache: 'no-store' }).catch(() => null),
+          fetch(`/api/calendar/plans${qs}`, { cache: 'no-store' }).catch(() => null),
+          fetch(`/api/calendar/reminders${qs}`, { cache: 'no-store' }).catch(() => null),
+        ]);
 
       if (calRes && calRes.ok) {
         const cj = await calRes.json().catch(() => ({}));
         setMilestones(Array.isArray(cj.data) ? cj.data : []);
       } else if (calRes && calRes.status >= 500) {
         setLoadError(`Calendar deadlines unavailable (${calRes.status}).`);
+      }
+
+      if (postsRes && postsRes.ok) {
+        const pj = await postsRes.json().catch(() => ({}));
+        setLocalPosts(Array.isArray(pj.data) ? pj.data : []);
+      } else if (postsRes && postsRes.status >= 400 && postsRes.status !== 401) {
+        setLoadError(`Failed to load scheduled posts (HTTP ${postsRes.status}).`);
+      }
+
+      if (plansRes && plansRes.ok) {
+        const plj = await plansRes.json().catch(() => ({}));
+        setPlannerItems(Array.isArray(plj.data) ? plj.data : []);
+      }
+
+      if (remRes && remRes.ok) {
+        const rj = await remRes.json().catch(() => ({}));
+        setReminders(Array.isArray(rj.data) ? rj.data : []);
       }
 
       if (chanRes && chanRes.ok) {
@@ -243,61 +266,263 @@ export default function CalendarAndPublishPage() {
       p.scheduledDate < todayKey,
   ).length;
 
-  const handleSavePosts = (posts: LocalPostItem[]) => {
-    setLocalPosts((prev) => {
-      const updated = [...prev];
-      posts.forEach((np) => {
-        const idx = updated.findIndex((x) => x.id === np.id);
-        if (idx >= 0) updated[idx] = np;
-        else updated.unshift(np);
+  const toPostApiPayload = (p: LocalPostItem) => ({
+    workspaceId: p.workspaceId || workspaceId || undefined,
+    title: p.title,
+    platform: p.platform,
+    socialAccountId: p.socialAccountId || undefined,
+    socialAccountName: p.socialAccountName || '',
+    contentSourceType: p.contentSourceType,
+    projectId: p.projectId || undefined,
+    projectTitle: p.projectTitle || '',
+    campaignId: p.campaignId || undefined,
+    campaignTitle: p.campaignTitle || '',
+    productId: p.productId || undefined,
+    productTitle: p.productTitle || '',
+    affiliateLink: p.affiliateLink || '',
+    assetId: p.assetId || undefined,
+    mediaUrl: p.mediaUrl || '',
+    mediaType: p.mediaType || 'none',
+    aspectRatio: p.aspectRatio || '',
+    caption: p.caption || '',
+    description: p.description || '',
+    hashtags: p.hashtags || '',
+    mentions: p.mentions || '',
+    cta: p.cta || '',
+    disclosure: p.disclosure || '',
+    aiDisclosure: Boolean(p.aiDisclosure),
+    scheduledDate: p.scheduledDate,
+    scheduledTime: p.scheduledTime,
+    timezone: p.timezone || timezone || 'UTC',
+    status: p.status,
+    priority: p.priority,
+    notes: p.notes || '',
+    publishedUrl: p.publishedUrl || '',
+    publishedAt: p.publishedAt || null,
+    overrides: p.overrides || [],
+  });
+
+  const handleSavePosts = async (posts: LocalPostItem[]) => {
+    setActionMsg(null);
+    const isEditingExisting = Boolean(editingPost && posts.length === 1 && posts[0].id === editingPost.id);
+    if (isEditingExisting) {
+      const target = posts[0];
+      const res = await fetch(`/api/calendar/posts/${encodeURIComponent(target.id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(toPostApiPayload(target)),
       });
-      return updated;
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.data) {
+        setLocalPosts((prev) => prev.map((x) => (x.id === target.id ? json.data : x)));
+        setActionMsg({ type: 'ok', text: `Updated "${json.data.title}".` });
+      } else {
+        setActionMsg({ type: 'err', text: json.error || 'Failed to update scheduled post.' });
+      }
+      return;
+    }
+
+    const body =
+      posts.length > 1
+        ? { items: posts.map(toPostApiPayload) }
+        : toPostApiPayload(posts[0]);
+    const res = await fetch('/api/calendar/posts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
     });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.data) {
+      const createdList: LocalPostItem[] = Array.isArray(json.data) ? json.data : [json.data];
+      setLocalPosts((prev) => [...createdList, ...prev]);
+      setActionMsg({
+        type: 'ok',
+        text: `Saved ${createdList.length} post${createdList.length > 1 ? 's' : ''} to calendar.`,
+      });
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to save scheduled post.' });
+    }
   };
 
-  const handleDuplicatePost = (post: LocalPostItem) => {
-    const copy: LocalPostItem = {
+  const handleBulkAddPosts = async (created: LocalPostItem[]) => {
+    if (created.length === 0) return;
+    const res = await fetch('/api/calendar/posts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: created.map(toPostApiPayload) }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && Array.isArray(json.data)) {
+      setLocalPosts((prev) => [...json.data, ...prev]);
+      setActionMsg({ type: 'ok', text: `Bulk scheduled ${json.data.length} posts to MongoDB.` });
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Bulk schedule failed.' });
+    }
+  };
+
+  const handleDuplicatePost = async (post: LocalPostItem) => {
+    const copyPayload = toPostApiPayload({
       ...post,
-      id: `post-${Date.now()}-copy`,
-      title: `${post.title} (Copy)`,
+      title: `${post.title} (Copy)`.slice(0, 200),
       status: 'Draft',
-      publishedUrl: undefined,
-      publishedAt: undefined,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    setLocalPosts((prev) => [copy, ...prev]);
+      publishedUrl: '',
+      publishedAt: '',
+    });
+    const res = await fetch('/api/calendar/posts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(copyPayload),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.data) {
+      setLocalPosts((prev) => [json.data, ...prev]);
+      setActionMsg({ type: 'ok', text: `Duplicated "${post.title}" as Draft.` });
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to duplicate post.' });
+    }
   };
 
-  const handleReschedulePost = (postId: string, newDate: string, newTime?: string) => {
-    setLocalPosts((prev) =>
-      prev.map((p) => {
-        if (p.id !== postId || p.status === 'Manually Published — User-Reported') return p;
-        return {
-          ...p,
-          scheduledDate: newDate,
-          scheduledTime: newTime || p.scheduledTime,
-          updatedAt: new Date().toISOString(),
-        };
+  const handleReschedulePost = async (postId: string, newDate: string, newTime?: string) => {
+    const existing = localPosts.find((p) => p.id === postId);
+    if (!existing || existing.status === 'Manually Published — User-Reported') return;
+    const res = await fetch(`/api/calendar/posts/${encodeURIComponent(postId)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        scheduledDate: newDate,
+        ...(newTime ? { scheduledTime: newTime } : {}),
       }),
-    );
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.data) {
+      setLocalPosts((prev) => prev.map((p) => (p.id === postId ? json.data : p)));
+      setActionMsg({ type: 'ok', text: `Rescheduled to ${newDate}.` });
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to reschedule post.' });
+    }
   };
 
-  const handleMarkManuallyPublished = (postId: string, publishedUrl: string) => {
-    setLocalPosts((prev) =>
-      prev.map((p) =>
-        p.id === postId
-          ? {
-              ...p,
-              status: 'Manually Published — User-Reported',
-              publishedUrl,
-              publishedAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            }
-          : p,
-      ),
-    );
-    setSelectedEvent(null);
+  const handleMarkManuallyPublished = async (postId: string, publishedUrl: string) => {
+    const res = await fetch(`/api/calendar/posts/${encodeURIComponent(postId)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        status: 'Manually Published — User-Reported',
+        publishedUrl,
+        publishedAt: new Date().toISOString(),
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.data) {
+      setLocalPosts((prev) => prev.map((p) => (p.id === postId ? json.data : p)));
+      setSelectedEvent(null);
+      setActionMsg({ type: 'ok', text: 'Marked as Manually Published (User-Reported).' });
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to update post status.' });
+    }
+  };
+
+  const handleDeleteOrCancelPost = async (postId: string) => {
+    const res = await fetch(`/api/calendar/posts/${encodeURIComponent(postId)}?mode=hard`, {
+      method: 'DELETE',
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok) {
+      setLocalPosts((prev) => prev.filter((p) => p.id !== postId));
+      setActionMsg({ type: 'ok', text: 'Scheduled post removed.' });
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to remove post.' });
+    }
+  };
+
+  const handleAddPlannerItem = async (item: PlannerItem) => {
+    const res = await fetch('/api/calendar/plans', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        workspaceId: item.workspaceId || workspaceId || undefined,
+        title: item.title,
+        category: item.category,
+        format: item.format,
+        platform: item.platform,
+        targetDate: item.targetDate,
+        status: item.status,
+        priority: item.priority,
+        projectId: item.projectId || undefined,
+        campaignId: item.campaignId || undefined,
+        productId: item.productId || undefined,
+        notes: item.notes || '',
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.data) {
+      setPlannerItems((prev) => [json.data, ...prev]);
+      setActionMsg({ type: 'ok', text: `Added plan "${json.data.title}".` });
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to save content plan.' });
+    }
+  };
+
+  const handleUpdatePlannerStatus = async (id: string, status: PlannerItem['status']) => {
+    const res = await fetch(`/api/calendar/plans/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.data) {
+      setPlannerItems((prev) => prev.map((i) => (i.id === id ? json.data : i)));
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to update plan status.' });
+    }
+  };
+
+  const handleDeletePlannerItem = async (id: string) => {
+    const res = await fetch(`/api/calendar/plans/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (res.ok) {
+      setPlannerItems((prev) => prev.filter((i) => i.id !== id));
+    } else {
+      setActionMsg({ type: 'err', text: 'Failed to delete content plan.' });
+    }
+  };
+
+  const handleAddReminder = async (r: PlanningReminder) => {
+    const res = await fetch('/api/calendar/reminders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        workspaceId: workspaceId || undefined,
+        title: r.title,
+        dueDate: r.dueDate,
+        dueTime: r.dueTime,
+        module: r.module,
+        priority: r.priority,
+        completed: r.completed,
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.data) {
+      setReminders((prev) => [json.data, ...prev]);
+      setActionMsg({ type: 'ok', text: 'Reminder saved.' });
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to save reminder.' });
+    }
+  };
+
+  const handleToggleReminder = async (id: string) => {
+    const target = reminders.find((r) => r.id === id);
+    if (!target) return;
+    const res = await fetch(`/api/calendar/reminders/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ completed: !target.completed }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.data) {
+      setReminders((prev) => prev.map((r) => (r.id === id ? json.data : r)));
+    } else {
+      setActionMsg({ type: 'err', text: json.error || 'Failed to update reminder.' });
+    }
   };
 
   return (
@@ -600,7 +825,7 @@ export default function CalendarAndPublishPage() {
             setShowComposer(true);
           }}
           onDuplicatePost={handleDuplicatePost}
-          onDeletePost={(id) => setLocalPosts((prev) => prev.filter((p) => p.id !== id))}
+          onDeletePost={handleDeleteOrCancelPost}
         />
       )}
 
@@ -608,11 +833,9 @@ export default function CalendarAndPublishPage() {
         <ContentPlannerView
           items={plannerItems}
           todayKey={todayKey}
-          onAddItem={(item) => setPlannerItems((prev) => [item, ...prev])}
-          onUpdateStatus={(id, status) =>
-            setPlannerItems((prev) => prev.map((i) => (i.id === id ? { ...i, status } : i)))
-          }
-          onDeleteItem={(id) => setPlannerItems((prev) => prev.filter((i) => i.id !== id))}
+          onAddItem={handleAddPlannerItem}
+          onUpdateStatus={handleUpdatePlannerStatus}
+          onDeleteItem={handleDeletePlannerItem}
         />
       )}
 
@@ -624,7 +847,7 @@ export default function CalendarAndPublishPage() {
             setShowComposer(true);
           }}
           onDuplicatePost={handleDuplicatePost}
-          onDeletePost={(id) => setLocalPosts((prev) => prev.filter((p) => p.id !== id))}
+          onDeletePost={handleDeleteOrCancelPost}
         />
       )}
 
@@ -641,16 +864,27 @@ export default function CalendarAndPublishPage() {
           reminders={reminders}
           todayKey={todayKey}
           preferredTimes={preferredTimes}
-          onAddReminder={(r) => setReminders((prev) => [r, ...prev])}
-          onToggleReminder={(id) =>
-            setReminders((prev) =>
-              prev.map((r) => (r.id === id ? { ...r, completed: !r.completed } : r)),
-            )
-          }
+          onAddReminder={handleAddReminder}
+          onToggleReminder={handleToggleReminder}
           onAddPreferredTime={(t) =>
             setPreferredTimes((prev) => (prev.includes(t) ? prev : [...prev, t]))
           }
         />
+      )}
+
+      {actionMsg && (
+        <div
+          className={`fixed bottom-4 right-4 z-50 rounded-xl border px-4 py-2.5 text-xs shadow-lg flex items-center gap-3 ${
+            actionMsg.type === 'ok'
+              ? 'border-emerald-500/40 bg-[#121215] text-emerald-200'
+              : 'border-rose-500/40 bg-[#121215] text-rose-200'
+          }`}
+        >
+          <span>{actionMsg.text}</span>
+          <button type="button" onClick={() => setActionMsg(null)} className="underline">
+            Dismiss
+          </button>
+        </div>
       )}
 
       {/* Modals & Drawers */}
@@ -680,7 +914,7 @@ export default function CalendarAndPublishPage() {
         projects={projects}
         existingPosts={localPosts}
         onClose={() => setShowBulkModal(false)}
-        onAddPosts={(created) => setLocalPosts((prev) => [...created, ...prev])}
+        onAddPosts={handleBulkAddPosts}
       />
 
       <EventDetailDrawer
@@ -693,7 +927,7 @@ export default function CalendarAndPublishPage() {
         onDuplicatePost={handleDuplicatePost}
         onReschedulePost={(id, date, time) => handleReschedulePost(id, date, time)}
         onMarkManuallyPublished={handleMarkManuallyPublished}
-        onCancelOrDeletePost={(id) => setLocalPosts((prev) => prev.filter((p) => p.id !== id))}
+        onCancelOrDeletePost={handleDeleteOrCancelPost}
       />
     </div>
   );
