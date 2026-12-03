@@ -17,6 +17,7 @@ export async function GET() {
     const staleThreshold = new Date(Date.now() - 30_000);
     const [workers, activeHeavyJobs, queuedCount] = await Promise.all([
       WorkerStatus.find({ lastSeenAt: { $gte: staleThreshold }, status: { $ne: 'stopped' } })
+        .select('status lastSeenAt -_id')
         .sort({ lastSeenAt: -1 })
         .limit(10),
       Job.countDocuments({

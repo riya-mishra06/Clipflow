@@ -53,6 +53,8 @@ export async function revokeSessionToken(token: string): Promise<void> {
   );
 }
 
+export const DEV_LOCAL_USER_ID = '000000000000000000000001';
+
 export async function getCurrentUser(): Promise<TokenPayload | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
@@ -60,8 +62,14 @@ export async function getCurrentUser(): Promise<TokenPayload | null> {
   const payload = verifySessionToken(token);
   if (!payload) return null;
 
-  if (process.env.NODE_ENV === 'development' && payload.userId === 'dev-local-user') {
-    return payload;
+  if (
+    process.env.NODE_ENV === 'development' &&
+    (payload.userId === 'dev-local-user' || payload.userId === DEV_LOCAL_USER_ID)
+  ) {
+    return {
+      ...payload,
+      userId: DEV_LOCAL_USER_ID,
+    };
   }
 
   await connectDB();

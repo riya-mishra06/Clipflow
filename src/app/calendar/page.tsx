@@ -1,192 +1,700 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   Calendar as CalendarIcon,
+  Plus,
+  CalendarPlus,
+  Users,
+  RefreshCw,
+  Layers,
+  Search,
+  RotateCcw,
+  AlertCircle,
   Clock,
-  ArrowUpRight,
-  Loader2,
-  Folder,
-  Compass
+  ListChecks,
+  FileText,
+  History,
+  Bell,
 } from 'lucide-react';
+import CalendarGridViews, { type UnifiedCalendarEvent } from './CalendarGridViews';
+import PostComposerModal from './PostComposerModal';
+import BulkScheduleModal from './BulkScheduleModal';
+import EventDetailDrawer from './EventDetailDrawer';
+import {
+  PublishingQueueView,
+  ContentPlannerView,
+  DraftsManagerView,
+  PublishingHistoryView,
+  DeadlinesAndRemindersView,
+} from './CalendarWorkflowTabs';
+import {
+  type CalendarTab,
+  type CalendarViewMode,
+  type ApiDeadlineMilestone,
+  type SocialChannelRecord,
+  type LocalPostItem,
+  type PlannerItem,
+  type PlanningReminder,
+  type WorkspaceOption,
+  type ProjectOption,
+  type AssetOption,
+  type CampaignOption,
+  PLATFORM_CAPABILITIES,
+  VERIFIED_ROUTES,
+  formatDateKeyInTimezone,
+} from './calendarConstants';
 
-interface MilestoneItem {
-  id: string;
-  kind: 'project' | 'campaign';
-  title: string;
-  subtitle: string;
-  dueDate: string;
-  daysLeft: number;
-  urgency: 'urgent' | 'soon' | 'upcoming';
-  href: string;
-}
-
-export default function CalendarPage() {
-  const [milestones, setMilestones] = useState<MilestoneItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<'all' | 'project' | 'campaign'>('all');
-
-  const currentMonthLabel = new Date().toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-  });
-
-  useEffect(() => {
-    async function loadSchedule() {
-      setLoading(true);
-      try {
-        const res = await fetch('/api/calendar', { cache: 'no-store' });
-        if (res.ok) {
-          const json = await res.json();
-          setMilestones(json.data || []);
-        }
-      } catch (err) {
-        console.error('Failed to load calendar:', err);
-      } finally {
-        setLoading(false);
-      }
+export default function CalendarAndPublishPage() {
+  const [activeTab, setActiveTab] = useState<CalendarTab>('calendar');
+  const [viewMode, setViewMode] = useState<CalendarViewMode>('month');
+  const [timezone, setTimezone] = useState<string>(() => {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    } catch {
+      return 'UTC';
     }
-    loadSchedule();
+  });
+  const [anchorDateKey, setAnchorDateKey] = useState<string>(() =>
+    formatDateKeyInTimezone(new Date(), 'UTC'),
+  );
+
+  // Filters
+  const [searchQuery, setSearchQuery] = useState('');
+  const [platformFilter, setPlatformFilter] = useState('All');
+  const [statusFilter, setStatusFilter] = useState('All');
+  const [showDeadlines, setShowDeadlines] = useState(true);
+
+  // Loaded Backend Data
+  const [workspaces, setWorkspaces] = useState<WorkspaceOption[]>([]);
+  const [workspaceId, setWorkspaceId] = useState('');
+  const [milestones, setMilestones] = useState<ApiDeadlineMilestone[]>([]);
+  const [channels, setChannels] = useState<SocialChannelRecord[]>([]);
+  const [projects, setProjects] = useState<ProjectOption[]>([]);
+  const [assets, setAssets] = useState<AssetOption[]>([]);
+  const [campaigns, setCampaigns] = useState<CampaignOption[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  // Shared Session State across all 6 tabs
+  const [localPosts, setLocalPosts] = useState<LocalPostItem[]>([]);
+  const [plannerItems, setPlannerItems] = useState<PlannerItem[]>([]);
+  const [reminders, setReminders] = useState<PlanningReminder[]>([]);
+  const [preferredTimes, setPreferredTimes] = useState<string[]>(['18:00', '20:30']);
+
+  // Modals & Drawers
+  const [showComposer, setShowComposer] = useState(false);
+  const [composerInitialDate, setComposerInitialDate] = useState(() =>
+    formatDateKeyInTimezone(new Date(), 'UTC'),
+  );
+  const [editingPost, setEditingPost] = useState<LocalPostItem | null>(null);
+  const [showBulkModal, setShowBulkModal] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState<UnifiedCalendarEvent | null>(null);
+
+  const todayKey = formatDateKeyInTimezone(new Date(), timezone);
+
+  const loadCalendarData = useCallback(async (wsId: string) => {
+    setLoading(true);
+    setLoadError(null);
+    const qs = wsId ? `?workspaceId=${encodeURIComponent(wsId)}` : '';
+    try {
+      const [calRes, chanRes, projRes, assetRes, campRes] = await Promise.all([
+        fetch('/api/calendar', { cache: 'no-store' }).catch(() => null),
+        fetch('/api/channels', { cache: 'no-store' }).catch(() => null),
+        fetch(`/api/projects${qs}`, { cache: 'no-store' }).catch(() => null),
+        fetch(`/api/assets${qs}`, { cache: 'no-store' }).catch(() => null),
+        fetch('/api/campaigns', { cache: 'no-store' }).catch(() => null),
+      ]);
+
+      if (calRes && calRes.ok) {
+        const cj = await calRes.json().catch(() => ({}));
+        setMilestones(Array.isArray(cj.data) ? cj.data : []);
+      } else if (calRes && calRes.status >= 500) {
+        setLoadError(`Calendar deadlines unavailable (${calRes.status}).`);
+      }
+
+      if (chanRes && chanRes.ok) {
+        const chj = await chanRes.json().catch(() => ({}));
+        setChannels(Array.isArray(chj.data) ? chj.data : []);
+      }
+      if (projRes && projRes.ok) {
+        const pj = await projRes.json().catch(() => ({}));
+        setProjects(Array.isArray(pj.data) ? pj.data : Array.isArray(pj) ? pj : []);
+      }
+      if (assetRes && assetRes.ok) {
+        const aj = await assetRes.json().catch(() => ({}));
+        setAssets(Array.isArray(aj.data) ? aj.data : []);
+      }
+      if (campRes && campRes.ok) {
+        const cpj = await campRes.json().catch(() => ({}));
+        setCampaigns(Array.isArray(cpj.data) ? cpj.data : []);
+      }
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const filtered = useMemo(() => {
-    if (filter === 'all') return milestones;
-    return milestones.filter((m) => m.kind === filter);
-  }, [milestones, filter]);
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve().then(async () => {
+      if (cancelled) return;
+      let firstWs = '';
+      try {
+        const wsRes = await fetch('/api/workspaces');
+        if (wsRes.ok && !cancelled) {
+          const wsJson = await wsRes.json();
+          const list: WorkspaceOption[] = Array.isArray(wsJson.data)
+            ? wsJson.data
+            : Array.isArray(wsJson)
+              ? wsJson
+              : [];
+          setWorkspaces(list);
+          firstWs = list[0]?._id || '';
+          setWorkspaceId(firstWs);
+        }
+      } catch {
+        // Optional workspace fetch
+      }
+      if (!cancelled) {
+        const tzToday = formatDateKeyInTimezone(new Date(), timezone);
+        setAnchorDateKey(tzToday);
+        setComposerInitialDate(tzToday);
+        await loadCalendarData(firstWs);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [loadCalendarData, timezone]);
 
-  const getUrgencyBadge = (item: MilestoneItem) => {
-    if (item.urgency === 'urgent') {
-      return (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-red-500/15 text-red-400 border border-red-500/30 font-mono">
-          Urgent • {item.daysLeft}d left
-        </span>
-      );
-    }
-    if (item.urgency === 'soon') {
-      return (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#f59e0b]/15 text-[#f59e0b] border border-[#f59e0b]/30 font-mono">
-          Due Soon • {item.daysLeft}d left
-        </span>
-      );
-    }
-    return (
-      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#6366f1]/15 text-[#818cf8] border border-[#6366f1]/30 font-mono">
-        {item.daysLeft}d left
-      </span>
+  // Unified Events for Calendar Views
+  const unifiedEvents = useMemo<UnifiedCalendarEvent[]>(() => {
+    const postEvents: UnifiedCalendarEvent[] = localPosts
+      .filter((p) => {
+        if (platformFilter !== 'All' && p.platform !== platformFilter) return false;
+        if (statusFilter !== 'All' && p.status !== statusFilter) return false;
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const hay = [p.title, p.caption, p.projectTitle, p.campaignTitle, p.platform]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .map((p) => ({
+        id: p.id,
+        sourceKind: 'local_post',
+        title: p.title,
+        dateKey: p.scheduledDate,
+        timeLabel: p.scheduledTime,
+        platformOrKind: p.platform,
+        statusLabel: p.status,
+        isDraggable: p.status !== 'Manually Published — User-Reported',
+        isPublished: p.status === 'Manually Published — User-Reported',
+        localPost: p,
+      }));
+
+    const apiEvents: UnifiedCalendarEvent[] = showDeadlines
+      ? milestones
+          .filter((m) => {
+            if (platformFilter !== 'All' || statusFilter !== 'All') return false;
+            if (searchQuery.trim()) {
+              const q = searchQuery.toLowerCase();
+              return (
+                m.title.toLowerCase().includes(q) || m.subtitle.toLowerCase().includes(q)
+              );
+            }
+            return true;
+          })
+          .map((m) => ({
+            id: `api-${m.kind}-${m.id}`,
+            sourceKind: 'api_deadline',
+            title: m.title,
+            dateKey: formatDateKeyInTimezone(new Date(m.dueDate), timezone),
+            timeLabel: 'Deadline',
+            platformOrKind: m.kind === 'campaign' ? 'Campaign Deadline' : 'Project Deadline',
+            statusLabel: `${m.daysLeft}d left`,
+            isDraggable: false,
+            isPublished: false,
+            urgency: m.urgency,
+            apiMilestone: m,
+          }))
+      : [];
+
+    return [...postEvents, ...apiEvents];
+  }, [localPosts, milestones, showDeadlines, platformFilter, statusFilter, searchQuery, timezone]);
+
+  // KPI Counts
+  const draftCount = localPosts.filter((p) => p.status === 'Draft').length;
+  const plannedCount = localPosts.filter(
+    (p) => p.status === 'Planned' || p.status === 'Ready for Review',
+  ).length;
+  const publishedCount = localPosts.filter(
+    (p) => p.status === 'Manually Published — User-Reported',
+  ).length;
+  const readyCount = localPosts.filter((p) => p.status === 'Ready for Manual Publishing').length;
+  const overdueCount = localPosts.filter(
+    (p) =>
+      p.status !== 'Manually Published — User-Reported' &&
+      p.status !== 'Cancelled' &&
+      p.scheduledDate < todayKey,
+  ).length;
+
+  const handleSavePosts = (posts: LocalPostItem[]) => {
+    setLocalPosts((prev) => {
+      const updated = [...prev];
+      posts.forEach((np) => {
+        const idx = updated.findIndex((x) => x.id === np.id);
+        if (idx >= 0) updated[idx] = np;
+        else updated.unshift(np);
+      });
+      return updated;
+    });
+  };
+
+  const handleDuplicatePost = (post: LocalPostItem) => {
+    const copy: LocalPostItem = {
+      ...post,
+      id: `post-${Date.now()}-copy`,
+      title: `${post.title} (Copy)`,
+      status: 'Draft',
+      publishedUrl: undefined,
+      publishedAt: undefined,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    setLocalPosts((prev) => [copy, ...prev]);
+  };
+
+  const handleReschedulePost = (postId: string, newDate: string, newTime?: string) => {
+    setLocalPosts((prev) =>
+      prev.map((p) => {
+        if (p.id !== postId || p.status === 'Manually Published — User-Reported') return p;
+        return {
+          ...p,
+          scheduledDate: newDate,
+          scheduledTime: newTime || p.scheduledTime,
+          updatedAt: new Date().toISOString(),
+        };
+      }),
     );
   };
 
-  return (
-    <div className="flex-1 flex flex-col min-w-0">
-      <main className="flex-1 max-w-5xl mx-auto w-full px-6 py-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-headline">
-              Production Schedule & Deadlines
-            </h1>
-            <p className="text-xs text-[#a1a1aa] mt-1">
-              Chronological tracking for your active project cutoffs and open bounty submission windows.
-            </p>
-          </div>
+  const handleMarkManuallyPublished = (postId: string, publishedUrl: string) => {
+    setLocalPosts((prev) =>
+      prev.map((p) =>
+        p.id === postId
+          ? {
+              ...p,
+              status: 'Manually Published — User-Reported',
+              publishedUrl,
+              publishedAt: new Date().toISOString(),
+              updatedAt: new Date().toISOString(),
+            }
+          : p,
+      ),
+    );
+    setSelectedEvent(null);
+  };
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#121215] border border-white/[0.08] text-xs font-mono text-white self-start sm:self-auto">
-            <CalendarIcon className="w-3.5 h-3.5 text-[#818cf8]" />
-            <span>{currentMonthLabel}</span>
+  return (
+    <div className="min-h-screen bg-[#0c0e13] text-zinc-100 p-4 sm:p-6 space-y-6">
+      {/* Header */}
+      <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-violet-600/20 border border-violet-500/40 flex items-center justify-center">
+            <CalendarIcon className="w-5 h-5 text-violet-400" />
+          </div>
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Calendar &amp; Publish
+            </h1>
+            <p className="text-xs sm:text-sm text-zinc-400">
+              Plan, schedule, publish and manage your content across platforms.
+            </p>
           </div>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="p-2.5 rounded-xl bg-[#121215] border border-white/[0.08] flex items-center gap-2">
-          {(
-            [
-              { id: 'all', label: 'All Deadlines' },
-              { id: 'project', label: 'My Projects' },
-              { id: 'campaign', label: 'Open Bounties' },
-            ] as const
-          ).map((tab) => (
+        <div className="flex flex-wrap items-center gap-2">
+          {workspaces.length > 0 && (
+            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#121215] px-3 py-1.5">
+              <Layers className="w-3.5 h-3.5 text-violet-400" />
+              <select
+                aria-label="Workspace context"
+                value={workspaceId}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setWorkspaceId(next);
+                  Promise.resolve().then(() => loadCalendarData(next));
+                }}
+                className="bg-transparent text-xs text-zinc-200 focus:outline-none"
+              >
+                {workspaces.map((ws) => (
+                  <option key={ws._id} value={ws._id} className="bg-[#121215]">
+                    {ws.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              setEditingPost(null);
+              setComposerInitialDate(todayKey);
+              setShowComposer(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 px-3 py-2 text-xs font-semibold text-white"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Create Post
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowBulkModal(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#121215] hover:border-violet-500/40 px-3 py-2 text-xs font-medium text-zinc-200"
+          >
+            <CalendarPlus className="w-3.5 h-3.5 text-violet-400" />
+            Bulk Schedule
+          </button>
+
+          <Link
+            href={VERIFIED_ROUTES.channels}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#121215] hover:border-violet-500/40 px-3 py-2 text-xs font-medium text-zinc-200"
+          >
+            <Users className="w-3.5 h-3.5 text-violet-400" />
+            Social Accounts ({channels.length})
+          </Link>
+
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => loadCalendarData(workspaceId)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#121215] hover:bg-white/10 disabled:opacity-50 px-3 py-2 text-xs font-medium text-zinc-200"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      {loadError && (
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200 flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{loadError}</span>
+        </div>
+      )}
+
+      {/* 6 Clickable Overview KPI Cards */}
+      <section className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab('drafts')}
+          className="text-left rounded-xl border border-white/10 bg-[#121215] hover:border-violet-500/50 p-3.5 transition"
+        >
+          <div className="text-[11px] text-zinc-400">Draft Posts</div>
+          <div className="text-xl font-bold text-white mt-1">{draftCount}</div>
+          <div className="text-[10px] text-zinc-500 mt-1">Session drafts</div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('calendar')}
+          className="text-left rounded-xl border border-white/10 bg-[#121215] hover:border-violet-500/50 p-3.5 transition"
+        >
+          <div className="text-[11px] text-zinc-400">Planned Posts</div>
+          <div className="text-xl font-bold text-white mt-1">{plannedCount}</div>
+          <div className="text-[10px] text-zinc-500 mt-1">Local schedule</div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('history')}
+          className="text-left rounded-xl border border-white/10 bg-[#121215] hover:border-violet-500/50 p-3.5 transition"
+        >
+          <div className="text-[11px] text-zinc-400">Published Posts</div>
+          <div className="text-xl font-bold text-emerald-300 mt-1">{publishedCount}</div>
+          <div className="text-[10px] text-zinc-500 mt-1">User-reported</div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('queue')}
+          className="text-left rounded-xl border border-white/10 bg-[#121215] hover:border-violet-500/50 p-3.5 transition"
+        >
+          <div className="text-[11px] text-zinc-400">Ready to Publish</div>
+          <div className="text-xl font-bold text-white mt-1">{readyCount}</div>
+          <div className="text-[10px] text-zinc-500 mt-1">Manual publishing</div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('deadlines')}
+          className="text-left rounded-xl border border-white/10 bg-[#121215] hover:border-violet-500/50 p-3.5 transition"
+        >
+          <div className="text-[11px] text-zinc-400">Upcoming Deadlines</div>
+          <div className="text-xl font-bold text-amber-300 mt-1">
+            {loading ? '—' : milestones.length}
+          </div>
+          <div className="text-[10px] text-zinc-500 mt-1">From /api/calendar</div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('queue')}
+          className="text-left rounded-xl border border-white/10 bg-[#121215] hover:border-violet-500/50 p-3.5 transition"
+        >
+          <div className="text-[11px] text-zinc-400">Action Required</div>
+          <div className="text-xl font-bold text-rose-300 mt-1">{overdueCount}</div>
+          <div className="text-[10px] text-zinc-500 mt-1">Past target date</div>
+        </button>
+      </section>
+
+      {/* 6 Internal Tabs */}
+      <nav className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3">
+        {(
+          [
+            { id: 'calendar', label: 'Content Calendar', icon: CalendarIcon },
+            { id: 'queue', label: 'Publishing Queue', icon: Clock },
+            { id: 'planner', label: 'Content Planner', icon: ListChecks },
+            { id: 'drafts', label: 'Drafts', icon: FileText },
+            { id: 'history', label: 'Publishing History', icon: History },
+            { id: 'deadlines', label: 'Deadlines & Reminders', icon: Bell },
+          ] as const
+        ).map((tab) => {
+          const Icon = tab.icon;
+          const active = activeTab === tab.id;
+          return (
             <button
               key={tab.id}
-              onClick={() => setFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                filter === tab.id
-                  ? 'bg-white/[0.1] text-white font-semibold border border-white/[0.12]'
-                  : 'text-[#71717a] hover:text-white'
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition ${
+                active
+                  ? 'bg-violet-600 text-white'
+                  : 'bg-[#121215] text-zinc-300 border border-white/10 hover:bg-white/5'
               }`}
             >
+              <Icon className="w-4 h-4" />
               {tab.label}
             </button>
-          ))}
-        </div>
+          );
+        })}
+      </nav>
 
-        {loading ? (
-          <div className="py-24 text-center rounded-xl bg-[#121215] border border-white/[0.08] flex flex-col items-center justify-center space-y-3">
-            <Loader2 className="w-7 h-7 text-[#6366f1] animate-spin" />
-            <div className="text-xs text-[#71717a] font-mono">Syncing Production Schedule...</div>
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="py-24 text-center rounded-xl bg-[#121215] border border-white/[0.08] space-y-3 px-4">
-            <CalendarIcon className="w-10 h-10 text-[#71717a] mx-auto opacity-30 stroke-[1.5]" />
-            <div className="text-sm font-semibold text-white">No scheduled deadlines</div>
-            <p className="text-xs text-[#71717a] max-w-sm mx-auto leading-relaxed">
-              When you start cutting projects or import campaigns, their deadlines will automatically populate here.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {filtered.map((item) => {
-              const dateObj = new Date(item.dueDate);
-              const monthShort = dateObj.toLocaleDateString('en-US', { month: 'short' });
-              const dayNum = dateObj.getDate();
+      {/* TAB 1: CONTENT CALENDAR */}
+      {activeTab === 'calendar' && (
+        <div className="space-y-4">
+          {/* Universal Filter Bar */}
+          <div className="rounded-xl border border-white/10 bg-[#121215] p-3 flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search calendar by title, caption, project, or campaign..."
+                className="w-full rounded-lg bg-[#1a1b21] border border-white/10 pl-9 pr-3 py-1.5 text-xs text-white"
+              />
+            </div>
 
-              return (
-                <Link
-                  key={`${item.kind}-${item.id}`}
-                  href={item.href}
-                  className="rounded-xl bg-[#121215] border border-white/[0.08] hover:border-white/[0.2] transition-all p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group block"
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Platform filter"
+                value={platformFilter}
+                onChange={(e) => setPlatformFilter(e.target.value)}
+                className="rounded-lg bg-[#1a1b21] border border-white/10 px-2.5 py-1.5 text-xs text-zinc-200"
+              >
+                <option value="All">All Platforms</option>
+                {PLATFORM_CAPABILITIES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.id}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Status filter"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="rounded-lg bg-[#1a1b21] border border-white/10 px-2.5 py-1.5 text-xs text-zinc-200"
+              >
+                <option value="All">All Statuses</option>
+                <option value="Draft">Draft</option>
+                <option value="Planned">Planned</option>
+                <option value="Ready for Manual Publishing">Ready for Manual Publishing</option>
+                <option value="Manually Published — User-Reported">Manually Published</option>
+              </select>
+
+              <label className="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer px-2">
+                <input
+                  type="checkbox"
+                  checked={showDeadlines}
+                  onChange={(e) => setShowDeadlines(e.target.checked)}
+                  className="rounded border-zinc-500 text-violet-600"
+                />
+                Show API Deadlines
+              </label>
+
+              {(searchQuery || platformFilter !== 'All' || statusFilter !== 'All') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setPlatformFilter('All');
+                    setStatusFilter('All');
+                  }}
+                  className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white"
                 >
-                  <div className="flex items-center gap-4 min-w-0">
-                    {/* Date Box */}
-                    <div className="w-12 h-12 rounded-xl bg-[#09090b] border border-white/[0.08] flex flex-col items-center justify-center shrink-0">
-                      <span className="text-[10px] font-mono uppercase text-[#818cf8] font-bold leading-none">
-                        {monthShort}
-                      </span>
-                      <span className="text-base font-extrabold text-white font-mono mt-0.5 leading-none">
-                        {dayNum}
-                      </span>
-                    </div>
-
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/[0.04] text-[#a1a1aa] border border-white/[0.06]">
-                          {item.kind === 'project' ? (
-                            <Folder className="w-3 h-3 text-[#10b981]" />
-                          ) : (
-                            <Compass className="w-3 h-3 text-[#818cf8]" />
-                          )}
-                          <span>{item.kind}</span>
-                        </span>
-                        {getUrgencyBadge(item)}
-                      </div>
-
-                      <h3 className="text-sm font-bold text-white group-hover:text-[#818cf8] transition-colors truncate">
-                        {item.title}
-                      </h3>
-                      <div className="text-xs text-[#71717a] truncate">{item.subtitle}</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#a1a1aa] group-hover:text-white shrink-0">
-                    <Clock className="w-3.5 h-3.5 text-[#71717a]" />
-                    <span>{dateObj.toLocaleDateString()}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </div>
-                </Link>
-              );
-            })}
+                  <RotateCcw className="w-3 h-3" />
+                  Clear
+                </button>
+              )}
+            </div>
           </div>
-        )}
-      </main>
+
+          <CalendarGridViews
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+            anchorDateKey={anchorDateKey}
+            onAnchorDateChange={setAnchorDateKey}
+            timezone={timezone}
+            onTimezoneChange={setTimezone}
+            events={unifiedEvents}
+            onClickEmptyDate={(dateKey) => {
+              setEditingPost(null);
+              setComposerInitialDate(dateKey);
+              setShowComposer(true);
+            }}
+            onSelectEvent={(ev) => setSelectedEvent(ev)}
+            onRescheduleLocalPost={(id, newDate) => handleReschedulePost(id, newDate)}
+          />
+        </div>
+      )}
+
+      {activeTab === 'queue' && (
+        <PublishingQueueView
+          posts={localPosts}
+          todayKey={todayKey}
+          onInspectPost={(p) =>
+            setSelectedEvent({
+              id: p.id,
+              sourceKind: 'local_post',
+              title: p.title,
+              dateKey: p.scheduledDate,
+              timeLabel: p.scheduledTime,
+              platformOrKind: p.platform,
+              statusLabel: p.status,
+              isDraggable: true,
+              isPublished: false,
+              localPost: p,
+            })
+          }
+          onEditPost={(p) => {
+            setEditingPost(p);
+            setShowComposer(true);
+          }}
+          onDuplicatePost={handleDuplicatePost}
+          onDeletePost={(id) => setLocalPosts((prev) => prev.filter((p) => p.id !== id))}
+        />
+      )}
+
+      {activeTab === 'planner' && (
+        <ContentPlannerView
+          items={plannerItems}
+          todayKey={todayKey}
+          onAddItem={(item) => setPlannerItems((prev) => [item, ...prev])}
+          onUpdateStatus={(id, status) =>
+            setPlannerItems((prev) => prev.map((i) => (i.id === id ? { ...i, status } : i)))
+          }
+          onDeleteItem={(id) => setPlannerItems((prev) => prev.filter((i) => i.id !== id))}
+        />
+      )}
+
+      {activeTab === 'drafts' && (
+        <DraftsManagerView
+          posts={localPosts}
+          onEditPost={(p) => {
+            setEditingPost(p);
+            setShowComposer(true);
+          }}
+          onDuplicatePost={handleDuplicatePost}
+          onDeletePost={(id) => setLocalPosts((prev) => prev.filter((p) => p.id !== id))}
+        />
+      )}
+
+      {activeTab === 'history' && (
+        <PublishingHistoryView
+          posts={localPosts}
+          onDuplicatePost={handleDuplicatePost}
+        />
+      )}
+
+      {activeTab === 'deadlines' && (
+        <DeadlinesAndRemindersView
+          milestones={milestones}
+          reminders={reminders}
+          todayKey={todayKey}
+          preferredTimes={preferredTimes}
+          onAddReminder={(r) => setReminders((prev) => [r, ...prev])}
+          onToggleReminder={(id) =>
+            setReminders((prev) =>
+              prev.map((r) => (r.id === id ? { ...r, completed: !r.completed } : r)),
+            )
+          }
+          onAddPreferredTime={(t) =>
+            setPreferredTimes((prev) => (prev.includes(t) ? prev : [...prev, t]))
+          }
+        />
+      )}
+
+      {/* Modals & Drawers */}
+      <PostComposerModal
+        key={`${showComposer}-${editingPost?.id || composerInitialDate}`}
+        open={showComposer}
+        initialDateKey={composerInitialDate}
+        timezone={timezone}
+        workspaceId={workspaceId}
+        channels={channels}
+        projects={projects}
+        assets={assets}
+        campaigns={campaigns}
+        editingPost={editingPost}
+        onClose={() => {
+          setShowComposer(false);
+          setEditingPost(null);
+        }}
+        onSavePosts={handleSavePosts}
+      />
+
+      <BulkScheduleModal
+        open={showBulkModal}
+        defaultDateKey={todayKey}
+        timezone={timezone}
+        workspaceId={workspaceId}
+        projects={projects}
+        existingPosts={localPosts}
+        onClose={() => setShowBulkModal(false)}
+        onAddPosts={(created) => setLocalPosts((prev) => [...created, ...prev])}
+      />
+
+      <EventDetailDrawer
+        event={selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+        onEditPost={(p) => {
+          setEditingPost(p);
+          setShowComposer(true);
+        }}
+        onDuplicatePost={handleDuplicatePost}
+        onReschedulePost={(id, date, time) => handleReschedulePost(id, date, time)}
+        onMarkManuallyPublished={handleMarkManuallyPublished}
+        onCancelOrDeletePost={(id) => setLocalPosts((prev) => prev.filter((p) => p.id !== id))}
+      />
     </div>
   );
 }

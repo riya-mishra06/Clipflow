@@ -1,164 +1,87 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import {
-  ArrowLeft,
-  Play,
-  Pause,
-  CheckCircle2,
-  Clock,
-  Download,
-  ChevronRight
-} from 'lucide-react';
+import { ArrowLeft, AlertTriangle, ExternalLink } from 'lucide-react';
+import { LEARNING_PATHS, VERIFIED_ROUTES } from '../learningConstants';
 
-interface Lesson {
-  id: string;
-  title: string;
-  duration: string;
-  completed: boolean;
-  summary: string;
-}
+export default function LearningPathStandalonePage() {
+  const params = useParams<{ id: string }>();
+  const pathId = params?.id || '';
+  const path = LEARNING_PATHS.find((p) => p.id === pathId);
 
-const LESSONS: Lesson[] = [
-  { id: 'l1', title: '01. The Biological Basis of Viewer Scrolling', duration: '12:40', completed: true, summary: 'How visual pattern interrupts reset ocular dopamine receptors in 1.5 seconds.' },
-  { id: 'l2', title: '02. Speed Ramping Transitions in Vertical 9:16', duration: '15:20', completed: false, summary: 'Keyframing 150% to 50% velocity curves seamlessly into timeline cuts.' },
-  { id: 'l3', title: '03. Audio Transient Stems & Sound Drops', duration: '18:10', completed: false, summary: 'Sidechaining sub-bass hits with dialog to retain attention through scene changes.' },
-  { id: 'l4', title: '04. Kinetic Typography Placement & Safe Zones', duration: '14:30', completed: false, summary: 'Safe zone margins avoiding TikTok icons, captions, and navigation pills.' },
-];
-
-export default function LessonDetailPage() {
-  const params = useParams();
-  const courseId = (params?.id as string) || 'course-01';
-
-  const [activeLesson, setActiveLesson] = useState(LESSONS[1]); // lesson 2 selected
-  const [isPlaying, setIsPlaying] = useState(false);
+  if (!path) {
+    return (
+      <div className="min-h-screen bg-[#0c0e13] text-zinc-100 p-6 space-y-4">
+        <Link href={VERIFIED_ROUTES.learning} className="inline-flex items-center gap-1.5 text-xs text-violet-300 hover:underline">
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to Learning Hub
+        </Link>
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 space-y-2 text-xs">
+          <div className="flex items-center gap-2 text-sm font-semibold text-rose-200">
+            <AlertTriangle className="w-4 h-4" />
+            <span>Learning Path Not Found</span>
+          </div>
+          <p className="text-zinc-300">
+            The requested learning path ID (<code className="font-mono">{pathId || 'N/A'}</code>) does not match a built-in Clipflow Learning Guide. Session-only resources are viewed inside the Learning Hub dashboard.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="flex-1 flex flex-col min-w-0">
-      {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-[#0c0c0e]/90 backdrop-blur-md border-b border-white/[0.08] px-6 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Link
-            href="/learning"
-            className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#a1a1aa] hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#6366f1]/10 text-[#818cf8]">
-                Masterclass Video Player
-              </span>
-              <span className="text-xs text-[#71717a] font-mono">{courseId}</span>
-            </div>
-            <h1 className="text-sm font-bold text-white tracking-tight">
-              The 0-3 Second Pattern Interrupt Masterclass
-            </h1>
-          </div>
+    <div className="min-h-screen bg-[#0c0e13] text-zinc-100 p-4 sm:p-6 max-w-4xl mx-auto space-y-5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href={VERIFIED_ROUTES.learning} className="inline-flex items-center gap-1.5 text-violet-300 hover:underline">
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to Learning Hub
+        </Link>
+        <Link href={path.relatedRoute} className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-200">
+          Apply in {path.relatedModuleLabel} <ExternalLink className="w-3 h-3" />
+        </Link>
+      </div>
+
+      <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-amber-200">
+        Standalone Reader Mode: Interactive lesson completion and notes are stored in session memory inside the main <Link href={VERIFIED_ROUTES.learning} className="underline text-white">Learning Hub</Link> dashboard.
+      </div>
+
+      <div className="rounded-xl border border-white/10 bg-[#121215] p-5 space-y-2">
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-violet-500/30 bg-violet-500/15 px-2.5 py-0.5 text-[10px] text-violet-200">
+            {path.sourceLabel}
+          </span>
+          <span className="text-zinc-400">{path.category} · {path.difficulty}</span>
+          <span className="text-zinc-500">{path.planningEstimateLabel}</span>
         </div>
+        <h1 className="text-xl font-bold text-white">{path.title}</h1>
+        <p className="text-zinc-300">{path.description}</p>
+        <p className="text-zinc-400"><strong>Objective:</strong> {path.objective}</p>
+      </div>
 
-        <div className="flex items-center gap-3">
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#a1a1aa] hover:text-white transition-colors">
-            <Download className="w-3.5 h-3.5" />
-            <span>Download Lesson Project Files</span>
-          </button>
-        </div>
-      </header>
-
-      {/* Main Two-Column Viewport (70% Video Player & Notes / 30% Course Curriculum Playlist) */}
-      <main className="flex-1 max-w-7xl mx-auto w-full px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column (8 cols): Large Video Player & Lesson Notes */}
-        <div className="lg:col-span-8 space-y-6">
-          <div className="rounded-xl bg-[#0c0c0e] border border-white/[0.08] overflow-hidden flex flex-col items-center justify-center p-6 relative group">
-            <div className="w-full aspect-video rounded-xl bg-gradient-to-br from-[#121215] to-[#0c0c0e] border border-white/[0.08] relative flex flex-col justify-between p-4 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80"
-                alt="Lesson Video Frame"
-                className="absolute inset-0 w-full h-full object-cover opacity-60"
-              />
-
-              <div className="z-10 flex justify-between">
-                <span className="text-[10px] px-2 py-0.5 rounded bg-black/70 text-white font-mono">
-                  Lesson 02 • 1080p 60fps Master
-                </span>
+      {path.modules.map((m) => (
+        <div key={m.id} className="rounded-xl border border-white/10 bg-[#121215] p-5 space-y-3">
+          <h2 className="text-sm font-bold text-white">{m.title}</h2>
+          {m.lessons.map((l) => (
+            <div key={l.id} className="rounded-lg border border-white/10 bg-[#0c0e13] p-4 space-y-1.5">
+              <div className="font-semibold text-white">
+                {l.title} <span className="text-[10px] text-zinc-500 font-normal">(Planning Estimate: ~{l.planningMinutes}m)</span>
               </div>
-
-              {/* Center Play Button */}
-              <div className="z-10 flex justify-center">
-                <button
-                  onClick={() => setIsPlaying(!isPlaying)}
-                  className="w-14 h-14 rounded-full bg-[#6366f1] text-white flex items-center justify-center shadow-xl hover:scale-105 transition-transform"
-                >
-                  {isPlaying ? (
-                    <Pause className="w-6 h-6 fill-current" />
-                  ) : (
-                    <Play className="w-6 h-6 fill-current ml-0.5" />
-                  )}
-                </button>
-              </div>
-
-              <div className="z-10 flex justify-between items-center text-xs text-white font-mono">
-                <span>04:12 / {activeLesson.duration}</span>
-                <span>ProRes Scrubbing Enabled</span>
-              </div>
+              <p className="text-zinc-300">{l.summary}</p>
+              <p className="text-zinc-400 leading-relaxed">{l.content}</p>
+              <div className="text-violet-200 text-[11px]"><strong>Example:</strong> {l.practicalExample}</div>
             </div>
-          </div>
-
-          {/* Lesson Synopsis */}
-          <div className="p-6 rounded-xl bg-[#121215] border border-white/[0.08] space-y-3">
-            <h2 className="text-base font-bold text-white font-headline">
-              {activeLesson.title}
-            </h2>
-            <p className="text-xs text-[#a1a1aa] leading-relaxed">
-              {activeLesson.summary}
-            </p>
-
-            <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
-              <span className="text-[#71717a]">Instructor: Alex Rivera</span>
-              <Link href="/toolkit" className="text-[#818cf8] hover:underline flex items-center gap-1">
-                <span>Use Aspect Ratio Calculator Tool</span>
-                <ChevronRight className="w-3 h-3" />
-              </Link>
-            </div>
-          </div>
+          ))}
         </div>
+      ))}
 
-        {/* Right Column (4 cols): Course Curriculum Playlist */}
-        <div className="lg:col-span-4 space-y-4">
-          <div className="p-4 rounded-xl bg-[#121215] border border-white/[0.08]">
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-3">
-              Curriculum Lessons ({LESSONS.length})
-            </h3>
-
-            <div className="space-y-2">
-              {LESSONS.map((l) => (
-                <button
-                  key={l.id}
-                  onClick={() => setActiveLesson(l)}
-                  className={`w-full p-3 rounded-lg text-left transition-all border ${
-                    activeLesson.id === l.id
-                      ? 'bg-white/[0.08] border-[#6366f1]'
-                      : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.04]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between text-xs">
-                    <span className={`font-semibold ${activeLesson.id === l.id ? 'text-white' : 'text-[#a1a1aa]'}`}>
-                      {l.title}
-                    </span>
-                    {l.completed && <CheckCircle2 className="w-3.5 h-3.5 text-[#10b981]" />}
-                  </div>
-                  <div className="text-[10px] text-[#71717a] font-mono mt-1 flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
-                    <span>{l.duration}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </main>
+      <div className="rounded-xl border border-white/10 bg-[#121215] p-5 space-y-2">
+        <h2 className="text-sm font-bold text-white">Practical Assignment: {path.exercise.title}</h2>
+        <p className="text-zinc-300">{path.exercise.instructions}</p>
+        <p className="text-zinc-400"><strong>Deliverable:</strong> {path.exercise.deliverable}</p>
+        <ul className="list-disc pl-5 text-zinc-400">
+          {path.exercise.checklist.map((c) => <li key={c}>{c}</li>)}
+        </ul>
+      </div>
     </div>
   );
 }

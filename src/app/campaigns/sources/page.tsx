@@ -1,20 +1,18 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
   Layers,
-  CheckCircle2,
-  AlertTriangle,
-  RefreshCw,
   Plus,
-  Trash2,
-  Loader2,
-  X,
+  RefreshCw,
   AlertCircle,
-  Upload
+  CheckCircle2,
+  Info,
+  Upload,
 } from 'lucide-react';
+import { VERIFIED_ROUTES } from '../campaignConstants';
 
 interface AdapterSource {
   _id: string;
@@ -27,412 +25,380 @@ interface AdapterSource {
   lastError?: string;
 }
 
+const PROVIDER_META: Record<
+  AdapterSource['provider'],
+  { label: string; badge: string; note: string }
+> = {
+  whop: {
+    label: 'Whop (Feed / Custom)',
+    badge: 'Integration Pending (Official API)',
+    note: 'Supports manual JSON or feed URL ingestion. Not official Whop OAuth marketplace sync.',
+  },
+  content_rewards: {
+    label: 'Whop Content Rewards',
+    badge: 'Whop Offering · Feed / Manual',
+    note: 'Part of Whop Content Rewards. Syncs via configured feed URL or manual JSON import.',
+  },
+  cuelinks: {
+    label: 'Cuelinks (Affiliate Network)',
+    badge: 'Affiliate Feed',
+    note: 'Affiliate offers are separate from paid content campaigns and reserved for the future Affiliates module.',
+  },
+  youtube: {
+    label: 'YouTube',
+    badge: 'Media / Reference Source',
+    note: 'YouTube video discovery is not verified paid campaign discovery.',
+  },
+  custom_json: {
+    label: 'Custom JSON Feed',
+    badge: 'Custom Feed / Manual Import',
+    note: 'Ingests structured JSON campaign items via feed URL or direct paste.',
+  },
+};
+
 const SAMPLE_JSON = `[
   {
-    "externalId": "whop-101",
-    "title": "Myntra Summer Fashion Haul Reels",
-    "brand": "Myntra Affiliate",
-    "category": "Lifestyle & Fitness",
-    "baseRate": 85,
+    "externalId": "whop-sample-1",
+    "title": "Creator Productivity App Shorts",
+    "brand": "FlowApp",
+    "category": "Tech & AI",
+    "baseRate": 100,
     "aspectRatio": "9:16",
-    "tags": ["fashion", "myntra", "ugc"]
+    "tags": ["saas", "shorts"]
   }
 ]`;
 
 export default function CampaignSourcesPage() {
   const [sources, setSources] = useState<AdapterSource[]>([]);
   const [loading, setLoading] = useState(true);
-  const [syncingId, setSyncingId] = useState<string | null>(null);
-  const [banner, setBanner] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  // Add Source Modal
-  const [showAddModal, setShowAddModal] = useState(false);
   const [name, setName] = useState('');
-  const [provider, setProvider] = useState<AdapterSource['provider']>('cuelinks');
+  const [provider, setProvider] = useState<AdapterSource['provider']>('content_rewards');
   const [feedUrl, setFeedUrl] = useState('');
   const [creating, setCreating] = useState(false);
 
-  // Bulk JSON Import / Sync Modal
-  const [syncModalSource, setSyncModalSource] = useState<AdapterSource | null>(null);
-  const [jsonInput, setJsonInput] = useState(SAMPLE_JSON);
+  const [syncingId, setSyncingId] = useState<string | null>(null);
+  const [jsonModalSourceId, setJsonModalSourceId] = useState<string | null>(null);
+  const [rawJsonInput, setRawJsonInput] = useState(SAMPLE_JSON);
 
-  useEffect(() => {
-    async function loadSources() {
-      setLoading(true);
-      try {
-        const res = await fetch('/api/campaigns/sources', { cache: 'no-store' });
-        if (res.ok) {
-          const json = await res.json();
-          setSources(json.data || []);
-        }
-      } catch (err) {
-        console.error('Failed to load sources:', err);
-      } finally {
-        setLoading(false);
+  const loadSources = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/campaigns/sources', { cache: 'no-store' });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(
+          res.status === 401
+            ? 'Authentication required to view and manage campaign sources.'
+            : json?.error || `Failed to load sources (${res.status}).`,
+        );
+        setSources([]);
+      } else {
+        setSources(Array.isArray(json.data) ? json.data : []);
       }
+    } catch {
+      setError('Network error loading campaign sources.');
+    } finally {
+      setLoading(false);
     }
-    loadSources();
   }, []);
 
-  const handleAddSource = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setCreating(true);
-    setBanner(null);
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) loadSources();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [loadSources]);
 
+  const handleCreateSource = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setNotice(null);
+    setCreating(true);
     try {
       const res = await fetch('/api/campaigns/sources', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim(), provider, feedUrl: feedUrl.trim() }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Failed to add source');
-
-      setSources((prev) => [json.data, ...prev]);
-      setShowAddModal(false);
-      setName('');
-      setFeedUrl('');
-    } catch (err: any) {
-      setBanner({ type: 'error', text: err.message });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json?.error || `Failed to add source (${res.status}).`);
+      } else {
+        setName('');
+        setFeedUrl('');
+        setNotice('Campaign source configured.');
+        await loadSources();
+      }
+    } catch {
+      setError('Network error creating campaign source.');
     } finally {
       setCreating(false);
     }
   };
 
-  const handleSyncUrl = async (source: AdapterSource) => {
-    if (!source.feedUrl) {
-      setSyncModalSource(source);
-      return;
-    }
-
-    setSyncingId(source._id);
-    setBanner(null);
+  const handleSyncSource = async (sourceId: string, rawItems?: unknown[]) => {
+    setError(null);
+    setNotice(null);
+    setSyncingId(sourceId);
     try {
       const res = await fetch('/api/campaigns/sources/sync', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sourceId: source._id }),
+        body: JSON.stringify({ sourceId, rawItems }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Sync failed');
-
-      setSources((prev) =>
-        prev.map((s) => (s._id === source._id ? json.source : s))
-      );
-      setBanner({
-        type: 'success',
-        text: `Synced ${source.name}: ${json.result.inserted} new, ${json.result.updated} updated (duplicate-free)!`,
-      });
-    } catch (err: any) {
-      setBanner({ type: 'error', text: err.message });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json?.error || `Sync failed (${res.status}).`);
+      } else {
+        setNotice(json?.message || 'Source synchronization completed.');
+        setJsonModalSourceId(null);
+        await loadSources();
+      }
+    } catch {
+      setError('Network error during source sync.');
     } finally {
       setSyncingId(null);
-    }
-  };
-
-  const handleSyncJsonPayload = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!syncModalSource) return;
-
-    setSyncingId(syncModalSource._id);
-    setBanner(null);
-    try {
-      const parsed = JSON.parse(jsonInput);
-      if (!Array.isArray(parsed)) {
-        throw new Error('JSON must be an array of campaign objects');
-      }
-
-      const res = await fetch('/api/campaigns/sources/sync', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sourceId: syncModalSource._id, rawItems: parsed }),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Import failed');
-
-      setSources((prev) =>
-        prev.map((s) => (s._id === syncModalSource._id ? json.source : s))
-      );
-      setSyncModalSource(null);
-      setBanner({
-        type: 'success',
-        text: `Upserted via ${syncModalSource.name}: ${json.result.inserted} new, ${json.result.updated} updated!`,
-      });
-    } catch (err: any) {
-      setBanner({ type: 'error', text: err.message || 'Invalid JSON format' });
-    } finally {
-      setSyncingId(null);
-    }
-  };
-
-  const handleDeleteSource = async (id: string) => {
-    try {
-      const res = await fetch(`/api/campaigns/sources?id=${id}`, { method: 'DELETE' });
-      if (res.ok) {
-        setSources((prev) => prev.filter((s) => s._id !== id));
-      }
-    } catch (err) {
-      console.error('Delete source failed:', err);
     }
   };
 
   return (
-    <div className="flex-1 flex flex-col min-w-0">
-      <header className="sticky top-0 z-40 bg-[#09090b]/90 backdrop-blur-md border-b border-white/[0.08] px-6 py-3.5 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+    <div className="min-h-screen bg-[#0c0e13] text-zinc-100 p-4 sm:p-6 space-y-6">
+      <header className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div className="flex items-center gap-3">
           <Link
-            href="/campaigns"
-            className="p-1.5 rounded-lg bg-[#121215] hover:bg-white/[0.04] border border-white/[0.08] text-[#71717a] hover:text-white transition-colors"
+            href={VERIFIED_ROUTES.campaigns}
+            className="rounded-lg border border-white/10 bg-[#121215] p-2 text-zinc-300 hover:text-white"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <span className="text-xs font-semibold text-[#818cf8]">Multi-Source Adapter Engine</span>
-            <h1 className="text-base font-bold text-white tracking-tight">Ingest Sources & Upsert Sync</h1>
+            <h1 className="text-xl font-bold text-white flex items-center gap-2">
+              <Layers className="w-5 h-5 text-violet-400" />
+              Campaign Sources
+            </h1>
+            <p className="text-xs text-zinc-400">
+              Configure custom JSON feeds and manual campaign imports.
+            </p>
           </div>
         </div>
 
-        <button
-          onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#6366f1] hover:bg-[#4f46e5] text-white font-bold text-xs transition-all"
+        <Link
+          href={VERIFIED_ROUTES.campaigns}
+          className="rounded-lg border border-white/10 bg-[#121215] px-3 py-1.5 text-xs text-zinc-200 hover:border-violet-500/40"
         >
-          <Plus className="w-3.5 h-3.5" />
-          <span>Add Source</span>
-        </button>
+          Back to Campaigns
+        </Link>
       </header>
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-6 py-8 space-y-6">
-        {banner && (
-          <div
-            className={`p-3.5 rounded-xl border text-xs flex items-center gap-2 ${
-              banner.type === 'success'
-                ? 'bg-[#10b981]/10 border-[#10b981]/25 text-[#10b981]'
-                : 'bg-red-500/10 border-red-500/25 text-red-400'
-            }`}
-          >
-            {banner.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
-            ) : (
-              <AlertCircle className="w-4 h-4 shrink-0" />
-            )}
-            <span>{banner.text}</span>
+      <main className="max-w-6xl mx-auto space-y-5">
+        <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-3.5 flex items-start gap-2 text-xs text-violet-200">
+          <Info className="w-4 h-4 text-violet-400 shrink-0 mt-0.5" />
+          <span>
+            <strong>Source Classification:</strong> Custom JSON and feed URLs are manual/custom ingestions, not official live Whop marketplace OAuth synchronization. Affiliate networks (Cuelinks) are kept separate for the upcoming Affiliates module.
+          </span>
+        </div>
+
+        {error && (
+          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200 flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+        {notice && (
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{notice}</span>
           </div>
         )}
 
-        {loading ? (
-          <div className="py-20 text-center rounded-xl bg-[#121215] border border-white/[0.08] flex flex-col items-center justify-center space-y-3">
-            <Loader2 className="w-7 h-7 text-[#6366f1] animate-spin" />
-            <span className="text-xs text-[#71717a] font-mono">Loading Ingest Sources...</span>
-          </div>
-        ) : sources.length === 0 ? (
-          <div className="py-20 text-center rounded-xl bg-[#121215] border border-white/[0.08] space-y-3 px-4">
-            <Layers className="w-10 h-10 text-[#71717a] mx-auto opacity-30 stroke-[1.5]" />
-            <div className="text-sm font-semibold text-white">No ingest sources configured</div>
-            <p className="text-xs text-[#71717a] max-w-md mx-auto leading-relaxed">
-              Add a source adapter (Whop, Content Rewards, Cuelinks Affiliate, or Custom JSON Feed) to normalize and upsert external campaigns without duplicates.
-            </p>
-            <div className="pt-2">
-              <button
-                onClick={() => setShowAddModal(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#6366f1] hover:bg-[#4f46e5] text-white text-xs font-semibold transition-colors"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add First Adapter Source</span>
-              </button>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Add Source Form */}
+          <form
+            onSubmit={handleCreateSource}
+            className="lg:col-span-4 rounded-xl border border-white/10 bg-[#121215] p-4 space-y-3 h-fit"
+          >
+            <h2 className="text-sm font-semibold text-white">Configure Source</h2>
+            <div>
+              <label className="block text-[11px] text-zinc-400 mb-1">Source Name *</label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g., Whop Rewards JSON Feed"
+                className="w-full rounded-lg bg-[#1a1b21] border border-white/10 px-3 py-2 text-xs text-white"
+              />
             </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {sources.map((src) => (
-              <div
-                key={src._id}
-                className="rounded-xl bg-[#121215] border border-white/[0.08] p-5 flex flex-col justify-between space-y-4"
+
+            <div>
+              <label className="block text-[11px] text-zinc-400 mb-1">Provider Type</label>
+              <select
+                value={provider}
+                onChange={(e) => setProvider(e.target.value as AdapterSource['provider'])}
+                className="w-full rounded-lg bg-[#1a1b21] border border-white/10 px-3 py-2 text-xs text-zinc-200"
               >
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/[0.05] text-[#a1a1aa] border border-white/[0.08]">
-                          {src.provider.replace(/_/g, ' ')}
-                        </span>
-                        {src.status === 'error' ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-red-400 font-mono">
-                            <AlertTriangle className="w-3 h-3" /> Error
+                <option value="content_rewards">Whop Content Rewards</option>
+                <option value="whop">Whop</option>
+                <option value="custom_json">Custom JSON</option>
+                <option value="cuelinks">Cuelinks (Affiliate)</option>
+                <option value="youtube">YouTube</option>
+              </select>
+              <p className="text-[11px] text-zinc-500 mt-1">{PROVIDER_META[provider].note}</p>
+            </div>
+
+            <div>
+              <label className="block text-[11px] text-zinc-400 mb-1">Feed URL (Optional)</label>
+              <input
+                type="url"
+                value={feedUrl}
+                onChange={(e) => setFeedUrl(e.target.value)}
+                placeholder="https://example.com/campaigns.json"
+                className="w-full rounded-lg bg-[#1a1b21] border border-white/10 px-3 py-2 text-xs text-white"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={creating}
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 disabled:opacity-50 px-3 py-2 text-xs font-semibold text-white"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              {creating ? 'Adding...' : 'Add Source'}
+            </button>
+          </form>
+
+          {/* Configured Sources List */}
+          <div className="lg:col-span-8 space-y-3">
+            {loading ? (
+              <div className="rounded-xl border border-white/10 bg-[#121215] p-8 text-center text-xs text-zinc-400">
+                Loading configured sources...
+              </div>
+            ) : sources.length === 0 ? (
+              <div className="rounded-xl border border-white/10 bg-[#121215] p-10 text-center space-y-2">
+                <Layers className="w-7 h-7 text-zinc-500 mx-auto" />
+                <p className="text-sm font-medium text-zinc-200">No campaign sources configured</p>
+                <p className="text-xs text-zinc-500">
+                  Add a Custom JSON feed or Whop Content Rewards source on the left.
+                </p>
+              </div>
+            ) : (
+              sources.map((src) => {
+                const meta = PROVIDER_META[src.provider] || PROVIDER_META.custom_json;
+                return (
+                  <div
+                    key={src._id}
+                    className="rounded-xl border border-white/10 bg-[#121215] p-4 space-y-3"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-sm font-semibold text-white">{src.name}</h3>
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                            {meta.badge}
                           </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-[#10b981] font-mono">
-                            <CheckCircle2 className="w-3 h-3" /> {src.status}
+                          <span
+                            className={`text-[10px] uppercase px-2 py-0.5 rounded ${
+                              src.status === 'error'
+                                ? 'bg-rose-500/15 text-rose-300'
+                                : src.status === 'operational'
+                                  ? 'bg-emerald-500/15 text-emerald-300'
+                                  : 'bg-white/10 text-zinc-300'
+                            }`}
+                          >
+                            {src.status === 'error' ? 'Sync Failed' : src.status}
                           </span>
+                        </div>
+                        <p className="text-xs text-zinc-400 mt-1">
+                          {meta.label} · Imported: {src.syncedCount} · Last sync:{' '}
+                          {src.lastSyncedAt ? new Date(src.lastSyncedAt).toLocaleString() : 'Never'}
+                        </p>
+                        {src.lastError && (
+                          <p className="text-xs text-rose-300 mt-1">Error: {src.lastError}</p>
                         )}
                       </div>
-                      <h3 className="text-sm font-bold text-white mt-1.5">{src.name}</h3>
+
+                      <div className="flex flex-wrap gap-2">
+                        {src.feedUrl && (
+                          <button
+                            type="button"
+                            disabled={syncingId === src._id}
+                            onClick={() => handleSyncSource(src._id)}
+                            className="inline-flex items-center gap-1 rounded-lg bg-violet-600 hover:bg-violet-500 disabled:opacity-50 px-3 py-1.5 text-xs font-medium text-white"
+                          >
+                            <RefreshCw
+                              className={`w-3.5 h-3.5 ${syncingId === src._id ? 'animate-spin' : ''}`}
+                            />
+                            Sync Feed
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setJsonModalSourceId((prev) => (prev === src._id ? null : src._id))
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#1a1b21] px-3 py-1.5 text-xs text-zinc-200"
+                        >
+                          <Upload className="w-3.5 h-3.5" />
+                          Manual JSON Import
+                        </button>
+                      </div>
                     </div>
 
-                    <button
-                      onClick={() => handleDeleteSource(src._id)}
-                      title="Delete source"
-                      className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-red-500/15 text-[#71717a] hover:text-red-400 border border-white/[0.08]"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    {jsonModalSourceId === src._id && (
+                      <div className="rounded-lg border border-white/10 bg-[#0c0e13] p-3 space-y-2">
+                        <label className="block text-[11px] text-zinc-400">
+                          Paste JSON array of campaign objects:
+                        </label>
+                        <textarea
+                          rows={5}
+                          value={rawJsonInput}
+                          onChange={(e) => setRawJsonInput(e.target.value)}
+                          className="w-full rounded-lg bg-[#121215] border border-white/10 p-2.5 text-xs font-mono text-zinc-200"
+                        />
+                        <div className="flex justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setJsonModalSourceId(null)}
+                            className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-300"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            disabled={syncingId === src._id}
+                            onClick={() => {
+                              try {
+                                const parsed = JSON.parse(rawJsonInput);
+                                if (!Array.isArray(parsed)) {
+                                  setError('JSON input must be an array of campaign objects.');
+                                  return;
+                                }
+                                handleSyncSource(src._id, parsed);
+                              } catch {
+                                setError('Invalid JSON syntax.');
+                              }
+                            }}
+                            className="rounded-lg bg-violet-600 hover:bg-violet-500 px-3 py-1.5 text-xs font-medium text-white"
+                          >
+                            Import JSON Items
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
-
-                  {src.feedUrl && (
-                    <div className="text-[11px] text-[#71717a] font-mono truncate bg-white/[0.02] px-2.5 py-1.5 rounded-lg border border-white/[0.05]">
-                      Feed: {src.feedUrl}
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-between text-xs text-[#71717a] pt-2 border-t border-white/[0.06]">
-                    <span>Imported: <strong className="text-white font-mono">{src.syncedCount}</strong></span>
-                    <span className="font-mono">
-                      {src.lastSyncedAt ? `Synced ${new Date(src.lastSyncedAt).toLocaleDateString()}` : 'Never synced'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setSyncModalSource(src)}
-                    className="flex-1 py-2 px-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-xs font-semibold text-white border border-white/[0.08] flex items-center justify-center gap-1.5 transition-colors"
-                  >
-                    <Upload className="w-3.5 h-3.5 text-[#818cf8]" />
-                    <span>Import JSON</span>
-                  </button>
-
-                  {src.feedUrl && (
-                    <button
-                      onClick={() => handleSyncUrl(src)}
-                      disabled={syncingId === src._id}
-                      className="flex-1 py-2 px-3 rounded-lg bg-[#6366f1] hover:bg-[#4f46e5] text-xs font-bold text-white flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
-                    >
-                      <RefreshCw className={`w-3.5 h-3.5 ${syncingId === src._id ? 'animate-spin' : ''}`} />
-                      <span>{syncingId === src._id ? 'Syncing...' : 'Sync Feed URL'}</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
+                );
+              })
+            )}
           </div>
-        )}
+        </div>
       </main>
-
-      {/* Add Source Modal */}
-      {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-2xl bg-[#121215] border border-white/[0.08] p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white font-headline">Add Ingest Source</h3>
-              <button onClick={() => setShowAddModal(false)} className="text-[#71717a] hover:text-white">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <form onSubmit={handleAddSource} className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Source Name *</label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Cuelinks Myntra UGC Feed"
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#6366f1]"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Adapter Provider</label>
-                <select
-                  value={provider}
-                  onChange={(e) => setProvider(e.target.value as any)}
-                  className="w-full bg-[#09090b] border border-white/[0.08] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#6366f1]"
-                >
-                  <option value="cuelinks">Cuelinks Affiliate (Myntra / Fashion)</option>
-                  <option value="whop">Whop Bounty Gateway</option>
-                  <option value="content_rewards">Content Rewards</option>
-                  <option value="youtube">YouTube Data API</option>
-                  <option value="custom_json">Custom JSON Feed</option>
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">JSON Feed Endpoint URL (Optional)</label>
-                <input
-                  type="url"
-                  value={feedUrl}
-                  onChange={(e) => setFeedUrl(e.target.value)}
-                  placeholder="https://api.example.com/campaigns.json"
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#6366f1]"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 rounded-lg bg-white/[0.04] text-xs font-semibold text-[#a1a1aa] border border-white/[0.08]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={creating}
-                  className="px-4 py-2 rounded-lg bg-[#6366f1] hover:bg-[#4f46e5] text-xs font-bold text-white disabled:opacity-50"
-                >
-                  {creating ? 'Adding...' : 'Add Source'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Import JSON Payload Modal */}
-      {syncModalSource && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-[#121215] border border-white/[0.08] p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white font-headline">
-                Upsert Campaigns via {syncModalSource.name}
-              </h3>
-              <button onClick={() => setSyncModalSource(null)} className="text-[#71717a] hover:text-white">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <p className="text-xs text-[#a1a1aa]">
-              Paste external JSON items below. Our adapter normalizes them and upserts into MongoDB without creating duplicates.
-            </p>
-
-            <form onSubmit={handleSyncJsonPayload} className="space-y-4">
-              <textarea
-                rows={9}
-                value={jsonInput}
-                onChange={(e) => setJsonInput(e.target.value)}
-                className="w-full bg-[#09090b] border border-white/[0.08] rounded-xl p-3 text-xs text-white font-mono focus:outline-none focus:border-[#6366f1]"
-              />
-
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSyncModalSource(null)}
-                  className="px-4 py-2 rounded-lg bg-white/[0.04] text-xs font-semibold text-[#a1a1aa] border border-white/[0.08]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={syncingId === syncModalSource._id}
-                  className="px-4 py-2 rounded-lg bg-[#6366f1] hover:bg-[#4f46e5] text-xs font-bold text-white disabled:opacity-50"
-                >
-                  {syncingId === syncModalSource._id ? 'Upserting...' : 'Run Adapter & Upsert'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

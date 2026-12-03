@@ -1,379 +1,602 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import {
-  User,
-  Bell,
-  Save,
-  Key,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  CreditCard
-} from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Settings as SettingsIcon, RefreshCw } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import {
+  type SettingsSectionId,
+  type DataSourceHealth,
+  type SourceHealthStatus,
+  type UserSettingsRecord,
+  type AIProviderRegistry,
+  type AIBudgetRecord,
+  type AIGenerationRecord,
+  type WorkspaceRecord,
+  type ChannelRecord,
+  type JobHealthSummary,
+  type SessionPreferences,
+  SETTINGS_SECTIONS,
+  DEFAULT_SESSION_PREFERENCES,
+} from './settingsConstants';
+import SettingsNavAndHeader from './SettingsNavAndHeader';
+import {
+  MyProfileSection,
+  AccountSecuritySection,
+  GeneralPreferencesSection,
+  WorkspaceSettingsSection,
+} from './SettingsCoreSections';
+import {
+  AIProvidersSection,
+  IntegrationsSection,
+  AIBudgetUsageSection,
+} from './SettingsAISections';
+import {
+  ContentDefaultsSection,
+  PublishingDefaultsSection,
+  NotificationsSection,
+  StorageDataSection,
+  PrivacySection,
+  BillingSubscriptionSection,
+  AdvancedSettingsSection,
+} from './SettingsWorkflowSections';
+
+const INITIAL_SOURCES: DataSourceHealth[] = [
+  { key: 'settings', label: 'User Settings', endpoint: '/api/settings', status: 'Loading', statusCode: null, recordCount: null },
+  { key: 'preferences', label: 'Studio Preferences', endpoint: '/api/settings/preferences', status: 'Loading', statusCode: null, recordCount: null },
+  { key: 'aiHistory', label: 'AI Providers & History (30)', endpoint: '/api/ai/history', status: 'Loading', statusCode: null, recordCount: null },
+  { key: 'aiBudget', label: 'AI Budget', endpoint: '/api/ai/budget', status: 'Loading', statusCode: null, recordCount: null },
+  { key: 'workspaces', label: 'Workspaces', endpoint: '/api/workspaces', status: 'Loading', statusCode: null, recordCount: null },
+  { key: 'channels', label: 'Social Accounts', endpoint: '/api/channels', status: 'Loading', statusCode: null, recordCount: null },
+  { key: 'assets', label: 'Asset Library', endpoint: '/api/assets', status: 'Loading', statusCode: null, recordCount: null },
+  { key: 'jobsHealth', label: 'Background Worker Health', endpoint: '/api/jobs/health', status: 'Loading', statusCode: null, recordCount: null },
+];
+
+const EMPTY_USER_DRAFT: UserSettingsRecord = {
+  email: '',
+  displayName: '',
+  handle: '',
+  bio: '',
+  timeZone: 'UTC',
+  payoutDestination: '',
+  role: 'creator',
+  notifications: { bountyApproved: true, deadlineAlert: true },
+};
+
+function classifyHttp(code: number): SourceHealthStatus {
+  if (code === 401) return 'Authentication Required';
+  if (code === 403) return 'Authorization Denied';
+  if (code === 429) return 'Rate Limited';
+  return 'API Error';
+}
 
 export default function SettingsPage() {
   const { refreshUser } = useAuth();
+  const [activeSection, setActiveSection] = useState<SettingsSectionId>('profile');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sources, setSources] = useState<DataSourceHealth[]>(INITIAL_SOURCES);
 
-  const [loading, setLoading] = useState(true);
-  const [email, setEmail] = useState('');
-  const [displayName, setDisplayName] = useState('');
-  const [handle, setHandle] = useState('');
-  const [bio, setBio] = useState('');
-  const [timeZone, setTimeZone] = useState('Asia/Kolkata');
-  const [payoutDestination, setPayoutDestination] = useState('');
-  const [notifications, setNotifications] = useState({
-    bountyApproved: true,
-    deadlineAlert: true,
-  });
+  // Server state & draft state (strictly separated)
+  const [serverUser, setServerUser] = useState<UserSettingsRecord | null>(null);
+  const [draftUser, setDraftUser] = useState<UserSettingsRecord>(EMPTY_USER_DRAFT);
+  const [savingAccount, setSavingAccount] = useState(false);
+  const [accountSaveMsg, setAccountSaveMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
-  const [savingProfile, setSavingProfile] = useState(false);
-  const [profileMsg, setProfileMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  // Additional API slices
+  const [providers, setProviders] = useState<AIProviderRegistry | null>(null);
+  const [aiHistory, setAiHistory] = useState<AIGenerationRecord[]>([]);
+  const [aiBudget, setAiBudget] = useState<AIBudgetRecord | null>(null);
+  const [workspaces, setWorkspaces] = useState<WorkspaceRecord[]>([]);
+  const [channels, setChannels] = useState<ChannelRecord[]>([]);
+  const [assetCount, setAssetCount] = useState<number | null>(null);
+  const [jobHealth, setJobHealth] = useState<JobHealthSummary | null>(null);
 
-  // Password state
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [savingPassword, setSavingPassword] = useState(false);
-  const [passwordMsg, setPasswordMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  // Persisted Studio Preferences (General, Content, Publishing, Extended Notifications, Privacy)
+  const [appliedSessionPrefs, setAppliedSessionPrefs] = useState<SessionPreferences>(DEFAULT_SESSION_PREFERENCES);
+  const [draftSessionPrefs, setDraftSessionPrefs] = useState<SessionPreferences>(DEFAULT_SESSION_PREFERENCES);
+  const [savingPrefs, setSavingPrefs] = useState(false);
+  const [prefsMsg, setPrefsMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [prefsLoadedOnce, setPrefsLoadedOnce] = useState(false);
+
+  const hasUnsavedAccount = useMemo(() => {
+    if (!serverUser) return false;
+    return JSON.stringify(draftUser) !== JSON.stringify(serverUser);
+  }, [draftUser, serverUser]);
+
+  const hasUnsavedSession = useMemo(
+    () => JSON.stringify(draftSessionPrefs) !== JSON.stringify(appliedSessionPrefs),
+    [draftSessionPrefs, appliedSessionPrefs],
+  );
 
   useEffect(() => {
-    async function loadSettings() {
-      setLoading(true);
-      try {
-        const res = await fetch('/api/settings', { cache: 'no-store' });
-        if (res.ok) {
-          const json = await res.json();
-          const u = json.data;
-          if (u) {
-            setEmail(u.email || '');
-            setDisplayName(u.displayName || '');
-            setHandle(u.handle || '');
-            setBio(u.bio || '');
-            setTimeZone(u.timeZone || 'UTC');
-            setPayoutDestination(u.payoutDestination || '');
-            if (u.notifications) {
-              setNotifications({
-                bountyApproved: u.notifications.bountyApproved ?? true,
-                deadlineAlert: u.notifications.deadlineAlert ?? true,
-              });
-            }
-          }
-        }
-      } catch (err) {
-        console.error('Failed to load settings:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadSettings();
+    if (!hasUnsavedAccount && !hasUnsavedSession) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [hasUnsavedAccount, hasUnsavedSession]);
+
+  const updateSource = useCallback((key: string, patch: Partial<DataSourceHealth>) => {
+    setSources((prev) => prev.map((s) => (s.key === key ? { ...s, ...patch } : s)));
   }, []);
 
-  const handleSaveProfile = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setProfileMsg(null);
-    setSavingProfile(true);
+  const fetchOneSource = useCallback(
+    async (key: string) => {
+      const target = INITIAL_SOURCES.find((s) => s.key === key);
+      if (!target) return;
+      updateSource(key, { status: 'Loading', errorMessage: undefined });
 
+      try {
+        const res = await fetch(target.endpoint, { cache: 'no-store' });
+        if (!res.ok) {
+          updateSource(key, {
+            status: classifyHttp(res.status),
+            statusCode: res.status,
+            recordCount: null,
+            errorMessage: `HTTP ${res.status}`,
+          });
+          return;
+        }
+
+        const json = await res.json();
+        let count: number | null = null;
+        switch (key) {
+          case 'settings': {
+            const u = json?.data;
+            if (u) {
+              const normalized: UserSettingsRecord = {
+                email: u.email || '',
+                displayName: u.displayName || '',
+                handle: u.handle || '',
+                bio: u.bio || '',
+                timeZone: u.timeZone || 'UTC',
+                payoutDestination: u.payoutDestination || '',
+                role: u.role || 'creator',
+                createdAt: u.createdAt,
+                notifications: {
+                  bountyApproved: u.notifications?.bountyApproved ?? true,
+                  deadlineAlert: u.notifications?.deadlineAlert ?? true,
+                },
+              };
+              setServerUser(normalized);
+              setDraftUser(normalized);
+              count = 1;
+            } else {
+              count = 0;
+            }
+            break;
+          }
+          case 'preferences': {
+            const p = json?.data;
+            if (p) {
+              const mapped: SessionPreferences = {
+                language: p.general?.language ?? DEFAULT_SESSION_PREFERENCES.language,
+                dateFormat: p.general?.dateFormat ?? DEFAULT_SESSION_PREFERENCES.dateFormat,
+                timeFormat: p.general?.timeFormat ?? DEFAULT_SESSION_PREFERENCES.timeFormat,
+                preferredCurrency: p.general?.preferredCurrency ?? DEFAULT_SESSION_PREFERENCES.preferredCurrency,
+                defaultLandingPage: p.general?.defaultLandingPage ?? DEFAULT_SESSION_PREFERENCES.defaultLandingPage,
+                preferredWorkspaceId: p.general?.preferredWorkspaceId ?? DEFAULT_SESSION_PREFERENCES.preferredWorkspaceId,
+                appearanceLabel: p.general?.appearanceLabel ?? DEFAULT_SESSION_PREFERENCES.appearanceLabel,
+                layoutDensity: p.general?.layoutDensity ?? DEFAULT_SESSION_PREFERENCES.layoutDensity,
+                reducedMotionPref: p.general?.reducedMotionPref ?? DEFAULT_SESSION_PREFERENCES.reducedMotionPref,
+                aspectRatio: p.contentDefaults?.aspectRatio ?? DEFAULT_SESSION_PREFERENCES.aspectRatio,
+                resolution: p.contentDefaults?.resolution ?? DEFAULT_SESSION_PREFERENCES.resolution,
+                frameRate: p.contentDefaults?.frameRate ?? DEFAULT_SESSION_PREFERENCES.frameRate,
+                defaultDurationSec: String(p.contentDefaults?.defaultDurationSec ?? DEFAULT_SESSION_PREFERENCES.defaultDurationSec),
+                exportFormat: p.contentDefaults?.exportFormat ?? DEFAULT_SESSION_PREFERENCES.exportFormat,
+                captionStyle: p.contentDefaults?.captionStyle ?? DEFAULT_SESSION_PREFERENCES.captionStyle,
+                subtitleLanguage: p.contentDefaults?.subtitleLanguage ?? DEFAULT_SESSION_PREFERENCES.subtitleLanguage,
+                contentLanguage: p.contentDefaults?.contentLanguage ?? DEFAULT_SESSION_PREFERENCES.contentLanguage,
+                aiWritingTone: p.contentDefaults?.aiWritingTone ?? DEFAULT_SESSION_PREFERENCES.aiWritingTone,
+                scriptFormat: p.contentDefaults?.scriptFormat ?? DEFAULT_SESSION_PREFERENCES.scriptFormat,
+                thumbnailPreference: p.contentDefaults?.thumbnailPreference ?? DEFAULT_SESSION_PREFERENCES.thumbnailPreference,
+                audioPreference: p.contentDefaults?.audioPreference ?? DEFAULT_SESSION_PREFERENCES.audioPreference,
+                brandPrimaryColor: p.contentDefaults?.brandPrimaryColor ?? DEFAULT_SESSION_PREFERENCES.brandPrimaryColor,
+                contentCategory: p.contentDefaults?.contentCategory ?? DEFAULT_SESSION_PREFERENCES.contentCategory,
+                preferredPlatforms: p.publishingDefaults?.preferredPlatforms ?? DEFAULT_SESSION_PREFERENCES.preferredPlatforms,
+                defaultSocialAccountId: p.publishingDefaults?.defaultSocialAccountId ?? DEFAULT_SESSION_PREFERENCES.defaultSocialAccountId,
+                postingTimezone: p.publishingDefaults?.postingTimezone ?? DEFAULT_SESSION_PREFERENCES.postingTimezone,
+                preferredPostingDays: p.publishingDefaults?.preferredPostingDays ?? DEFAULT_SESSION_PREFERENCES.preferredPostingDays,
+                preferredPostingTime: p.publishingDefaults?.preferredPostingTime ?? DEFAULT_SESSION_PREFERENCES.preferredPostingTime,
+                defaultCaptionTemplate: p.publishingDefaults?.defaultCaptionTemplate ?? DEFAULT_SESSION_PREFERENCES.defaultCaptionTemplate,
+                defaultHashtags: p.publishingDefaults?.defaultHashtags ?? DEFAULT_SESSION_PREFERENCES.defaultHashtags,
+                defaultDisclosureText: p.publishingDefaults?.defaultDisclosureText ?? DEFAULT_SESSION_PREFERENCES.defaultDisclosureText,
+                defaultVisibility: p.publishingDefaults?.defaultVisibility ?? DEFAULT_SESSION_PREFERENCES.defaultVisibility,
+                manualPublishOnly: p.publishingDefaults?.manualPublishOnly ?? DEFAULT_SESSION_PREFERENCES.manualPublishOnly,
+                notifyJobComplete: p.extendedNotifications?.notifyJobComplete ?? DEFAULT_SESSION_PREFERENCES.notifyJobComplete,
+                notifyJobFailed: p.extendedNotifications?.notifyJobFailed ?? DEFAULT_SESSION_PREFERENCES.notifyJobFailed,
+                notifyBudgetAlert: p.extendedNotifications?.notifyBudgetAlert ?? DEFAULT_SESSION_PREFERENCES.notifyBudgetAlert,
+                notifySocialIssue: p.extendedNotifications?.notifySocialIssue ?? DEFAULT_SESSION_PREFERENCES.notifySocialIssue,
+                notifyCampaignReminders: p.extendedNotifications?.notifyCampaignReminders ?? DEFAULT_SESSION_PREFERENCES.notifyCampaignReminders,
+                notifyPublishingReminders: p.extendedNotifications?.notifyPublishingReminders ?? DEFAULT_SESSION_PREFERENCES.notifyPublishingReminders,
+                notifyLearningReminders: p.extendedNotifications?.notifyLearningReminders ?? DEFAULT_SESSION_PREFERENCES.notifyLearningReminders,
+                notifySubscriptionReminders: p.extendedNotifications?.notifySubscriptionReminders ?? DEFAULT_SESSION_PREFERENCES.notifySubscriptionReminders,
+                notifyChannelInApp: p.extendedNotifications?.notifyChannelInApp ?? DEFAULT_SESSION_PREFERENCES.notifyChannelInApp,
+                profileVisibility: p.privacy?.profileVisibility ?? DEFAULT_SESSION_PREFERENCES.profileVisibility,
+                aiProcessingNoteAccepted: p.privacy?.aiProcessingNoteAccepted ?? DEFAULT_SESSION_PREFERENCES.aiProcessingNoteAccepted,
+              };
+              setAppliedSessionPrefs(mapped);
+              setDraftSessionPrefs((prev) =>
+                !prefsLoadedOnce ? mapped : JSON.stringify(prev) === JSON.stringify(appliedSessionPrefs) ? mapped : prev,
+              );
+              setPrefsLoadedOnce(true);
+              count = 1;
+            } else {
+              count = 0;
+            }
+            break;
+          }
+          case 'aiHistory': {
+            const list = Array.isArray(json?.data) ? json.data : [];
+            setAiHistory(list);
+            if (json?.providers) setProviders(json.providers as AIProviderRegistry);
+            count = list.length;
+            break;
+          }
+          case 'aiBudget':
+            setAiBudget((json?.data || null) as AIBudgetRecord | null);
+            count = json?.data ? 1 : 0;
+            break;
+          case 'workspaces': {
+            const list = Array.isArray(json?.workspaces) ? json.workspaces : Array.isArray(json) ? json : [];
+            setWorkspaces(list);
+            count = list.length;
+            break;
+          }
+          case 'channels': {
+            const list = Array.isArray(json?.channels) ? json.channels : Array.isArray(json) ? json : [];
+            setChannels(list);
+            count = list.length;
+            break;
+          }
+          case 'assets': {
+            const list = Array.isArray(json?.assets) ? json.assets : Array.isArray(json) ? json : [];
+            setAssetCount(list.length);
+            count = list.length;
+            break;
+          }
+          case 'jobsHealth':
+            setJobHealth({
+              healthy: Boolean(json?.healthy),
+              activeWorkersCount: Array.isArray(json?.activeWorkers) ? json.activeWorkers.length : 0,
+              activeHeavyJobs: typeof json?.activeHeavyJobs === 'number' ? json.activeHeavyJobs : 0,
+              queuedJobsForUser: typeof json?.queuedJobsForUser === 'number' ? json.queuedJobsForUser : 0,
+            });
+            count = 1;
+            break;
+        }
+
+        updateSource(key, {
+          status: count === 0 ? 'No Records' : 'Available',
+          statusCode: res.status,
+          recordCount: count,
+          errorMessage: undefined,
+        });
+      } catch (err) {
+        updateSource(key, {
+          status: 'Invalid Response',
+          statusCode: null,
+          recordCount: null,
+          errorMessage: err instanceof Error ? err.message : 'Network error',
+        });
+      }
+    },
+    [updateSource],
+  );
+
+  const loadAll = useCallback(async () => {
+    await Promise.all(INITIAL_SOURCES.map((s) => fetchOneSource(s.key)));
+  }, [fetchOneSource]);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve().then(async () => {
+      if (cancelled) return;
+      await Promise.all(INITIAL_SOURCES.map((s) => fetchOneSource(s.key)));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchOneSource]);
+
+  const handleSaveAccount = async () => {
+    setAccountSaveMsg(null);
+    setSavingAccount(true);
     try {
       const res = await fetch('/api/settings', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           type: 'profile',
-          displayName,
-          handle,
-          bio,
-          timeZone,
-          payoutDestination,
-          notifications,
+          displayName: draftUser.displayName.trim(),
+          handle: draftUser.handle.trim(),
+          bio: draftUser.bio.trim(),
+          timeZone: draftUser.timeZone.trim() || 'UTC',
+          payoutDestination: draftUser.payoutDestination.trim(),
+          notifications: draftUser.notifications,
         }),
       });
-
-      const json = await res.json();
+      const json = await res.json().catch(() => null);
       if (!res.ok) {
-        throw new Error(json.error || 'Failed to save settings');
+        setAccountSaveMsg({ type: 'err', text: json?.error || `HTTP ${res.status} save failed.` });
+        return;
       }
-
-      await refreshUser();
-      setProfileMsg({ type: 'success', text: 'Profile & studio preferences saved to Atlas!' });
-    } catch (err: any) {
-      setProfileMsg({ type: 'error', text: err.message || 'Update failed' });
+      await Promise.all([fetchOneSource('settings'), refreshUser()]);
+      setAccountSaveMsg({ type: 'ok', text: 'Account settings saved and reconciled with server.' });
+    } catch {
+      setAccountSaveMsg({ type: 'err', text: 'Network error saving account settings.' });
     } finally {
-      setSavingProfile(false);
+      setSavingAccount(false);
     }
   };
 
-  const handleChangePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setPasswordMsg(null);
-    setSavingPassword(true);
+  const savePreferencesGroup = async (
+    group: 'general' | 'contentDefaults' | 'publishingDefaults' | 'extendedNotifications' | 'privacy',
+  ) => {
+    setPrefsMsg(null);
+    setSavingPrefs(true);
+    const payload: Record<string, unknown> = {};
+    if (group === 'general') {
+      payload.general = {
+        language: draftSessionPrefs.language,
+        dateFormat: draftSessionPrefs.dateFormat,
+        timeFormat: draftSessionPrefs.timeFormat,
+        preferredCurrency: draftSessionPrefs.preferredCurrency,
+        defaultLandingPage: draftSessionPrefs.defaultLandingPage,
+        preferredWorkspaceId: draftSessionPrefs.preferredWorkspaceId,
+        appearanceLabel: draftSessionPrefs.appearanceLabel,
+        layoutDensity: draftSessionPrefs.layoutDensity,
+        reducedMotionPref: draftSessionPrefs.reducedMotionPref,
+      };
+    } else if (group === 'contentDefaults') {
+      const dur = Number(draftSessionPrefs.defaultDurationSec);
+      payload.contentDefaults = {
+        aspectRatio: draftSessionPrefs.aspectRatio,
+        resolution: draftSessionPrefs.resolution,
+        frameRate: draftSessionPrefs.frameRate,
+        defaultDurationSec: Number.isFinite(dur) ? Math.round(dur) : 30,
+        exportFormat: draftSessionPrefs.exportFormat,
+        captionStyle: draftSessionPrefs.captionStyle,
+        subtitleLanguage: draftSessionPrefs.subtitleLanguage,
+        contentLanguage: draftSessionPrefs.contentLanguage,
+        aiWritingTone: draftSessionPrefs.aiWritingTone,
+        scriptFormat: draftSessionPrefs.scriptFormat,
+        thumbnailPreference: draftSessionPrefs.thumbnailPreference,
+        audioPreference: draftSessionPrefs.audioPreference,
+        brandPrimaryColor: draftSessionPrefs.brandPrimaryColor,
+        contentCategory: draftSessionPrefs.contentCategory,
+      };
+    } else if (group === 'publishingDefaults') {
+      payload.publishingDefaults = {
+        preferredPlatforms: draftSessionPrefs.preferredPlatforms,
+        defaultSocialAccountId: draftSessionPrefs.defaultSocialAccountId,
+        postingTimezone: draftSessionPrefs.postingTimezone,
+        preferredPostingDays: draftSessionPrefs.preferredPostingDays,
+        preferredPostingTime: draftSessionPrefs.preferredPostingTime,
+        defaultCaptionTemplate: draftSessionPrefs.defaultCaptionTemplate,
+        defaultHashtags: draftSessionPrefs.defaultHashtags,
+        defaultDisclosureText: draftSessionPrefs.defaultDisclosureText,
+        defaultVisibility: draftSessionPrefs.defaultVisibility,
+        manualPublishOnly: draftSessionPrefs.manualPublishOnly,
+      };
+    } else if (group === 'extendedNotifications') {
+      payload.extendedNotifications = {
+        notifyJobComplete: draftSessionPrefs.notifyJobComplete,
+        notifyJobFailed: draftSessionPrefs.notifyJobFailed,
+        notifyBudgetAlert: draftSessionPrefs.notifyBudgetAlert,
+        notifySocialIssue: draftSessionPrefs.notifySocialIssue,
+        notifyCampaignReminders: draftSessionPrefs.notifyCampaignReminders,
+        notifyPublishingReminders: draftSessionPrefs.notifyPublishingReminders,
+        notifyLearningReminders: draftSessionPrefs.notifyLearningReminders,
+        notifySubscriptionReminders: draftSessionPrefs.notifySubscriptionReminders,
+        notifyChannelInApp: draftSessionPrefs.notifyChannelInApp,
+      };
+    } else if (group === 'privacy') {
+      payload.privacy = {
+        profileVisibility: draftSessionPrefs.profileVisibility,
+        aiProcessingNoteAccepted: draftSessionPrefs.aiProcessingNoteAccepted,
+      };
+    }
 
     try {
-      const res = await fetch('/api/settings', {
+      const res = await fetch('/api/settings/preferences', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'password',
-          currentPassword,
-          newPassword,
-        }),
+        body: JSON.stringify(payload),
       });
-
-      const json = await res.json();
+      const json = await res.json().catch(() => null);
       if (!res.ok) {
-        throw new Error(json.error || 'Failed to update password');
+        setPrefsMsg({ type: 'err', text: json?.error || `HTTP ${res.status} saving preferences.` });
+        return;
       }
-
-      setCurrentPassword('');
-      setNewPassword('');
-      setPasswordMsg({ type: 'success', text: 'Password updated securely!' });
-    } catch (err: any) {
-      setPasswordMsg({ type: 'error', text: err.message || 'Password update failed' });
+      setAppliedSessionPrefs(draftSessionPrefs);
+      setPrefsMsg({ type: 'ok', text: 'Preferences saved to database (consumption by production modules pending).' });
+    } catch {
+      setPrefsMsg({ type: 'err', text: 'Network error saving preferences.' });
     } finally {
-      setSavingPassword(false);
+      setSavingPrefs(false);
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] space-y-3">
-        <Loader2 className="w-7 h-7 text-[#6366f1] animate-spin" />
-        <span className="text-xs text-[#71717a] font-mono">Loading Studio Settings...</span>
-      </div>
-    );
-  }
+  const currentMeta = SETTINGS_SECTIONS.find((s) => s.id === activeSection) || SETTINGS_SECTIONS[0];
+  const srcErr = (key: string) => {
+    const s = sources.find((x) => x.key === key);
+    if (!s || s.status === 'Available' || s.status === 'No Records' || s.status === 'Loading') return null;
+    return s.errorMessage ? `${s.status} (${s.errorMessage})` : s.status;
+  };
 
   return (
-    <div className="flex-1 flex flex-col min-w-0">
-      <main className="flex-1 max-w-4xl mx-auto w-full px-6 py-8 space-y-6">
+    <div className="min-h-screen bg-[#0c0e13] text-zinc-100 p-4 sm:p-6 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-headline">
-            Creator Profile & Studio Settings
-          </h1>
-          <p className="text-xs text-[#a1a1aa] mt-1">
-            Manage your creator identity, payout destination, notifications, and account security.
+          <div className="flex items-center gap-2.5">
+            <SettingsIcon className="w-6 h-6 text-violet-400" />
+            <h1 className="text-2xl font-bold text-white tracking-tight">Settings</h1>
+          </div>
+          <p className="text-sm text-zinc-400 mt-1">
+            Manage your account, AI providers, budgets, preferences and studio configuration.
           </p>
         </div>
 
-        {/* Profile & Preferences Form */}
-        <form onSubmit={handleSaveProfile} className="space-y-6">
-          {profileMsg && (
-            <div
-              className={`p-3.5 rounded-xl border text-xs flex items-center gap-2 ${
-                profileMsg.type === 'success'
-                  ? 'bg-[#10b981]/10 border-[#10b981]/25 text-[#10b981]'
-                  : 'bg-red-500/10 border-red-500/25 text-red-400'
-              }`}
-            >
-              {profileMsg.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-              ) : (
-                <AlertCircle className="w-4 h-4 shrink-0" />
-              )}
-              <span>{profileMsg.text}</span>
+        <button
+          type="button"
+          onClick={loadAll}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#121215] px-3 py-2 text-xs text-zinc-200 hover:bg-white/5"
+        >
+          <RefreshCw className="w-3.5 h-3.5" /> Refresh Settings
+        </button>
+      </div>
+
+      {prefsMsg && (
+        <div
+          role="status"
+          className={`rounded-xl border p-3 text-xs ${
+            prefsMsg.type === 'ok'
+              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+              : 'border-rose-500/30 bg-rose-500/10 text-rose-200'
+          }`}
+        >
+          {prefsMsg.text}
+        </div>
+      )}
+
+      <div className="flex flex-col lg:flex-row gap-6 items-start">
+        <SettingsNavAndHeader
+          activeSection={activeSection}
+          onSelectSection={setActiveSection}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          hasUnsavedAccount={hasUnsavedAccount}
+          hasUnsavedSession={hasUnsavedSession}
+        />
+
+        <section className="flex-1 min-w-0 w-full space-y-4">
+          <div className="rounded-xl border border-white/10 bg-[#121215] p-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-white">{currentMeta.title}</h2>
+              <p className="text-xs text-zinc-400">{currentMeta.description}</p>
             </div>
+            <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-[11px] text-violet-200">
+              {currentMeta.persistence}
+            </span>
+          </div>
+
+          {activeSection === 'profile' && (
+            <MyProfileSection
+              draft={draftUser}
+              server={serverUser}
+              saving={savingAccount}
+              saveMsg={accountSaveMsg}
+              apiError={srcErr('settings')}
+              onRetry={() => fetchOneSource('settings')}
+              onChangeDraft={setDraftUser}
+              onSaveAccount={handleSaveAccount}
+              onCancelChanges={() => {
+                if (serverUser) setDraftUser(serverUser);
+                setAccountSaveMsg(null);
+              }}
+            />
           )}
 
-          {/* Profile Card */}
-          <div className="p-6 rounded-2xl bg-[#121215] border border-white/[0.08] space-y-4">
-            <h2 className="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
-              <User className="w-4 h-4 text-[#818cf8]" />
-              <span>Profile Information</span>
-            </h2>
+          {activeSection === 'security' && <AccountSecuritySection />}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Full Name / Studio Name *</label>
-                <input
-                  type="text"
-                  required
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#6366f1]"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Account Email</label>
-                <input
-                  type="email"
-                  disabled
-                  value={email}
-                  className="w-full bg-white/[0.02] border border-white/[0.06] rounded-xl px-3.5 py-2.5 text-xs text-[#71717a] cursor-not-allowed"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Creator Handle</label>
-                <input
-                  type="text"
-                  value={handle}
-                  onChange={(e) => setHandle(e.target.value)}
-                  placeholder="@yourhandle"
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] focus:outline-none focus:border-[#6366f1]"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-white">Timezone</label>
-                <select
-                  value={timeZone}
-                  onChange={(e) => setTimeZone(e.target.value)}
-                  className="w-full bg-[#09090b] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#6366f1]"
-                >
-                  <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
-                  <option value="UTC">UTC</option>
-                  <option value="America/New_York">America/New_York (EST)</option>
-                  <option value="America/Los_Angeles">America/Los_Angeles (PST)</option>
-                  <option value="Europe/London">Europe/London (GMT)</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-white">Creator Bio</label>
-              <textarea
-                rows={2}
-                value={bio}
-                onChange={(e) => setBio(e.target.value)}
-                placeholder="Short-form vertical video editor specializing in fast retention cuts..."
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2 text-xs text-white placeholder-[#71717a] focus:outline-none focus:border-[#6366f1]"
-              />
-            </div>
-
-            <div className="space-y-1.5 pt-2 border-t border-white/[0.06]">
-              <label className="text-xs font-semibold text-white flex items-center gap-1.5">
-                <CreditCard className="w-3.5 h-3.5 text-[#10b981]" />
-                <span>Payout Destination (UPI / PayPal / Stripe ID)</span>
-              </label>
-              <input
-                type="text"
-                value={payoutDestination}
-                onChange={(e) => setPayoutDestination(e.target.value)}
-                placeholder="e.g. creator@okaxis or paypal.me/creator"
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] focus:outline-none focus:border-[#6366f1]"
-              />
-            </div>
-          </div>
-
-          {/* Notification Preferences */}
-          <div className="p-6 rounded-2xl bg-[#121215] border border-white/[0.08] space-y-4">
-            <h2 className="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
-              <Bell className="w-4 h-4 text-[#818cf8]" />
-              <span>Notification Preferences</span>
-            </h2>
-
-            <div className="space-y-3 text-xs">
-              <label className="flex items-center justify-between p-3 rounded-xl bg-[#09090b] border border-white/[0.08] cursor-pointer">
-                <span className="text-[#e4e4e7]">Notify when a sponsor approves a bounty cut and funds release</span>
-                <input
-                  type="checkbox"
-                  checked={notifications.bountyApproved}
-                  onChange={() =>
-                    setNotifications({ ...notifications, bountyApproved: !notifications.bountyApproved })
-                  }
-                  className="w-4 h-4 accent-[#6366f1] cursor-pointer"
-                />
-              </label>
-
-              <label className="flex items-center justify-between p-3 rounded-xl bg-[#09090b] border border-white/[0.08] cursor-pointer">
-                <span className="text-[#e4e4e7]">Send 24-hour deadline reminder before campaign submission closes</span>
-                <input
-                  type="checkbox"
-                  checked={notifications.deadlineAlert}
-                  onChange={() =>
-                    setNotifications({ ...notifications, deadlineAlert: !notifications.deadlineAlert })
-                  }
-                  className="w-4 h-4 accent-[#6366f1] cursor-pointer"
-                />
-              </label>
-            </div>
-
-            <div className="pt-2 flex justify-end">
-              <button
-                type="submit"
-                disabled={savingProfile}
-                className="px-5 py-2.5 rounded-xl bg-[#6366f1] hover:bg-[#4f46e5] text-white text-xs font-bold transition-all shadow-md shadow-[#6366f1]/20 flex items-center gap-1.5 disabled:opacity-50"
-              >
-                {savingProfile ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Saving...</span>
-                  </>
-                ) : (
-                  <>
-                    <Save className="w-3.5 h-3.5" />
-                    <span>Save Profile & Settings</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </form>
-
-        {/* Security / Change Password Form */}
-        <form onSubmit={handleChangePassword} className="p-6 rounded-2xl bg-[#121215] border border-white/[0.08] space-y-4">
-          <h2 className="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
-            <Key className="w-4 h-4 text-[#f59e0b]" />
-            <span>Account Security • Change Password</span>
-          </h2>
-
-          {passwordMsg && (
-            <div
-              className={`p-3 rounded-xl border text-xs flex items-center gap-2 ${
-                passwordMsg.type === 'success'
-                  ? 'bg-[#10b981]/10 border-[#10b981]/25 text-[#10b981]'
-                  : 'bg-red-500/10 border-red-500/25 text-red-400'
-              }`}
-            >
-              {passwordMsg.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-              ) : (
-                <AlertCircle className="w-4 h-4 shrink-0" />
-              )}
-              <span>{passwordMsg.text}</span>
-            </div>
+          {activeSection === 'general' && (
+            <GeneralPreferencesSection
+              sessionPrefs={draftSessionPrefs}
+              workspaces={workspaces}
+              savingPrefs={savingPrefs}
+              onChangeSessionPrefs={setDraftSessionPrefs}
+              onApplySession={() => savePreferencesGroup('general')}
+              onResetSession={() => setDraftSessionPrefs(appliedSessionPrefs)}
+            />
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-white">Current Password</label>
-              <input
-                type="password"
-                required
-                autoComplete="new-password"
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] focus:outline-none focus:border-[#6366f1]"
-              />
-            </div>
+          {activeSection === 'workspaces' && (
+            <WorkspaceSettingsSection
+              workspaces={workspaces}
+              wsError={srcErr('workspaces')}
+              onRetry={() => fetchOneSource('workspaces')}
+            />
+          )}
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-white">New Password (min. 6 chars)</label>
-              <input
-                type="password"
-                required
-                autoComplete="new-password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] focus:outline-none focus:border-[#6366f1]"
-              />
-            </div>
-          </div>
+          {activeSection === 'ai_providers' && (
+            <AIProvidersSection
+              providers={providers}
+              providerError={srcErr('aiHistory')}
+              onRetry={() => fetchOneSource('aiHistory')}
+            />
+          )}
 
-          <div className="flex justify-end">
-            <button
-              type="submit"
-              disabled={savingPassword}
-              className="px-5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white text-xs font-semibold border border-white/[0.08] transition-colors disabled:opacity-50"
-            >
-              {savingPassword ? 'Updating...' : 'Update Password'}
-            </button>
-          </div>
-        </form>
-      </main>
+          {activeSection === 'integrations' && <IntegrationsSection channels={channels} />}
+
+          {activeSection === 'ai_budget' && (
+            <AIBudgetUsageSection
+              budget={aiBudget}
+              history={aiHistory}
+              budgetError={srcErr('aiBudget')}
+              onRetryBudget={() => fetchOneSource('aiBudget')}
+              onBudgetUpdated={async () => {
+                await fetchOneSource('aiBudget');
+              }}
+            />
+          )}
+
+          {activeSection === 'content_defaults' && (
+            <ContentDefaultsSection
+              sessionPrefs={draftSessionPrefs}
+              onChangeSessionPrefs={setDraftSessionPrefs}
+              onApplySession={() => savePreferencesGroup('contentDefaults')}
+            />
+          )}
+
+          {activeSection === 'publishing_defaults' && (
+            <PublishingDefaultsSection
+              sessionPrefs={draftSessionPrefs}
+              channels={channels}
+              onChangeSessionPrefs={setDraftSessionPrefs}
+              onApplySession={() => savePreferencesGroup('publishingDefaults')}
+            />
+          )}
+
+          {activeSection === 'notifications' && (
+            <NotificationsSection
+              draft={draftUser}
+              saving={savingAccount}
+              saveMsg={accountSaveMsg}
+              onChangeDraft={setDraftUser}
+              onSaveAccount={handleSaveAccount}
+              sessionPrefs={draftSessionPrefs}
+              onChangeSessionPrefs={setDraftSessionPrefs}
+              onApplySession={() => savePreferencesGroup('extendedNotifications')}
+            />
+          )}
+
+          {activeSection === 'storage' && (
+            <StorageDataSection assetCount={assetCount} jobHealth={jobHealth} />
+          )}
+
+          {activeSection === 'privacy' && (
+            <PrivacySection
+              sessionPrefs={draftSessionPrefs}
+              onChangeSessionPrefs={setDraftSessionPrefs}
+              onApplySession={() => savePreferencesGroup('privacy')}
+            />
+          )}
+
+          {activeSection === 'billing' && (
+            <BillingSubscriptionSection payoutDestination={serverUser?.payoutDestination || ''} />
+          )}
+
+          {activeSection === 'advanced' && (
+            <AdvancedSettingsSection
+              sources={sources}
+              onRetrySource={fetchOneSource}
+              onRefreshAll={loadAll}
+            />
+          )}
+        </section>
+      </div>
     </div>
   );
 }
