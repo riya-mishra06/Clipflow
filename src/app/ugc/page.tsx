@@ -15,7 +15,18 @@ import {
 } from 'lucide-react';
 import UniversalInput from '@/components/UniversalInput';
 import { UniversalInputItem } from '@/lib/inputDetector';
-import { UGC_CATEGORIES, UgcCategory } from '@/models/UgcProject';
+import type { UgcCategory } from '@/models/UgcProject';
+
+const UGC_CATEGORIES: readonly UgcCategory[] = [
+  'Clothing',
+  'Fashion accessories',
+  'Makeup',
+  'Skincare',
+  'Jewellery',
+  'Gadgets',
+  'Lifestyle products',
+  'Affiliate products',
+] as const;
 
 interface UgcSummary {
   _id: string;
