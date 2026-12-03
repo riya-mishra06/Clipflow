@@ -8,7 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { refreshUser } = useAuth();
+  const { setUser, refreshUser } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
@@ -35,12 +35,23 @@ export default function LoginPage() {
         throw new Error(data.error || 'Authentication failed. Please check your credentials.');
       }
 
-      // 1. Immediately refresh and populate AuthContext state
-      await refreshUser();
+      if (data.user) {
+        setUser(data.user);
+      } else {
+        await refreshUser();
+      }
 
-      // 2. Navigate to /welcome and refresh server components
-      router.push('/welcome');
-      router.refresh();
+      const params =
+        typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const redirect = params?.get('redirect');
+      const safeTarget =
+        redirect && redirect.startsWith('/') && !redirect.startsWith('//') ? redirect : '/welcome';
+
+      if (typeof window !== 'undefined') {
+        window.location.assign(safeTarget);
+      } else {
+        router.replace(safeTarget);
+      }
     } catch (err: any) {
       setError(err.message || 'Invalid workstation credentials.');
       setLoading(false);
@@ -56,9 +67,22 @@ export default function LoginPage() {
       if (!res.ok) {
         throw new Error(data.error || 'Dev login failed.');
       }
-      await refreshUser();
-      router.push('/');
-      router.refresh();
+      if (data.user) {
+        setUser(data.user);
+      } else {
+        await refreshUser();
+      }
+      const params =
+        typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const redirect = params?.get('redirect');
+      const safeTarget =
+        redirect && redirect.startsWith('/') && !redirect.startsWith('//') ? redirect : '/';
+
+      if (typeof window !== 'undefined') {
+        window.location.assign(safeTarget);
+      } else {
+        router.replace(safeTarget);
+      }
     } catch (err: any) {
       setError(err.message || 'Dev mode login failed.');
       setLoading(false);
@@ -207,7 +231,7 @@ export default function LoginPage() {
                 onClick={handleDevLogin}
                 className="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary font-semibold text-xs border border-primary/30 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <span>Enter Dev Mode (Skip DB)</span>
+                <span>{loading ? 'Entering Dev Mode...' : 'Enter Dev Mode (Local Dev Account)'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

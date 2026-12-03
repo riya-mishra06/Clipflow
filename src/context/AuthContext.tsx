@@ -61,14 +61,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
     try {
-      await fetch('/api/auth/logout', { method: 'POST' });
+      await fetch('/api/auth/logout', { method: 'POST', signal: controller.signal });
     } catch (err) {
       console.error('Logout error:', err);
     } finally {
+      clearTimeout(timer);
       setUser(null);
-      router.push('/login');
-      router.refresh();
+      if (typeof window !== 'undefined') {
+        window.location.assign('/login');
+      } else {
+        router.replace('/login');
+      }
     }
   };
 

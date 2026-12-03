@@ -171,7 +171,12 @@ export default function AppShell({ children }: AppShellProps) {
 
   const confirmLogout = async () => {
     setIsLoggingOut(true);
-    await handleLogout();
+    try {
+      await handleLogout();
+    } finally {
+      setIsLoggingOut(false);
+      setShowLogoutModal(false);
+    }
   };
 
   const isAuthPage =

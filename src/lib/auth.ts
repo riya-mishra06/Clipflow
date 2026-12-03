@@ -62,6 +62,10 @@ export async function getCurrentUser(): Promise<TokenPayload | null> {
   const payload = verifySessionToken(token);
   if (!payload) return null;
 
+  await connectDB();
+  const revoked = await RevokedToken.exists({ tokenHash: hashToken(token) });
+  if (revoked) return null;
+
   if (
     process.env.NODE_ENV === 'development' &&
     (payload.userId === 'dev-local-user' || payload.userId === DEV_LOCAL_USER_ID)
@@ -72,8 +76,5 @@ export async function getCurrentUser(): Promise<TokenPayload | null> {
     };
   }
 
-  await connectDB();
-  const revoked = await RevokedToken.exists({ tokenHash: hashToken(token) });
-  if (revoked) return null;
   return payload;
 }
