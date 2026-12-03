@@ -54,6 +54,8 @@ const SocialAccountSchema = new Schema<ISocialAccount>(
   { timestamps: true }
 );
 
+SocialAccountSchema.index({ ownerId: 1, platform: 1 });
+
 if (mongoose.models.SocialAccount && !mongoose.models.SocialAccount.schema.path('stats')) {
   mongoose.deleteModel('SocialAccount');
 }

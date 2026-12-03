@@ -124,7 +124,7 @@ async function publishDerivedAsset(params: {
 
   const st = await fsp.stat(finalPath);
   const created = await Asset.create({
-    ownerId: ownerStr,
+    ownerId: params.job.userId,
     name: params.name,
     kind: 'upload',
     category: params.category,

@@ -49,5 +49,8 @@ const ClipJobSchema = new Schema<IClipJob>(
   { timestamps: true }
 );
 
+ClipJobSchema.index({ ownerId: 1, createdAt: -1 });
+ClipJobSchema.index({ ownerId: 1, status: 1 });
+
 export const ClipJob: Model<IClipJob> =
   mongoose.models.ClipJob || mongoose.model<IClipJob>('ClipJob', ClipJobSchema);

@@ -64,6 +64,7 @@ CampaignSchema.index({ availability: 1, category: 1 });
 CampaignSchema.index({ createdAt: -1 });
 CampaignSchema.index({ brand: 1 });
 CampaignSchema.index({ source: 1, externalId: 1 }, { sparse: true });
+CampaignSchema.index({ ownerId: 1, createdAt: -1 }, { sparse: true });
 
 if (mongoose.models.Campaign && !mongoose.models.Campaign.schema.path('externalId')) {
   mongoose.deleteModel('Campaign');
