@@ -23,9 +23,21 @@ export async function GET() {
     }
 
     // Never leak OAuth access/refresh tokens to the client
-    const channels = await SocialAccount.find({ ownerId: user.userId })
-      .select('-accessToken -refreshToken')
-      .sort({ createdAt: -1 });
+    const rawChannels = await SocialAccount.find({ ownerId: user.userId })
+      .sort({ createdAt: -1 })
+      .lean();
+
+    const channels = rawChannels.map((ch) => {
+      const hasOAuthToken = typeof ch.accessToken === 'string' && ch.accessToken.startsWith('v1:');
+      const safe = { ...ch } as Record<string, unknown>;
+      delete safe.accessToken;
+      delete safe.refreshToken;
+      return {
+        ...safe,
+        hasOAuthToken,
+        oauthScope: hasOAuthToken && ch.platform === 'youtube' ? 'youtube.readonly' : undefined,
+      };
+    });
 
     return NextResponse.json({ data: channels });
   } catch (err: any) {

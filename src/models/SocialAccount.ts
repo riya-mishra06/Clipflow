@@ -12,6 +12,7 @@ export interface ISocialAccount extends Document {
   accessToken: string;
   refreshToken?: string;
   tokenExpiresAt?: Date;
+  grantedScopes?: string[];
   status: 'connected' | 'expired' | 'revoked';
   settings: {
     autoPublishEnabled: boolean;
@@ -38,6 +39,7 @@ const SocialAccountSchema = new Schema<ISocialAccount>(
     accessToken: { type: String, required: true },
     refreshToken: { type: String },
     tokenExpiresAt: { type: Date },
+    grantedScopes: [{ type: String }],
     status: { type: String, enum: ['connected', 'expired', 'revoked'], default: 'connected' },
     settings: {
       autoPublishEnabled: { type: Boolean, default: false },

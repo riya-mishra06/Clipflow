@@ -480,7 +480,11 @@ export default function SocialAccountsPage() {
           <div className="text-xl font-bold text-white mt-1">
             {loading ? '—' : apiError ? 'Unavailable' : storedAccounts.length}
           </div>
-          <div className="text-[10px] text-zinc-500 mt-1">OAuth not verified</div>
+          <div className="text-[10px] text-zinc-500 mt-1">
+            {storedAccounts.some((a) => (a as { hasOAuthToken?: boolean }).hasOAuthToken && a.status === 'connected')
+              ? 'OAuth Connected — Read Only'
+              : 'OAuth not verified'}
+          </div>
         </button>
 
         <button
@@ -689,7 +693,12 @@ export default function SocialAccountsPage() {
                               </div>
                               <div className="rounded bg-[#0c0e13] px-2 py-1.5">
                                 <span className="text-zinc-500 block text-[10px]">Auth</span>
-                                <span className="text-amber-300 font-medium">Pending</span>
+                                {(acc as { hasOAuthToken?: boolean; status?: string }).hasOAuthToken &&
+                                (acc as { status?: string }).status === 'connected' ? (
+                                  <span className="text-emerald-400 font-medium">OAuth (Read Only)</span>
+                                ) : (
+                                  <span className="text-amber-300 font-medium">Pending</span>
+                                )}
                               </div>
                             </div>
                           </div>
