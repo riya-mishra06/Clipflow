@@ -116,6 +116,12 @@ AnalyticsSnapshotSchema.pre('validate', function () {
   if ((this.scope === 'account' || this.scope === 'content') && !this.socialAccountId) {
     throw new Error(`${this.scope} scope requires socialAccountId`);
   }
+  if (this.scope === 'campaign' && !this.campaignId) {
+    throw new Error('campaign scope requires campaignId');
+  }
+  if (this.scope === 'affiliate' && !this.affiliateLinkId) {
+    throw new Error('affiliate scope requires affiliateLinkId');
+  }
 });
 
 AnalyticsSnapshotSchema.index(

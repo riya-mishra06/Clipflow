@@ -3,16 +3,14 @@ import jwt from 'jsonwebtoken';
 import { cookies } from 'next/headers';
 import { connectDB } from '@/lib/db';
 import { RevokedToken } from '@/models/RevokedToken';
+import { User } from '@/models/User';
 
 const COOKIE_NAME = 'clipflow_session';
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    if (process.env.NODE_ENV === 'development') {
-      return 'clipflow-dev-local-secret';
-    }
-    throw new Error('JWT_SECRET environment variable is required');
+  if (!secret || secret.length < 32) {
+    throw new Error('JWT_SECRET environment variable must be set and at least 32 characters');
   }
   return secret;
 }
@@ -24,12 +22,12 @@ export interface TokenPayload {
 }
 
 export function signSessionToken(payload: TokenPayload): string {
-  return jwt.sign(payload, getJwtSecret(), { expiresIn: '7d' });
+  return jwt.sign(payload, getJwtSecret(), { algorithm: 'HS256', expiresIn: '7d' });
 }
 
 export function verifySessionToken(token: string): TokenPayload | null {
   try {
-    return jwt.verify(token, getJwtSecret()) as TokenPayload;
+    return jwt.verify(token, getJwtSecret(), { algorithms: ['HS256'] }) as TokenPayload;
   } catch {
     return null;
   }
@@ -65,6 +63,15 @@ export async function getCurrentUser(): Promise<TokenPayload | null> {
   await connectDB();
   const revoked = await RevokedToken.exists({ tokenHash: hashToken(token) });
   if (revoked) return null;
+
+  const userDoc = await User.findById(payload.userId).select('_id status deletedAt').lean() as {
+    _id: unknown;
+    status?: string;
+    deletedAt?: Date | null;
+  } | null;
+  if (!userDoc || userDoc.deletedAt || userDoc.status === 'inactive' || userDoc.status === 'suspended') {
+    return null;
+  }
 
   if (
     process.env.NODE_ENV === 'development' &&
